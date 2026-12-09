@@ -785,6 +785,88 @@ html[data-theme=dark] .rbub{background:rgba(30,36,71,.92);color:#e8ecff}
   .shop-box{padding:10px}
   .shop-hd h3{font-size:16px}
 }
+
+/* ===== FIX UI iPHONE: SHOP GRID + FEED DOCK ===== */
+/* Cửa hàng: mỗi thẻ giữ chiều cao tự nhiên, danh sách cuộn thay vì ép các hàng co lại. */
+#roomShop{
+  align-content:start !important;
+  grid-auto-rows:minmax(164px,auto);
+  grid-auto-flow:row;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#roomShop > .shopt{
+  width:100%;
+  min-width:0;
+  min-height:164px;
+  height:auto;
+  align-self:start;
+  box-sizing:border-box;
+}
+#roomShop > .shopt > .shn{
+  flex:0 0 auto;
+  min-height:48px;
+  height:auto;
+  padding:8px 7px;
+  line-height:1.25;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#roomShop > .shopt > .shi{
+  flex:1 0 76px;
+  min-height:76px;
+  height:auto;
+}
+#roomShop > .shopt > .shp{
+  flex:0 0 auto;
+  min-height:36px;
+  line-height:1.2;
+  white-space:normal;
+}
+#roomShop:has(.accessory-group){display:block}
+#roomShop .accessory-grid{align-items:stretch}
+#roomShop .accessory-card{width:100%;min-width:0;min-height:124px;height:auto;box-sizing:border-box}
+#roomShop .accessory-card .shn{min-height:34px;padding:7px 6px;white-space:normal;overflow-wrap:anywhere}
+#roomShop .accessory-card .shi{flex:1 0 48px;min-height:48px}
+#roomShop .accessory-card .shp{min-height:32px;white-space:normal}
+.shop-box{min-height:0}
+.shop-tabs{min-width:0;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+
+/* Thanh chọn thức ăn nằm gọn trong khung phòng, cuộn ngang độc lập. */
+#roomView{isolation:isolate}
+#roomView .feed-dock{
+  left:12px;
+  right:12px;
+  width:auto;
+  max-width:none;
+  min-width:0;
+  box-sizing:border-box;
+  transform:none;
+  justify-content:flex-start;
+  overflow-x:auto;
+  overflow-y:hidden;
+  touch-action:pan-x;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#roomView .feed-dock::-webkit-scrollbar{display:none}
+#roomView .feed-dock .fbtn{flex:0 0 76px;width:76px;min-width:76px;max-width:76px;box-sizing:border-box}
+#roomView .feed-dock .fbtn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#roomView .feed-dock .fbtn em{white-space:nowrap}
+#roomView .fly-food{box-sizing:border-box}
+@media (max-width:420px){
+  .shop-modal{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+  .shop-box{width:100%;max-width:100%;padding:10px;border-radius:20px}
+  .shop-hd h3{font-size:clamp(16px,4.7vw,19px)}
+  #roomShop{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:10px}
+  #roomShop > .shopt{min-height:158px}
+  #roomView .feed-dock{left:8px;right:8px;bottom:52px;padding:7px 8px;gap:7px}
+  #roomView .feed-dock .fbtn{flex-basis:72px;width:72px;min-width:72px;max-width:72px;padding:6px 5px}
+  #roomView .feed-dock .fbtn svg{width:32px;height:32px}
+}
+
 </style>
 </head>
 <body>
