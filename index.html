@@ -556,6 +556,7 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .aprs.fs b{line-height:1;color:var(--ink)}.aprs.fs i{display:block;border-radius:99px;background:rgba(120,130,170,.4);width:70%}
 #roomWal{display:flex;align-items:center;gap:6px}.si{width:20px;height:20px;flex:none}
 #roomShop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:12px}
+.accessory-group{grid-column:1/-1;min-width:0;margin:2px 0 8px}.accessory-group-title{font-size:14px;font-weight:900;color:var(--ink);padding:5px 2px 8px}.accessory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.accessory-card{min-height:112px}.accessory-card .shi{font-size:34px;display:flex;align-items:center;justify-content:center;min-height:48px}.accessory-card .shn{font-size:12px;line-height:1.25;min-height:30px}.accessory-card .shp{font-size:11px}#roomShop:has(.accessory-group){display:block}#roomShop:has(.accessory-group) .accessory-group{margin-bottom:12px}
 .shopt{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;font-family:inherit;background:linear-gradient(165deg,#e3edff,#b8cffa);box-shadow:0 5px 14px rgba(47,111,228,.22),inset 0 0 0 1.5px rgba(255,255,255,.7);-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .shopt:active{transform:scale(.95)}.shopt:disabled{cursor:default}
 .shopt.rare{background:linear-gradient(165deg,#f1e6ff,#c9b0ff)}
@@ -661,6 +662,128 @@ html[data-theme=dark] .rbub{background:rgba(30,36,71,.92);color:#e8ecff}
   #roomScr .rtop-bar{row-gap:8px}
   #roomScr .rtabs{order:3;width:100%;justify-content:space-between}
   #roomScr .rtab{flex:1;text-align:center;padding:7px 6px;font-size:12.5px}
+}
+
+/* ===== FIX RESPONSIVE: CỬA HÀNG + NHÀ CỦA CAPY ===== */
+.shop-modal{
+  box-sizing:border-box;
+  padding:12px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.shop-box{
+  box-sizing:border-box;
+  width:min(880px, calc(100vw - 24px));
+  max-width:100%;
+  max-height:calc(100dvh - 24px);
+  min-height:0;
+  overflow:hidden;
+}
+.shop-hd{min-width:0}
+.shop-hd h3{min-width:0;line-height:1.2}
+#roomShop{
+  grid-template-columns:repeat(auto-fill,minmax(min(122px,100%),1fr));
+  min-width:0;
+  width:100%;
+  box-sizing:border-box;
+}
+#roomShop > *{min-width:0;max-width:100%;box-sizing:border-box}
+
+#roomScr.on{
+  width:100%;
+  max-width:1280px;
+  min-width:0;
+  box-sizing:border-box;
+}
+#roomScr .rtop-bar,
+#roomScr .rtitle-wrap,
+#roomScr .ractions,
+#roomView{min-width:0;box-sizing:border-box}
+#roomScr .rtop-bar{width:100%}
+#roomScr .ractions{flex-wrap:wrap}
+#roomView{width:100%}
+#roomView .roomsvg{max-width:100%}
+
+@media (orientation:portrait){
+  #roomScr.on{
+    padding: max(8px, env(safe-area-inset-top)) 10px
+             max(10px, env(safe-area-inset-bottom));
+    gap:0;
+  }
+  #roomScr .rtop-bar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    width:100%;
+  }
+  #roomScr .rtitle-wrap{
+    order:1;
+    width:100%;
+    min-width:0;
+  }
+  #roomScr .rtitle-wrap h2{
+    min-width:0;
+    white-space:normal;
+    font-size:clamp(17px,5vw,21px);
+  }
+  #roomScr .ractions{
+    order:2;
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+    gap:6px;
+  }
+  #roomScr .ractions > button{
+    min-width:0;
+    padding:7px 10px;
+    font-size:13px;
+  }
+  #roomScr .rtabs{
+    order:3;
+    width:100%;
+    min-width:0;
+    display:flex;
+    justify-content:stretch;
+    box-sizing:border-box;
+  }
+  #roomScr .rtab{
+    flex:1 1 0;
+    min-width:0;
+    padding:7px 4px;
+    font-size:clamp(11px,3.1vw,12.5px);
+    white-space:nowrap;
+  }
+  #roomView{
+    flex:1 1 0;
+    min-height:180px;
+    margin-top:8px;
+    border-radius:18px;
+  }
+  .shop-modal{
+    align-items:center;
+    justify-content:center;
+    padding: max(10px, env(safe-area-inset-top)) 10px
+             max(10px, env(safe-area-inset-bottom));
+  }
+  .shop-box{
+    width:100%;
+    max-width:560px;
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);
+    padding:12px;
+    border-radius:20px;
+  }
+  .shop-hd{gap:8px}
+  .shop-hd h3{font-size:18px}
+  #roomShop{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+}
+@media (max-width:360px){
+  #roomScr .ractions > button{padding:6px 8px;font-size:12px}
+  #roomScr .ractions > button svg{width:16px;height:16px}
+  .shop-box{padding:10px}
+  .shop-hd h3{font-size:16px}
 }
 </style>
 </head>
@@ -2574,6 +2697,26 @@ const FOODS=[
   {id:'cake',n:'Bánh kem',p:5,f:35,say:'Oa! Bánh kem dâu tuyệt hảo, Capy vui hết nấc!'},
   {id:'boba',n:'Trà sữa',p:5,f:35,say:'Ưm~ Trà sữa trân châu béo ngậy đã quá đi!'}
 ];
+/* Tủ phụ kiện: mỗi nhóm là một slot độc lập, có thể phối đồng thời. */
+const CAPY_ACCESSORIES=[
+  {id:'yuzu_hat',slot:'head',n:'Quả cam Yuzu',p:0,free:true,icon:'🍊'},
+  {id:'crown',slot:'head',n:'Vương miện vàng',p:30,icon:'👑'},
+  {id:'bunny_hat',slot:'head',n:'Mũ tai thỏ hồng',p:25,icon:'🐰'},
+  {id:'pinwheel',slot:'head',n:'Mũ chong chóng',p:25,icon:'🎠'},
+  {id:'round_glasses',slot:'eyes',n:'Kính tròn tri thức',p:20,icon:'🤓'},
+  {id:'sunglasses',slot:'eyes',n:'Kính râm ngầu lòi',p:25,icon:'😎'},
+  {id:'red_bow',slot:'neck',n:'Nơ đỏ xinh xắn',p:20,icon:'🎀'},
+  {id:'warm_scarf',slot:'neck',n:'Khăn choàng ấm áp',p:25,icon:'🧣'}
+];
+const ACCESSORY_SLOTS=[['head','Mũ đội đầu'],['eyes','Kính mắt'],['neck','Cổ áo']];
+function ensureCapyAccessories(){
+  if(!S.room)S.room={items:{}};
+  if(!S.room.accessoryOwned)S.room.accessoryOwned=['yuzu_hat'];
+  if(!S.room.accessories)S.room.accessories={head:'yuzu_hat',eyes:null,neck:null};
+  if(!S.room.accessoryOwned.includes('yuzu_hat'))S.room.accessoryOwned.push('yuzu_hat');
+  if(!S.room.accessories.head)S.room.accessories.head='yuzu_hat';
+  return S.room.accessories;
+}
 let curZone='bed',shopFilter='all',roomSay='',feedOpen=false;
 function foodIcon(id){
   if(id==='yuzu')return `<svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#ffa51e"/><circle cx="19" cy="22" r="4" fill="#ffd97d" opacity=".6"/><path d="M24 12c3-6 11-5 13 0-5 2-10 1-13 0z" fill="#38b858"/></svg>`;
@@ -2592,7 +2735,7 @@ function getFed(){
 function rmHeart(x,y,s,c){return `<path d="M${x} ${y+s*.9}C${x-s*1.8} ${y-s*.2} ${x-s*.9} ${y-s*.4+s*0-s*.9} ${x} ${y-s*.4}C${x+s*.9} ${y-s*1.3} ${x+s*1.8} ${y-s*.2} ${x} ${y+s*.9}Z" fill="${c}"/>`}
 
 /* Nhân vật Capy đối xứng tuyệt đối tại trục tâm (600, 625) */
-function capy3DSVG(cx,cy,sc,withYuzu){
+function capy3DSVG(cx,cy,sc,accessories={}){
   return `<g transform="translate(${cx} ${cy}) scale(${sc})">`
    +`<ellipse cx="0" cy="2" rx="106" ry="15" fill="url(#rmSh)"/>`
    +`<g class="rm-hop"><g class="rm-body">`
@@ -2607,7 +2750,7 @@ function capy3DSVG(cx,cy,sc,withYuzu){
    +`<g class="rm-ear rm-er"><ellipse cx="74" cy="-206" rx="14" ry="15" fill="url(#rmFurD)"/><ellipse cx="73" cy="-204" rx="7.5" ry="9" fill="#8a4f2a" opacity=".6"/></g>`
    +`<rect x="-86" y="-224" width="172" height="116" rx="50" fill="url(#rmFur)"/>`
    +`<ellipse cx="0" cy="-211" rx="44" ry="9" fill="#fff" opacity=".25"/>`
-   +`${withYuzu?'<g transform="translate(0 -234)"><ellipse cx="0" cy="8" rx="18" ry="5" fill="#6e3f22" opacity=".28"/><circle cx="0" cy="-5" r="17" fill="url(#rmYuzu)"/><ellipse cx="-5" cy="-11" rx="5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-25 -5 -11)"/><path d="M0 -22C5 -30 17 -29 20 -22C12 -18 5 -19 0 -22Z" fill="url(#rmLeaf)"/><path d="M0 -22V-27" stroke="#5a3216" stroke-width="2.4" stroke-linecap="round"/></g>':''}`
+   +''
    +`<ellipse cx="0" cy="-143" rx="53" ry="33" fill="url(#rmMuz)"/>`
    +`<ellipse cx="0" cy="-160" rx="22" ry="13" fill="url(#rmNose)"/>`
    +`<ellipse cx="0" cy="-165" rx="9" ry="3" fill="#fff" opacity=".48"/>`
@@ -2616,7 +2759,11 @@ function capy3DSVG(cx,cy,sc,withYuzu){
    +`<g class="e-open">`+[[-39,'rm-eyel'],[39,'rm-eyer']].map(([x,cl])=>`<g class="rm-eye ${cl}"><ellipse cx="${x}" cy="-186" rx="8" ry="9.8" fill="#2a1810"/><circle cx="${x-2.6}" cy="-190" r="3.2" fill="#fff"/><circle cx="${x+2.6}" cy="-182" r="1.5" fill="#fff" opacity=".8"/></g>`).join('')+`</g>`
    +`<path class="e-shut" d="M-49 -186Q-39 -176 -29 -186M29 -186Q39 -176 49 -186" fill="none" stroke="#3a2216" stroke-width="4" stroke-linecap="round"/>`
    +`<path class="e-joy" d="M-49 -180Q-39 -195 -29 -180M29 -180Q39 -195 49 -180" fill="none" stroke="#3a2216" stroke-width="4" stroke-linecap="round"/>`
-   +`</g></g></g>`
+   +`</g>`
+   +`<g class="capy-accessory capy-head">${accessories.head==='crown'?'<path d="M-43 -224L-51 -263L-25 -244L0 -275L25 -244L51 -263L43 -224Z" fill="#ffd43b" stroke="#b7791f" stroke-width="4"/><rect x="-44" y="-229" width="88" height="12" rx="5" fill="#f6b900"/><circle cx="0" cy="-260" r="6" fill="#ff6b9a"/>':accessories.head==='bunny_hat'?'<path d="M-36 -219Q-65 -286 -47 -299Q-21 -304 -20 -229Z" fill="#ffb6d2" stroke="#d96b9e" stroke-width="4"/><path d="M20 -229Q21 -304 47 -299Q65 -286 36 -219Z" fill="#ffb6d2" stroke="#d96b9e" stroke-width="4"/><ellipse cx="-38" cy="-270" rx="8" ry="22" fill="#ffe2ee"/><ellipse cx="38" cy="-270" rx="8" ry="22" fill="#ffe2ee"/>':accessories.head==='pinwheel'?'<path d="M0 -224V-281" stroke="#8b5cf6" stroke-width="5"/><path d="M0 -281Q-34 -303 -25 -270Q-12 -255 0 -281Q22 -313 31 -281Q30 -260 0 -281Q35 -260 13 -244Q-7 -240 0 -281Z" fill="#ff6b9a" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-281" r="6" fill="#ffd43b"/>': '<g transform="translate(0 -234)"><ellipse cx="0" cy="8" rx="18" ry="5" fill="#6e3f22" opacity=".28"/><circle cx="0" cy="-5" r="17" fill="url(#rmYuzu)"/><ellipse cx="-5" cy="-11" rx="5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-25 -5 -11)"/><path d="M0 -22C5 -30 17 -29 20 -22C12 -18 5 -19 0 -22Z" fill="url(#rmLeaf)"/><path d="M0 -22V-27" stroke="#5a3216" stroke-width="2.4" stroke-linecap="round"/></g>'}</g>`
+   +`<g class="capy-accessory capy-eyes">${accessories.eyes==='round_glasses'?'<g fill="none" stroke="#5b4636" stroke-width="5"><circle cx="-39" cy="-185" r="18"/><circle cx="39" cy="-185" r="18"/><path d="M-21 -185H21M-57 -187L-70 -193M57 -187L70 -193"/></g>':accessories.eyes==='sunglasses'?'<g fill="#26364a" stroke="#111827" stroke-width="4"><rect x="-62" y="-202" width="46" height="32" rx="12"/><rect x="16" y="-202" width="46" height="32" rx="12"/><path d="M-16 -188H16M-62 -192L-73 -199M62 -192L73 -199" fill="none"/></g>':''}</g>`
+   +`<g class="capy-accessory capy-neck">${accessories.neck==='red_bow'?'<path d="M-9 -112Q-46 -143 -49 -111Q-43 -91 -9 -106Z" fill="#ed3152" stroke="#a91f39" stroke-width="3"/><path d="M9 -112Q46 -143 49 -111Q43 -91 9 -106Z" fill="#ff536d" stroke="#a91f39" stroke-width="3"/><circle cx="0" cy="-110" r="9" fill="#ffd1dc" stroke="#b91c3b" stroke-width="3"/>':accessories.neck==='warm_scarf'?'<path d="M-56 -119Q0 -98 56 -119L48 -96Q0 -78 -48 -96Z" fill="#e85b42" stroke="#a83b2d" stroke-width="3"/><path d="M28 -101L45 -53L63 -57L51 -108Z" fill="#e85b42" stroke="#a83b2d" stroke-width="3"/><path d="M40 -58l8 3m5 -6l8 3" stroke="#ffe2b8" stroke-width="3"/>':''}</g>`
+   +`</g></g>`
    +`<g class="zz"><text class="rm-z" x="92" y="-168" font-size="25">Z</text><text class="rm-z" x="110" y="-190" font-size="19" style="animation-delay:1.2s">Z</text><text class="rm-z" x="126" y="-208" font-size="14" style="animation-delay:2.4s">z</text></g>`
    +`<g class="hearts">`+[[-105,-185,9,0],[108,-192,8,.9],[86,-242,7,1.8]].map(c=>`<g class="rm-h" style="animation-delay:${c[3]}s">${rmHeart(c[0],c[1],c[2],'#ff6f8f')}</g>`).join('')+`</g></g>`;
 }
@@ -2646,7 +2793,7 @@ function bindRoomResize(){
 }
 
 function roomSVG(zId){
-  const z=zId||curZone,o=S.room.items||{},m=mood();
+  const z=zId||curZone,o=S.room.items||{},m=mood(),accessories=ensureCapyAccessories();
   const has=id=>o[id]===1;
   const stIdx=(S.room.styles&&S.room.styles[z])||0;
   const SList=ROOM_STYLES[z]||ROOM_STYLES.bed;
@@ -2763,7 +2910,7 @@ function roomSVG(zId){
   }
 
   /* ===== LỚP 3: NHÂN VẬT CHÍNH CAPY TẠI (600, 625) ===== */
-  s+=capy3DSVG(600,625,1.15,z==='garden');
+  s+=capy3DSVG(600,625,1.15,accessories);
 
   /* ===== LỚP 4: TIỀN CẢNH (FOREGROUND — KHÔNG CHE KHUẤT CAPY) ===== */
   if(z==='bed'){
@@ -2841,8 +2988,14 @@ function roomIcon(id){
 function buildShop(){
   const w=wallet();
   if($('shopWal'))$('shopWal').innerHTML=STARI+'<span>'+w+'</span>';
-  const cats=[['all','Tất cả ('+ROOM.length+')']].concat(ROOM_ZONES.map(z=>[z.id,z.n]));
+  ensureCapyAccessories();
+  const cats=[['all','Tất cả ('+ROOM.length+')']].concat(ROOM_ZONES.map(z=>[z.id,z.n]),[['accessories','Phụ kiện (8)']]);
   $('shopCats').innerHTML=cats.map(c=>`<button class="pill ${shopFilter===c[0]?'sel':''}" data-sc="${c[0]}">${c[1]}</button>`).join('');
+  if(shopFilter==='accessories'){
+    const owned=S.room.accessoryOwned||[],equipped=S.room.accessories||{};
+    $('roomShop').innerHTML=ACCESSORY_SLOTS.map(([slot,label])=>`<div class="accessory-group"><div class="accessory-group-title">${label}</div><div class="accessory-grid">${CAPY_ACCESSORIES.filter(it=>it.slot===slot).map(it=>{const has=owned.includes(it.id),on=equipped[slot]===it.id,can=!has&&w>=it.p;return `<button class="shopt accessory-card ${has?(on?'own':'hide'):(can?'can':'no')}" data-a="${it.id}"><span class="shn">${it.n}</span><span class="shi accessory-emoji">${it.icon}</span><span class="shp">${on?'Đang mặc':has?'Đã sở hữu':it.p===0?'Miễn phí':STARI+'<b>'+it.p+'</b>'}</span></button>`}).join('')}</div></div>`).join('');
+    return;
+  }
   const list=shopFilter==='all'?ROOM:ROOM.filter(it=>it.z===shopFilter);
   $('roomShop').innerHTML=list.map(it=>{
     const st=(S.room.items&&S.room.items[it.id])||0,has=st>0,shown=st===1,can=!has&&w>=it.p,rare=it.p>=ROOM_RARE;
@@ -2857,7 +3010,7 @@ function buildRoom(){
   const w=wallet();
   $('roomWal').innerHTML=STARI+'<span>'+w+'</span>';
   if($('shopWal'))$('shopWal').innerHTML=STARI+'<span>'+w+'</span>';
-  const canBuy=ROOM.filter(it=>!((S.room.items&&S.room.items[it.id])>0)&&w>=it.p).length;
+  const canBuy=ROOM.filter(it=>!((S.room.items&&S.room.items[it.id])>0)&&w>=it.p).length+CAPY_ACCESSORIES.filter(it=>!(S.room.accessoryOwned||['yuzu_hat']).includes(it.id)&&w>=it.p).length;
   const bdg=$('shopBdg');
   if(bdg){bdg.textContent=canBuy;bdg.style.display=canBuy?'flex':'none'}
   if($('feedBtn'))$('feedBtn').classList.toggle('on',feedOpen);
@@ -2892,6 +3045,18 @@ $('shopCats').onclick=e=>{
   shopFilter=b.dataset.sc;buildShop();
 };
 $('roomShop').onclick=e=>{
+  const ab=e.target.closest('[data-a]');
+  if(ab){
+    const it=CAPY_ACCESSORIES.find(x=>x.id===ab.dataset.a);if(!it)return;
+    ensureCapyAccessories();const owned=S.room.accessoryOwned,acc=S.room.accessories;
+    if(!owned.includes(it.id)){
+      if(wallet()<it.p){msg('Cần thêm '+(it.p-wallet())+' sao để mua phụ kiện này nhé!');return}
+      S.spent=(S.spent||0)+it.p;owned.push(it.id);
+    }
+    acc[it.slot]=acc[it.slot]===it.id?null:it.id;
+    save();roomSay=acc[it.slot]?'Capy đang mặc '+it.n+'!':'Đã tháo '+it.n+'!';
+    buildShop();buildRoom();sfx('ok');return;
+  }
   const b=e.target.closest('[data-b]');if(!b)return;
   const it=ROOM.find(x=>x.id===b.dataset.b);if(!it)return;
   if(!S.room)S.room={items:{}};if(!S.room.items)S.room.items={};
