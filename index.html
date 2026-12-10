@@ -836,7 +836,7 @@ input,textarea,select{touch-action:manipulation}
     
   </div>
   <div class="mascot" id="mascot"><div class="mimg" id="mimg"></div><div class="mbub" id="mbub"></div></div>
-  <div class="qrow"><button class="qb" id="dailyBtn"><i class="qi fl"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23a"/></svg></i><span><b>Thử thách ngày</b><em id="dailySub"></em></span></button><button class="qb" id="mapBtn"><i class="qi mp"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></i><span><b>Bản đồ</b><em id="mapSub"></em></span></button></div>
+  <div class="qrow"><button class="qb" id="dailyBtn"><i class="qi fl"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23a"/></svg></i><span><b>Thử thách ngày</b><em id="dailySub"></em></span></button><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
   <button class="big alt" id="dueBtn" style="display:none"></button>
   <h2>Chọn bài học</h2>
   <div class="grid g4" id="topics"></div>
@@ -858,9 +858,109 @@ input,textarea,select{touch-action:manipulation}
   <div class="top"><button class="pill ib sq" id="dailyBack"></button><h2 style="margin:0">Thử thách hằng ngày</h2><span style="width:50px"></span></div>
   <div id="dailyBody"></div><button class="big" id="dailyGo"></button>
 </section>
-<section id="mapScr" class="screen">
-  <div class="top"><button class="pill ib sq" id="mapBack"></button><h2 style="margin:0">Bản đồ phiêu lưu</h2><span style="width:50px"></span></div>
-  <div id="mapBody"></div>
+<!-- CÔNG VIÊN TRUNG TÂM TRÒ CHƠI -->
+<section id="parkScr" class="screen">
+  <div class="top">
+    <button class="pill ib sq" id="parkBack"></button>
+    <h2 style="margin:0">Công viên trò chơi</h2>
+    <span style="width:50px"></span>
+  </div>
+  <div class="panel" style="margin-top:14px;padding:16px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <div style="width:64px;height:64px;border-radius:20px;background:#ffe8e5;display:flex;align-items:center;justify-content:center;flex:none">
+        <svg viewBox="0 0 64 40" style="width:52px;height:34px">
+          <rect x="6" y="14" width="52" height="16" rx="8" fill="#e63946"/>
+          <path d="M18 14l8-8h16l8 8z" fill="#ff6b6b"/>
+          <circle cx="18" cy="30" r="6" fill="#1e2a52"/><circle cx="18" cy="30" r="2.5" fill="#fff"/>
+          <circle cx="46" cy="30" r="6" fill="#1e2a52"/><circle cx="46" cy="30" r="2.5" fill="#fff"/>
+          <text x="32" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#ffd23a">95</text>
+        </svg>
+      </div>
+      <div>
+        <h3 style="margin:0;font-size:20px;font-weight:900">Capy Đua Xe Siêu Tốc</h3>
+        <div style="font-size:13.5px;color:#6a7aa8;font-weight:700;margin-top:2px">Đua 50 chặng cùng Capy MacQueen 95</div>
+      </div>
+    </div>
+
+    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:10px 0 6px">1. Chọn loại bài học</div>
+    <div class="grid g4" id="raceTopics" style="max-height:220px;overflow-y:auto;padding:2px"></div>
+
+    <div id="raceSubWrap" style="display:none">
+      <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:12px 0 6px">Bài nhỏ</div>
+      <div class="ranges" id="raceSubs"></div>
+    </div>
+
+    <div id="raceRh" style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:12px 0 6px">2. Chọn phạm vi</div>
+    <div class="rgrid" id="raceRanges"></div>
+
+    <button class="big" id="startRaceBtn" style="margin-top:16px;background:linear-gradient(160deg,#ff6b6b,#e63946);box-shadow:0 8px 20px rgba(230,57,70,.35)">Vào đường đua (50 câu)!</button>
+  </div>
+</section>
+
+<!-- MÀN HÌNH ĐUA XE 3 LÀN -->
+<section id="raceScr" class="screen">
+  <div class="top" style="margin-bottom:8px">
+    <button class="pill ib sq" id="raceQuit"></button>
+    <div class="pill" id="raceProgTxt">Câu 1/50</div>
+    <div class="pill ib" id="raceScorePill"></div>
+  </div>
+
+  <!-- Đường đua 3 làn -->
+  <div id="raceTrack" style="position:relative;background:#3a405a;border-radius:24px;padding:10px 14px;box-shadow:var(--gs);overflow:hidden;margin-bottom:12px">
+    <!-- Vạch đích -->
+    <div style="position:absolute;top:0;bottom:0;right:24px;width:12px;background:repeating-linear-gradient(0deg,#fff 0 8px,#1e2a52 8px 16px);opacity:.9;z-index:1"></div>
+    <!-- Làn 1: Bot 1 -->
+    <div class="rlane" style="position:relative;height:46px;border-bottom:2px dashed rgba(255,255,255,.35);display:flex;align-items:center">
+      <div id="carBot1" style="position:absolute;left:0%;transition:left .45s cubic-bezier(.22,1,.36,1);z-index:2;display:flex;align-items:center;gap:4px">
+        <svg viewBox="0 0 64 36" style="width:52px;height:30px">
+          <rect x="4" y="12" width="54" height="15" rx="7" fill="#3b82f6"/>
+          <path d="M16 12l7-7h16l7 7z" fill="#93c5fd"/>
+          <circle cx="17" cy="27" r="5.5" fill="#111827"/><circle cx="45" cy="27" r="5.5" fill="#111827"/>
+          <text x="31" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">BOT 1</text>
+        </svg>
+      </div>
+    </div>
+    <!-- Làn 2: Bé - Capy MacQueen 95 -->
+    <div class="rlane" style="position:relative;height:52px;border-bottom:2px dashed rgba(255,255,255,.35);display:flex;align-items:center;background:rgba(255,210,58,.08)">
+      <div id="carPlayer" style="position:absolute;left:0%;transition:left .45s cubic-bezier(.22,1,.36,1);z-index:3;display:flex;align-items:center">
+        <svg viewBox="0 0 72 40" style="width:60px;height:34px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))">
+          <path d="M4 16l6-6h6v6z" fill="#ffd23a"/>
+          <rect x="6" y="14" width="60" height="16" rx="8" fill="#e63946"/>
+          <path d="M20 14l8-8h16l8 8z" fill="#ff758f"/>
+          <!-- Đầu Capy lái xe -->
+          <circle cx="34" cy="11" r="6.5" fill="#d28a45"/>
+          <circle cx="31" cy="6" r="2.2" fill="#8d5c3b"/>
+          <circle cx="36" cy="10" r="1.2" fill="#1e2a52"/>
+          <!-- Tia sét + số 95 -->
+          <path d="M14 22l12-4-4 5 10-3-14 6 4-4z" fill="#ffd23a"/>
+          <text x="48" y="25" text-anchor="middle" font-size="10" font-weight="900" fill="#ffd23a">95</text>
+          <circle cx="20" cy="30" r="6" fill="#111827"/><circle cx="20" cy="30" r="2.5" fill="#e63946"/>
+          <circle cx="52" cy="30" r="6" fill="#111827"/><circle cx="52" cy="30" r="2.5" fill="#e63946"/>
+        </svg>
+      </div>
+    </div>
+    <!-- Làn 3: Bot 2 -->
+    <div class="rlane" style="position:relative;height:46px;display:flex;align-items:center">
+      <div id="carBot2" style="position:absolute;left:0%;transition:left .45s cubic-bezier(.22,1,.36,1);z-index:2;display:flex;align-items:center">
+        <svg viewBox="0 0 64 36" style="width:52px;height:30px">
+          <rect x="4" y="12" width="54" height="15" rx="7" fill="#10b981"/>
+          <path d="M16 12l7-7h16l7 7z" fill="#6ee7b7"/>
+          <circle cx="17" cy="27" r="5.5" fill="#111827"/><circle cx="45" cy="27" r="5.5" fill="#111827"/>
+          <text x="31" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">BOT 2</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khu vực câu hỏi -->
+  <div class="right" style="min-height:auto">
+    <div class="q" style="min-height:130px;padding:16px 12px">
+      <div class="s" id="rqs"></div>
+      <div class="em" id="rqem"></div>
+      <div class="t" id="rqt"></div>
+    </div>
+    <div class="opts" id="ropts"></div>
+  </div>
 </section>
 <section id="roomScr" class="screen">
   <div class="rtop-bar">
@@ -994,7 +1094,7 @@ input,textarea,select{touch-action:manipulation}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.5.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.6.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -1162,7 +1262,7 @@ function setIcons(){
   $('musicBtn').innerHTML=tb(S.set.music?I.fMusic:I.fMusicOff,'Nhạc');$('musicBtn').classList.toggle('off',!S.set.music);
   $('stkBtn').innerHTML=tb(I.fStk,'Sticker');$('setBtn').innerHTML=tb(I.fGear,'Cài đặt');
   $('wrongBtn').innerHTML=tb(I.fRedo,'Câu sai','<b id="wrongBadge" class="bdg">'+dueItems().length+'</b>');$('wrongBack').innerHTML=I.back;
-  $('lsBack').innerHTML=$('setBack').innerHTML=$('stkBack').innerHTML=I.back;$('dailyBack').innerHTML=$('mapBack').innerHTML=$('roomBack').innerHTML=I.back;
+  $('lsBack').innerHTML=$('setBack').innerHTML=$('stkBack').innerHTML=I.back;$('dailyBack').innerHTML=$('parkBack').innerHTML=$('roomBack').innerHTML=$('raceQuit').innerHTML=I.back;
   $('quit').innerHTML=I.close;$('spk').innerHTML=I.spk;
   $('scPill').innerHTML=I.star+'<span id="sc">0</span>';
   $('stkPill').innerHTML=I.cat+'<span><span id="stkN">0</span>/'+(STK_N-1)+'</span>';
@@ -2601,60 +2701,173 @@ $('dailyBtn').onclick=()=>{buildDaily();show('dailyScr')};
 $('dailyBack').onclick=()=>{buildHome();show('home')};
 $('dailyGo').onclick=()=>{if(S.daily.days[dkey()])return;ac();startMusic();startDaily()};
 
-/* ---------- Bản đồ phiêu lưu (vuốt dọc liên tục xem toàn bộ roadmap) ---------- */
-const topicDone=id=>Object.keys(S.stats).some(k=>k.startsWith(id+'-')&&S.stats[k].best>=6)||(S.log[id]&&S.log[id].c>=8&&S.log[id].c/S.log[id].t>=.6);
-const CHEST='<svg viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="22" rx="5" fill="#b9733a" stroke="#7a4520" stroke-width="3"/><path d="M6 22a18 12 0 0 1 36 0z" fill="#d98f45" stroke="#7a4520" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="22" width="8" height="10" rx="2" fill="#ffd23a" stroke="#7a4520" stroke-width="2.4"/><path d="M6 31h36" stroke="#7a4520" stroke-width="2.4"/></svg>';
-const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3" fill="#9aa6c8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9aa6c8" stroke-width="2.4" stroke-linecap="round"/></svg>';
-let mapNodes=[],mapInfo=[],mapMoved=false;
-function buildMap(keep){
-  const prevTop=$('mapScroll')?$('mapScroll').scrollTop:null;
-  const nodes=[];TOPICS.forEach((t,i)=>{nodes.push({k:'t',t,i});if((i+1)%4===0)nodes.push({k:'c',c:(i+1)/4-1,from:i-3,to:i})});
-  const info=nodes.map(n=>{let st,inner,lab;
-    if(n.k==='t'){const dn=topicDone(n.t.id),un=n.i===0||topicDone(TOPICS[n.i-1].id);st=dn?'done':un?'open':'lock';inner=st==='lock'?LOCK:n.t.i;lab=`${n.i+1}. ${n.t.n}`}
-    else{const can=TOPICS.slice(n.from,n.to+1).every(t=>topicDone(t.id)),got=S.chest[n.c];st=got?'got':can?'ready':'lock';inner=CHEST;lab=got?'Đã nhận':can?'Mở rương!':'Rương thưởng'}
-    return{st,inner,lab}});
-  mapNodes=nodes;mapInfo=info;
-  const N=nodes.length,stepY=150,padTop=90,padBot=150,H=padTop+padBot+(N-1)*stepY;
-  const pos=j=>({x:50+27*Math.sin(j*.88),y:H-padBot-j*stepY});
-  let seg='',html='';
-  for(let j=0;j<N-1;j++){
-    const p0=pos(j),p1=pos(j+1),ym=(p0.y+p1.y)/2,g=info[j].st==='done'||info[j].st==='got';
-    seg+=`<path d="M${f1(p0.x*3.6)} ${f1(p0.y)}C${f1(p0.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(ym)} ${f1(p1.x*3.6)} ${f1(p1.y)}" fill="none" stroke="${g?'#34c759':'#b9c6ea'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" vector-effect="non-scaling-stroke"/>`;
-  }
-  const zones=[[0,'Chặng 1: Khởi đầu số học'],[10,'Chặng 2: Nhân chia & đo lường'],[20,'Chặng 3: Chinh phục đỉnh cao']];
-  zones.forEach(([idxZ,title])=>{if(idxZ<N){const pz=pos(idxZ);html+=`<div class="mapzone" style="top:${f1(pz.y+86)}px">${title}</div>`}});
-  for(let j=0;j<N;j++){
-    const n=nodes[j],i=info[j],p=pos(j);
-    html+=`<button class="mn ${n.k==='c'?'chest':''} ${i.st}" data-j="${j}" style="left:${f1(p.x)}%;top:${f1(p.y)}px"><span class="mi">${i.inner}</span><em>${i.lab}</em></button>`;
-  }
-  $('mapBody').innerHTML=`<div class="mapscroll" id="mapScroll"><div class="maptrack" style="height:${H}px"><svg viewBox="0 0 360 ${H}" preserveAspectRatio="none" aria-hidden="true">${seg}</svg>${html}</div></div>`;
-  const sc=$('mapScroll');
-  let drag=false,y0=0,st0=0;
-  sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag=true;mapMoved=false;y0=e.clientY;st0=sc.scrollTop;sc.classList.add('drag')}});
-  sc.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-y0;if(Math.abs(dy)>6)mapMoved=true;sc.scrollTop=st0-dy});
-  const endDrag=()=>{if(drag){drag=false;sc.classList.remove('drag');setTimeout(()=>mapMoved=false,60)}};
-  sc.addEventListener('pointerup',endDrag);sc.addEventListener('pointercancel',endDrag);
-  requestAnimationFrame(()=>{
-    if(keep&&prevTop!=null){sc.scrollTop=prevTop;return}
-    let cur=info.findIndex(x=>x.st==='open'||x.st==='ready');
-    if(cur<0)cur=N-1;
-    const targetY=pos(cur).y-(sc.clientHeight||520)/2;
-    sc.scrollTop=Math.max(0,targetY);
-  });
+/* ---------- Công viên trung tâm trò chơi & Capy Đua Xe ---------- */
+const RACE_TOTAL = 50;
+let raceTopic = topic, raceRange = range;
+let raceQs = [], raceIdx = 0, racePlayerPos = 0, raceStreak = 0, raceAnswered = 0;
+let raceBotPos = [0, 0], raceBotTimers = [null, null], raceActive = false, raceLocked = false;
+
+function buildPark() {
+  $('parkBack').innerHTML = I.back;
+  $('raceTopics').innerHTML = TOPICS.map(t => `
+    <button class="card ${t.id === raceTopic ? 'sel' : ''}" data-rt="${t.id}" style="padding:8px 6px;font-size:13px;border-radius:18px">
+      <div class="ic" style="height:52px;margin-bottom:4px">${t.i}</div>${t.n}
+    </button>`).join('');
+
+  const nw = NEWT.includes(raceTopic);
+  $('raceRh').textContent = nw ? '2. Chọn mức độ' : '2. Chọn phạm vi';
+  $('raceRanges').innerHTML = RANGES.map((r, i) => `
+    <button class="rc ${r === raceRange ? 'sel' : ''}" data-rr="${r}" style="padding:10px 4px;border-radius:18px">
+      <b class="rn ${nw ? 'sm' : ''}" style="font-size:${nw ? '15px' : '24px'}">${nw ? LVL[i] : r}</b>
+    </button>`).join('');
+
+  const sd = SUBS[raceTopic], sw = $('raceSubWrap');
+  if (sd) {
+    sw.style.display = 'block';
+    const cur = S.sub[raceTopic] || 'all';
+    $('raceSubs').innerHTML = [['all', 'Tất cả']].concat(sd).map(x =>
+      `<button class="pill ${x[0] === cur ? 'sel' : ''}" data-rs="${x[0]}" style="font-size:13px;padding:6px 10px">${x[1]}</button>`
+    ).join('');
+  } else sw.style.display = 'none';
 }
-$('mapBody').onclick=e=>{
-  if(mapMoved)return;
-  const b=e.target.closest('.mn');if(!b)return;const n=mapNodes[+b.dataset.j];
-  if(n.k==='t'){if(b.classList.contains('lock'))return msg('Đúng ít nhất 6 câu ở bài trước để mở khoá');topic=n.t.id;S.topic=topic;save();buildLesson();show('lesson')}
-  else{if(b.classList.contains('got'))return msg('Bé đã nhận rương này rồi');if(b.classList.contains('lock'))return msg('Hoàn thành 4 bài trước rương để mở');claimChest(n.c)}
+
+$('parkBtn').onclick = () => { raceTopic = topic; raceRange = range; buildPark(); show('parkScr'); };
+$('parkBack').onclick = () => { buildHome(); show('home'); };
+$('raceTopics').onclick = e => { const b = e.target.closest('[data-rt]'); if (b) { raceTopic = b.dataset.rt; buildPark(); } };
+$('raceRanges').onclick = e => { const b = e.target.closest('[data-rr]'); if (b) { raceRange = +b.dataset.rr; buildPark(); } };
+$('raceSubs').onclick = e => { const b = e.target.closest('[data-rs]'); if (b) { S.sub[raceTopic] = b.dataset.rs; save(); buildPark(); } };
+
+function stopRaceBots() {
+  raceActive = false;
+  raceBotTimers.forEach((t, i) => { clearTimeout(t); raceBotTimers[i] = null; });
+}
+
+function updateCarsUI() {
+  const pct = p => Math.min(84, (p / RACE_TOTAL) * 84) + '%';
+  $('carPlayer').style.left = pct(racePlayerPos);
+  $('carBot1').style.left = pct(raceBotPos[0]);
+  $('carBot2').style.left = pct(raceBotPos[1]);
+  $('raceProgTxt').textContent = `Câu ${Math.min(raceIdx + 1, RACE_TOTAL)}/${RACE_TOTAL}`;
+  $('raceScorePill').innerHTML = `${I.star}<span>${racePlayerPos}</span>`;
+}
+
+function scheduleBot(botIdx) {
+  if (!raceActive) return;
+  const delay = rnd(3000, 10000);
+  raceBotTimers[botIdx] = setTimeout(() => {
+    if (!raceActive) return;
+
+    const acc = raceAnswered > 0 ? (racePlayerPos / raceAnswered) : 0.75;
+    let botProb = acc * 0.88 + Math.min(raceStreak * 0.015, 0.1);
+
+    const lead = raceBotPos[botIdx] - racePlayerPos;
+    if (lead >= 2) botProb *= 0.35;
+    else if (lead === 1) botProb *= 0.65;
+    if (raceBotPos[botIdx] >= RACE_TOTAL - 1 && racePlayerPos < RACE_TOTAL) botProb = 0.15;
+
+    botProb = Math.max(0.2, Math.min(0.85, botProb));
+
+    if (Math.random() < botProb && raceBotPos[botIdx] < RACE_TOTAL) {
+      raceBotPos[botIdx]++;
+      updateCarsUI();
+      if (raceBotPos[botIdx] >= RACE_TOTAL) {
+        finishRace(false, botIdx === 0 ? 'Bot 1' : 'Bot 2');
+        return;
+      }
+    }
+    scheduleBot(botIdx);
+  }, delay);
+}
+
+function renderRaceQ() {
+  const q = raceQs[raceIdx];
+  $('rqs').textContent = q.s;
+  $('rqem').innerHTML = q.em;
+  $('rqt').innerHTML = q.t;
+  $('rqt').className = 't' + (q.sm ? ' sm' : '');
+  $('ropts').className = 'opts' + (q.txt ? ' txt' : '') + (q.o.length === 2 ? ' two' : '');
+  $('ropts').innerHTML = q.o.map(v => `<button class="opt" data-v="${esc(v)}">${oh(v)}</button>`).join('');
+  updateCarsUI();
+  speak(q.say, { queue: false });
+}
+
+$('startRaceBtn').onclick = () => {
+  ac(); startMusic();
+  const prevT = topic, prevR = range;
+  topic = raceTopic; range = raceRange;
+  raceQs = genQs(RACE_TOTAL);
+  topic = prevT; range = prevR;
+
+  raceIdx = 0; racePlayerPos = 0; raceStreak = 0; raceAnswered = 0;
+  raceBotPos = [0, 0]; raceActive = true; raceLocked = false;
+  $('raceQuit').innerHTML = I.close;
+  show('raceScr');
+  renderRaceQ();
+  scheduleBot(0);
+  scheduleBot(1);
 };
-function claimChest(c){
-  S.chest[c]=1;const stars=15+c*5,id=randCapy();S.stars+=stars;gotStk(id);
-  showModal(`<h3>Rương thưởng!</h3><div class="mchest">${capyArt(id)}</div><div class="mnote">Sticker mới: ${stkName(id)}</div><div class="mnote">${STARI} +${stars} sao</div><button class="big" id="mOk">Tuyệt quá</button>`);
-  $('mOk').onclick=()=>{closeModal();buildMap(1)};confetti(null,40);sfx('win');
+
+$('ropts').onclick = e => {
+  const b = e.target.closest('.opt');
+  if (!b || raceLocked || !raceActive || b.classList.contains('no')) return;
+  const q = raceQs[raceIdx];
+  const ok = String(b.dataset.v) === String(q.a);
+
+  if (ok) {
+    raceLocked = true;
+    b.classList.add('ok');
+    raceAnswered++;
+    racePlayerPos++;
+    raceStreak++;
+    sfx('ok'); hap('ok'); confetti(b, 16);
+    updateCarsUI();
+
+    if (racePlayerPos >= RACE_TOTAL || raceIdx + 1 >= RACE_TOTAL) {
+      setTimeout(() => finishRace(true, ''), 500);
+      return;
+    }
+    setTimeout(() => {
+      raceIdx++;
+      raceLocked = false;
+      renderRaceQ();
+    }, 650);
+  } else {
+    b.classList.add('no');
+    raceStreak = 0;
+    sfx('bad'); hap('bad');
+    bankAdd(q);
+  }
+};
+
+function finishRace(isWin, winnerName) {
+  stopRaceBots();
+  const bonus = isWin ? 20 : 5;
+  S.stars += bonus;
+  save();
+  sfx(isWin ? 'win' : 'bad');
+  if (isWin) confetti(null, 50);
+
+  const title = isWin ? 'CHIẾN THẮNG RỰC RỠ!' : 'CỐ GẮNG LẦN SAU NHÉ!';
+  const desc = isWin
+    ? `Chúc mừng bé và Capy MacQueen 95 đã về đích đầu tiên sau ${RACE_TOTAL} chặng đua!`
+    : `${winnerName} đã cán đích trước một chút. Bé đạt ${racePlayerPos}/${RACE_TOTAL} bước, thử đua lại nhé!`;
+
+  showModal(`
+    <h3>${title}</h3>
+    <div style="font-size:54px;margin:6px 0">${isWin ? '🏆' : '🏁'}</div>
+    <div class="mnote" style="line-height:1.4">${desc}</div>
+    <div class="mnote">${I.star} +${bonus} sao thưởng</div>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="big alt" id="raceParkBtn" style="margin-top:0;flex:1">Công viên</button>
+      <button class="big" id="raceAgainBtn" style="margin-top:0;flex:1">Đua lại</button>
+    </div>
+  `);
+  speak(isWin ? 'Chúc mừng bé đã chiến thắng đường đua!' : 'Cố gắng lên nhé, bé sắp thắng rồi!');
+  $('raceParkBtn').onclick = () => { closeModal(); buildPark(); show('parkScr'); };
+  $('raceAgainBtn').onclick = () => { closeModal(); $('startRaceBtn').click(); };
 }
-$('mapBtn').onclick=()=>{show('mapScr');buildMap(0)};
-$('mapBack').onclick=()=>{buildHome();show('home')};
+
+$('raceQuit').onclick = () => { stopRaceBots(); buildPark(); show('parkScr'); };
 
 /* ---------- Nhà của Capy: 4 không gian, 12 style, 36 vật phẩm & Cho Capy ăn ---------- */
 const ROOM_ZONES=[
@@ -3197,7 +3410,7 @@ $('roomView').onclick=e=>{
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
   const sk=streakInfo();$('dailySub').textContent=S.daily.days[dkey()]?'Đã xong hôm nay':sk?`Chuỗi ${sk} ngày`:'5 câu mỗi ngày';
-  const done=TOPICS.filter(t=>topicDone(t.id)).length;$('mapSub').textContent=`${done}/${TOPICS.length} bài`}
+  $('parkSub').textContent='Capy Đua Xe 95'}
 $('mascot').onclick=()=>{buildRoom();show('roomScr')};
 
 /* ---------- Chế độ trong màn bài học ---------- */
