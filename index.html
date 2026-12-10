@@ -1188,6 +1188,155 @@ html[data-theme=dark] .pg-card.ice,html[data-theme=dark] .park-setup-hero.ice{ba
 @keyframes iceTw{50%{opacity:.35}}
 .mnote{display:flex;align-items:center;justify-content:center;gap:6px}
 .mnote svg{width:22px;height:22px;flex:none}
+
+/* ===== FIX: Đầu Bếp Nhí Capy vừa màn hình dọc & ngang trên mobile ===== */
+#cookScr.on{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  max-width:1360px;
+  padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#cookScr .top{
+  flex:0 0 auto;
+  margin-bottom:8px;
+}
+#cookScr .cook-wrap{
+  flex:1 1 0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  overflow:hidden;
+}
+#cookScr .cook-left-col{
+  flex:0 0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:0;
+}
+#cookScr .cook-stage{
+  flex:0 0 auto;
+  max-height:24dvh;
+  min-height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:20px;
+}
+#cookScr .cook-stage svg.kscene{
+  width:100%;
+  height:100%;
+  max-height:24dvh;
+  object-fit:cover;
+}
+#cookScr .cook-ing-grid{
+  flex:0 0 auto;
+  padding:6px;
+  gap:5px;
+  border-radius:16px;
+}
+#cookScr .ing-card{
+  padding:4px 3px;
+  border-radius:12px;
+  gap:2px;
+}
+#cookScr .ing-ico{
+  width:24px;
+  height:24px;
+}
+#cookScr .ing-ico svg{
+  width:22px;
+  height:22px;
+}
+#cookScr .ing-name{
+  font-size:10.5px;
+}
+#cookScr .ing-pts{
+  font-size:11px;
+}
+#cookScr .cook-right-col{
+  flex:1 1 0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+#cookScr .cook-right-col .right{
+  flex:1 1 0;
+  min-height:0;
+  padding:10px;
+  border-radius:22px;
+  gap:8px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+#cookScr .cook-right-col .q{
+  flex:1 1 0;
+  min-height:0;
+  padding:8px 10px;
+  border-radius:18px;
+  gap:4px;
+}
+#cookScr .cook-right-col .q .t{
+  font-size:clamp(24px,6vw,40px);
+}
+#cookScr .cook-right-col .q .s{
+  font-size:clamp(14px,2.2dvh,20px);
+}
+#cookScr .cook-right-col .q .em{
+  font-size:clamp(22px,5vw,36px);
+}
+#cookScr .cook-right-col .opts{
+  flex:0 0 auto;
+  gap:8px;
+  margin-top:0;
+}
+#cookScr .cook-right-col .opt{
+  padding:clamp(10px,2.2dvh,22px) 4px;
+  font-size:clamp(20px,5vw,32px);
+  border-radius:16px;
+}
+
+/* Chế độ xoay ngang (áp dụng cho cả mobile màn hình nhỏ) */
+@media (orientation:landscape){
+  #cookScr .cook-wrap{
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:10px;
+    align-items:stretch;
+  }
+  #cookScr .cook-left-col,
+  #cookScr .cook-right-col{
+    height:100%;
+    min-height:0;
+  }
+  #cookScr .cook-stage{
+    flex:1 1 0;
+    min-height:0;
+    max-height:none;
+  }
+  #cookScr .cook-stage svg.kscene{
+    max-height:none;
+  }
+  #cookScr .cook-right-col .q .t{
+    font-size:clamp(22px,5.5dvh,44px);
+  }
+  #cookScr .cook-right-col .q .s{
+    font-size:clamp(13px,3dvh,20px);
+  }
+  #cookScr .cook-right-col .opt{
+    padding:clamp(8px,2.5dvh,24px) 4px;
+    font-size:clamp(18px,4.5dvh,34px);
+  }
+}
+
 </style>
 </head>
 <body>
