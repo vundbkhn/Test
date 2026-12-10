@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Bé Học Toán</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -817,6 +817,10 @@ html[data-theme=dark] #roomView .feed-dock{background:rgba(30,36,71,.98)}
 body:has(.shop-modal.on) #roomView *{animation-play-state:paused!important}
 html:has(.shop-modal.on),body:has(.shop-modal.on){overflow:hidden}
 #roomShop{touch-action:pan-y;overscroll-behavior-y:contain}
+
+/* ===== Tắt zoom bằng chạm: chụm 2 ngón, bấm đúp ===== */
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.pill,[role=button]{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -3246,6 +3250,17 @@ applyTheme();
 
 setIcons();buildHome();checkUpdate(1);
 
+</script>
+<script>
+/* Chặn zoom: chụm nhiều ngón (iOS Safari bỏ qua user-scalable), bấm đúp, Ctrl+cuộn chuột */
+(function(){
+  var o={passive:false};
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},o)});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},o);
+  document.addEventListener('dblclick',function(e){e.preventDefault()},o);
+  document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},o);
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='0'))e.preventDefault()});
+})();
 </script>
 </body>
 </html>
