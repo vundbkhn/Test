@@ -840,10 +840,25 @@ input,textarea,select{touch-action:manipulation}
 .pg-title{font-size:18px;font-weight:900;line-height:1.2}
 .pg-tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:rgba(255,255,255,.85);color:#4a5a85}
 .pg-desc{font-size:13px;font-weight:700;color:#5e6e99;line-height:1.3}
+.pg-go{margin-top:4px;display:inline-flex;align-items:center;gap:4px;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(160deg,#ff6b6b,#e63946);box-shadow:0 4px 10px rgba(230,57,70,.26)}
+.pg-card.cook .pg-go{background:linear-gradient(160deg,#f45d8b,#d83b7a);box-shadow:0 4px 10px rgba(216,59,122,.26)}
+.park-setup-hero{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:20px;margin-bottom:10px;background:linear-gradient(160deg,#fff3f2,#ffe1df);border:2px solid rgba(230,57,70,.18)}
+.park-setup-hero.cook{background:linear-gradient(160deg,#fdf2ff,#f7d8ff);border-color:rgba(216,59,122,.18)}
+.park-setup-hero .psh-art{width:76px;height:46px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.park-setup-hero .psh-art svg{width:100%;height:100%}
+.park-setup-hero .psh-info{flex:1;min-width:0;text-align:left}
+.park-setup-hero .psh-name{font-size:17px;font-weight:900;color:var(--ink);line-height:1.2}
+.park-setup-hero .psh-sub{font-size:12.5px;font-weight:700;color:#5e6e99;margin-top:2px}
 .dish-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
 @media(max-width:520px){.dish-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dish-btn{background:var(--soft);border:2.5px solid var(--line);border-radius:16px;padding:8px 6px;cursor:pointer;font-family:inherit;color:var(--ink);font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.15s}
 .dish-btn.sel{border-color:#d83b7a;background:#fff0f7;box-shadow:0 4px 12px rgba(216,59,122,.18)}
+.dish-ico{width:62px;height:48px;display:flex;align-items:center;justify-content:center}
+.dish-ico svg{width:100%;height:100%;overflow:visible}
+.dish-showcase{position:relative;margin:8px auto 10px;width:220px;height:168px;border-radius:26px;background:radial-gradient(circle at 50% 42%,#fff9e6 0%,#ffe4f0 68%,#fbd0e4 100%);border:3px solid #fff;box-shadow:0 10px 26px rgba(216,59,122,.22),inset 0 2px 10px rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.dish-showcase svg{width:186px;height:145px;filter:drop-shadow(0 8px 12px rgba(122,40,88,.18));animation:dishPop .45s cubic-bezier(.22,1.25,.36,1) both}
+.dish-name-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:99px;background:linear-gradient(160deg,#fff0f7,#ffe0ef);border:2px solid #f7b8d4;color:#a61e5c;font-size:16px;font-weight:900;margin-bottom:4px}
+@keyframes dishPop{0%{transform:scale(.45) translateY(18px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
 
 /* Màn hình Nấu ăn */
 .cook-wrap{display:flex;flex-direction:column;gap:10px}
@@ -892,6 +907,11 @@ html[data-theme=dark] .cook-ing-grid{background:#1d2647}
 html[data-theme=dark] .ing-card.active{background:#3a2f22;border-color:#ff9f1c}
 html[data-theme=dark] .ing-card.done{background:#1b382c;border-color:#2fb766}
 html[data-theme=dark] .dish-btn.sel{background:#3d2238}
+html[data-theme=dark] .park-setup-hero{background:linear-gradient(160deg,#3b2530,#2a1d28);border-color:rgba(255,107,107,.25)}
+html[data-theme=dark] .park-setup-hero.cook{background:linear-gradient(160deg,#352242,#261a33);border-color:rgba(244,93,139,.25)}
+html[data-theme=dark] .park-setup-hero .psh-sub{color:#a8b8e0}
+html[data-theme=dark] .dish-showcase{background:radial-gradient(circle at 50% 42%,#3d2d4a 0%,#2a1d36 100%);border-color:#533b66}
+html[data-theme=dark] .dish-name-pill{background:#3d2238;border-color:#783862;color:#ffb3d6}
 
 </style>
 </head>
@@ -928,7 +948,7 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
   <div class="top"><button class="pill ib sq" id="dailyBack"></button><h2 style="margin:0">Thử thách hằng ngày</h2><span style="width:50px"></span></div>
   <div id="dailyBody"></div><button class="big" id="dailyGo"></button>
 </section>
-<!-- CÔNG VIÊN TRUNG TÂM TRÒ CHƠI -->
+<!-- CÔNG VIÊN TRUNG TÂM TRÒ CHƠI (CHỈ HIỆN CÁC TRÒ CHƠI) -->
 <section id="parkScr" class="screen">
   <div class="top">
     <button class="pill ib sq" id="parkBack"></button>
@@ -936,11 +956,10 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
     <div class="pill ib" id="parkWal"></div>
   </div>
 
-  <div class="panel" style="margin-top:12px;padding:14px 16px">
-    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:2px 0 8px">Chọn trò chơi yêu thích</div>
-    <div class="park-games" id="parkGames">
-      <button type="button" class="pg-card race sel" data-pg="race">
-        <span class="pg-chk">✓</span>
+  <div class="panel" style="margin-top:12px;padding:16px">
+    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:2px 0 12px;text-align:center">Chọn trò chơi yêu thích</div>
+    <div class="park-games" id="parkGames" style="margin-bottom:2px">
+      <button type="button" class="pg-card race" data-pg="race">
         <div class="pg-art">
           <svg viewBox="0 0 140 76">
             <ellipse cx="70" cy="68" rx="54" ry="6" fill="rgba(30,42,82,.14)"/>
@@ -962,17 +981,15 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
         <div class="pg-title">Capy Đua Xe</div>
         <span class="pg-tag">50 chặng đua</span>
         <div class="pg-desc">Đua xe 3 làn cùng MacQueen 95 về đích</div>
+        <span class="pg-go">Chọn chơi ›</span>
       </button>
 
       <button type="button" class="pg-card cook" data-pg="cook">
-        <span class="pg-chk">✓</span>
         <div class="pg-art">
           <svg viewBox="0 0 140 76">
             <ellipse cx="70" cy="69" rx="54" ry="6" fill="rgba(122,40,88,.14)"/>
-            <!-- Mũ đầu bếp -->
             <path d="M48 22c-6 0-10-4-9-9 1-5 6-7 10-5 3-5 12-5 15 0 4-2 9 0 10 5 1 5-3 9-9 9z" fill="#fff" stroke="#e2d6f3" stroke-width="1.5"/>
             <rect x="49" y="19" width="24" height="4.5" rx="2" fill="#f45d8b"/>
-            <!-- Đầu Capy đầu bếp -->
             <ellipse cx="61" cy="34" rx="14" ry="12" fill="#d28a45"/>
             <circle cx="50" cy="25" r="3.8" fill="#8d5c3b"/>
             <circle cx="72" cy="25" r="3.8" fill="#8d5c3b"/>
@@ -981,11 +998,9 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
             <circle cx="52" cy="36" r="2.4" fill="#ff8fab" opacity=".65"/>
             <circle cx="70" cy="36" r="2.4" fill="#ff8fab" opacity=".65"/>
             <path d="M58 38q3 3.5 6 0" stroke="#5c361d" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <!-- Tạp dề hồng + chảo + bánh burger -->
             <path d="M49 45h24l3 16H46z" rx="4" fill="#f45d8b"/>
             <rect x="36" y="55" width="46" height="9" rx="4.5" fill="#2f3b5c"/>
             <rect x="38" y="64" width="42" height="5" rx="2.5" fill="#d83b7a"/>
-            <!-- Đĩa bánh burger -->
             <ellipse cx="104" cy="49" rx="20" ry="5.5" fill="#fff" stroke="#dce5fa" stroke-width="1.5"/>
             <path d="M90 45c0-8 28-8 28 0z" fill="#f6aa1c"/>
             <rect x="89" y="45" width="30" height="3.5" rx="1.7" fill="#52b788"/>
@@ -995,15 +1010,29 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
         <div class="pg-title">Đầu Bếp Nhí Capy</div>
         <span class="pg-tag">50 điểm nguyên liệu</span>
         <div class="pg-desc">Tích luỹ nguyên liệu (1–10 điểm) &amp; nấu món ngon</div>
+        <span class="pg-go">Chọn chơi ›</span>
       </button>
     </div>
+  </div>
+</section>
+
+<!-- MÀN HÌNH LỰA CHỌN BẮT ĐẦU CHƠI -->
+<section id="parkSetupScr" class="screen">
+  <div class="top">
+    <button class="pill ib sq" id="parkSetupBack"></button>
+    <h2 style="margin:0" id="parkSetupTitle">Capy Đua Xe</h2>
+    <div class="pill ib" id="parkSetupWal"></div>
+  </div>
+
+  <div class="panel" style="margin-top:12px;padding:14px 16px">
+    <div id="parkSetupHero" class="park-setup-hero"></div>
 
     <div id="cookDishWrap" style="display:none;margin-bottom:12px">
-      <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:6px 0">Chọn món ăn muốn chế biến</div>
+      <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:4px 0 6px">Chọn món ăn muốn chế biến</div>
       <div class="dish-row" id="cookDishes"></div>
     </div>
 
-    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:8px 0 6px">1. Chọn loại bài học</div>
+    <div style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:6px 0 6px">1. Chọn loại bài học</div>
     <div class="grid g4" id="raceTopics" style="max-height:210px;overflow-y:auto;padding:2px"></div>
 
     <div id="raceSubWrap" style="display:none">
@@ -1014,7 +1043,7 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
     <div id="raceRh" style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:10px 0 6px">2. Chọn phạm vi</div>
     <div class="rgrid" id="raceRanges"></div>
 
-    <button class="big" id="startParkGameBtn" style="margin-top:14px;background:linear-gradient(160deg,#ff6b6b,#e63946);box-shadow:0 8px 20px rgba(230,57,70,.35)">Vào đường đua (50 chặng)!</button>
+    <button class="big" id="startParkGameBtn" style="margin-top:14px;background:linear-gradient(160deg,#ff6b6b,#e63946);box-shadow:0 8px 20px rgba(230,57,70,.35)">Bắt đầu chơi!</button>
   </div>
 </section>
 
@@ -1251,7 +1280,7 @@ html[data-theme=dark] .dish-btn.sel{background:#3d2238}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.7.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.7.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -2950,20 +2979,155 @@ const COOK_DISHES = [
 
 let selectedDishId = 'burger';
 
+const DISH_SVG = {
+  burger: `<svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="118" rx="74" ry="15" fill="rgba(122,40,88,.14)"/>
+    <ellipse cx="90" cy="112" rx="72" ry="16" fill="#e2e8f5"/>
+    <ellipse cx="90" cy="108" rx="66" ry="13" fill="#ffffff"/>
+    <!-- Đế bánh mì -->
+    <path d="M40 94h100c0 14-14 19-50 19s-50-5-50-19z" fill="#e08e26"/>
+    <rect x="40" y="90" width="100" height="7" rx="3.5" fill="#f6aa1c"/>
+    <!-- Thịt nướng -->
+    <rect x="35" y="77" width="110" height="15" rx="7.5" fill="#6f3722"/>
+    <path d="M48 83h16M82 83h18M116 83h16" stroke="#4a2011" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Phô mai tan chảy -->
+    <path d="M36 75h108l-14 13-18-9-22 14-20-13-18 9z" fill="#ffbe0b"/>
+    <!-- Cà chua đỏ -->
+    <rect x="40" y="68" width="46" height="8" rx="4" fill="#ef233c"/>
+    <rect x="94" y="68" width="46" height="8" rx="4" fill="#ef233c"/>
+    <!-- Rau xà lách xanh giòn -->
+    <path d="M32 65q10-8 20 0t20 0t20 0t20 0t20 0t16 0q-6 9-16 6t-20 0t-20 0t-20 0t-20 0t-20-6z" fill="#52b788"/>
+    <!-- Nắp bánh mì vàng ươm rắc mè -->
+    <path d="M38 62c0-34 104-34 104 0z" fill="#f6aa1c"/>
+    <path d="M50 52c8-16 42-22 64-12" stroke="#ffcf66" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g fill="#fff8e1">
+      <ellipse cx="66" cy="42" rx="3.2" ry="1.8" transform="rotate(-18 66 42)"/>
+      <ellipse cx="88" cy="36" rx="3.2" ry="1.8"/>
+      <ellipse cx="110" cy="41" rx="3.2" ry="1.8" transform="rotate(18 110 41)"/>
+      <ellipse cx="76" cy="50" rx="3" ry="1.7" transform="rotate(-10 76 50)"/>
+      <ellipse cx="100" cy="49" rx="3" ry="1.7" transform="rotate(12 100 49)"/>
+    </g>
+  </svg>`,
+  pizza: `<svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="118" rx="74" ry="14" fill="rgba(122,40,88,.14)"/>
+    <ellipse cx="90" cy="86" rx="74" ry="40" fill="#d99b52"/>
+    <ellipse cx="90" cy="82" rx="72" ry="38" fill="#f0b667"/>
+    <!-- Phô mai vàng tan chảy -->
+    <ellipse cx="90" cy="82" rx="60" ry="30" fill="#ffe169"/>
+    <!-- Đường cắt miếng pizza -->
+    <g stroke="#e59838" stroke-width="1.8" opacity=".65">
+      <line x1="90" y1="52" x2="90" y2="112"/>
+      <line x1="32" y1="82" x2="148" y2="82"/>
+      <line x1="48" y1="61" x2="132" y2="103"/>
+      <line x1="132" y1="61" x2="48" y2="103"/>
+    </g>
+    <!-- Xúc xích Pepperoni -->
+    <g fill="#d62828">
+      <ellipse cx="68" cy="68" rx="9" ry="5.5"/>
+      <ellipse cx="112" cy="68" rx="9" ry="5.5"/>
+      <ellipse cx="90" cy="82" rx="9.5" ry="5.8"/>
+      <ellipse cx="62" cy="92" rx="9" ry="5.5"/>
+      <ellipse cx="116" cy="91" rx="9" ry="5.5"/>
+      <ellipse cx="90" cy="100" rx="8.5" ry="5"/>
+    </g>
+    <!-- Ớt chuông xanh & nấm & lá húng quế -->
+    <circle cx="88" cy="64" r="5" fill="none" stroke="#40916c" stroke-width="2.6"/>
+    <circle cx="126" cy="80" r="5" fill="none" stroke="#40916c" stroke-width="2.6"/>
+    <circle cx="52" cy="79" r="5" fill="none" stroke="#40916c" stroke-width="2.6"/>
+    <ellipse cx="75" cy="98" rx="5" ry="3.5" fill="#bc8a5f"/>
+    <ellipse cx="106" cy="79" rx="5" ry="3.5" fill="#bc8a5f"/>
+    <path d="M84 76c4-5 10-5 12 0c-4 3-8 3-12 0z" fill="#52b788"/>
+  </svg>`,
+  pancake: `<svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="120" rx="74" ry="14" fill="rgba(122,40,88,.14)"/>
+    <ellipse cx="90" cy="114" rx="70" ry="15" fill="#dce5fa"/>
+    <ellipse cx="90" cy="110" rx="64" ry="12" fill="#ffffff"/>
+    <!-- 3 tầng bánh Pancake vàng ươm -->
+    <ellipse cx="90" cy="101" rx="48" ry="13" fill="#c9731e"/>
+    <ellipse cx="90" cy="97" rx="48" ry="12" fill="#e69532"/>
+    <ellipse cx="90" cy="87" rx="46" ry="12.5" fill="#c9731e"/>
+    <ellipse cx="90" cy="83" rx="46" ry="11.5" fill="#eda340"/>
+    <ellipse cx="90" cy="73" rx="44" ry="12" fill="#c9731e"/>
+    <ellipse cx="90" cy="69" rx="44" ry="11" fill="#f5b656"/>
+    <!-- Mật ong rưới chảy mềm mại -->
+    <path d="M54 68c12-6 60-6 72 0c4 3 4 12 0 14c-4 2-6-6-10-4c-4 2-3 15-8 16c-5 1-6-12-11-11c-5 1-5 17-10 17c-5 0-5-15-10-16c-5-1-6 11-11 9c-5-2-4-14-8-14c-4 0-6 6-9 2c-3-3-1-10 5-13z" fill="#d97706" opacity=".9"/>
+    <!-- Viên bơ vàng trên đỉnh -->
+    <path d="M77 62l13-5 13 5v6l-13 5-13-5z" fill="#ffe66d"/>
+    <!-- Dâu tây đỏ mọng & việt quất -->
+    <path d="M62 56c-6 0-10 4-8 10c1.5 5 6.5 8 8 9c1.5-1 6.5-4 8-9c2-6-2-10-8-10z" fill="#ff3b5c"/>
+    <path d="M57 55l5 3 5-3-3-3-2 2-2-2z" fill="#40916c"/>
+    <path d="M116 58c-5.5 0-9 4-7.5 9.5c1.5 4.5 6 7.5 7.5 8.5c1.5-1 6-4 7.5-8.5c1.5-5.5-2-9.5-7.5-9.5z" fill="#ff3b5c"/>
+    <path d="M111 57l5 3 5-3-3-3-2 2-2-2z" fill="#40916c"/>
+    <circle cx="74" cy="69" r="4.5" fill="#3a6ea5"/>
+    <circle cx="105" cy="70" r="4.5" fill="#3a6ea5"/>
+  </svg>`,
+  pasta: `<svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="120" rx="68" ry="13" fill="rgba(122,40,88,.14)"/>
+    <!-- Tô sứ trắng sâu lòng -->
+    <path d="M32 82h116c-4 26-22 36-58 36s-54-10-58-36z" fill="#e2e8f5"/>
+    <ellipse cx="90" cy="82" rx="58" ry="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Cuộn sợi mì Ý vàng óng -->
+    <path d="M44 82c8-24 84-24 92 0c-14 10-78 10-92 0z" fill="#ffb703"/>
+    <path d="M50 78c16-14 64-14 80 0M54 72c18-12 54-12 72 0M48 84c24-8 60-8 84 0" stroke="#fb8500" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Sốt cà chua thịt bằm đỏ au -->
+    <ellipse cx="90" cy="72" rx="30" ry="12" fill="#d62828"/>
+    <!-- 3 viên thịt bò nướng -->
+    <circle cx="76" cy="70" r="8" fill="#7f3b24"/>
+    <circle cx="103" cy="71" r="8" fill="#7f3b24"/>
+    <circle cx="90" cy="63" r="8.5" fill="#8f4329"/>
+    <!-- Phô mai bào & lá húng quế tươi -->
+    <g fill="#fff8d6">
+      <circle cx="82" cy="63" r="1.6"/><circle cx="96" cy="65" r="1.6"/>
+      <circle cx="88" cy="73" r="1.6"/><circle cx="94" cy="59" r="1.6"/>
+    </g>
+    <path d="M86 54c-6-6-14-4-14 2c4 2 10 1 14-2z" fill="#40916c"/>
+    <path d="M93 54c6-6 14-4 14 2c-4 2-10 1-14-2z" fill="#52b788"/>
+  </svg>`
+};
+
 function buildPark() {
   $('parkBack').innerHTML = I.back;
   $('parkWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
+}
 
-  document.querySelectorAll('#parkGames .pg-card').forEach(btn => {
-    btn.classList.toggle('sel', btn.dataset.pg === parkGame);
-  });
+function buildParkSetup() {
+  $('parkSetupBack').innerHTML = I.back;
+  $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${S.stars}</span>`;
+
+  const isCook = parkGame === 'cook';
+  $('parkSetupTitle').textContent = isCook ? 'Đầu Bếp Nhí Capy' : 'Capy Đua Xe';
+
+  const hero = $('parkSetupHero');
+  hero.className = 'park-setup-hero' + (isCook ? ' cook' : '');
+  hero.innerHTML = isCook ? `
+    <div class="psh-art">${DISH_SVG[selectedDishId] || DISH_SVG.burger}</div>
+    <div class="psh-info">
+      <div class="psh-name">Đầu Bếp Nhí Capy</div>
+      <div class="psh-sub">Tích luỹ đủ 50 điểm nguyên liệu để hoàn thành món ăn</div>
+    </div>
+  ` : `
+    <div class="psh-art">
+      <svg viewBox="0 0 140 76">
+        <rect x="18" y="34" width="104" height="26" rx="13" fill="#e63946"/>
+        <path d="M42 34l14-14h30l14 14z" fill="#ff758f"/>
+        <circle cx="68" cy="28" r="12" fill="#d28a45"/>
+        <path d="M32 48l22-7-7 9 18-5-24 10 6-7z" fill="#ffd23a"/>
+        <text x="94" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd23a">95</text>
+        <circle cx="42" cy="60" r="10" fill="#1e2a52"/><circle cx="98" cy="60" r="10" fill="#1e2a52"/>
+      </svg>
+    </div>
+    <div class="psh-info">
+      <div class="psh-name">Capy Đua Xe</div>
+      <div class="psh-sub">Vượt qua 50 chặng đua cùng MacQueen 95 về đích</div>
+    </div>
+  `;
 
   const dishWrap = $('cookDishWrap');
-  if (parkGame === 'cook') {
+  if (isCook) {
     dishWrap.style.display = 'block';
     $('cookDishes').innerHTML = COOK_DISHES.map(d => `
       <button type="button" class="dish-btn ${d.id === selectedDishId ? 'sel' : ''}" data-dish="${d.id}">
-        <span style="font-size:24px;line-height:1">${d.emoji}</span>
+        <div class="dish-ico">${DISH_SVG[d.id] || ''}</div>
         <span>${d.name}</span>
       </button>
     `).join('');
@@ -2993,12 +3157,12 @@ function buildPark() {
   } else sw.style.display = 'none';
 
   const startBtn = $('startParkGameBtn');
-  if (parkGame === 'cook') {
-    startBtn.textContent = 'Vào bếp nấu ăn ngay! (50 điểm)';
+  if (isCook) {
+    startBtn.textContent = 'Bắt đầu nấu ăn (50 điểm)!';
     startBtn.style.background = 'linear-gradient(160deg,#f45d8b,#d83b7a)';
     startBtn.style.boxShadow = '0 8px 20px rgba(216,59,122,.35)';
   } else {
-    startBtn.textContent = 'Vào đường đua (50 chặng)!';
+    startBtn.textContent = 'Bắt đầu đua xe (50 chặng)!';
     startBtn.style.background = 'linear-gradient(160deg,#ff6b6b,#e63946)';
     startBtn.style.boxShadow = '0 8px 20px rgba(230,57,70,.35)';
   }
@@ -3006,17 +3170,22 @@ function buildPark() {
 
 $('parkBtn').onclick = () => { raceTopic = topic; raceRange = range; buildPark(); show('parkScr'); };
 $('parkBack').onclick = () => { buildHome(); show('home'); };
+$('parkSetupBack').onclick = () => { buildPark(); show('parkScr'); };
 $('parkGames').onclick = e => {
   const b = e.target.closest('[data-pg]');
-  if (b) { parkGame = b.dataset.pg; buildPark(); }
+  if (b) {
+    parkGame = b.dataset.pg;
+    buildParkSetup();
+    show('parkSetupScr');
+  }
 };
 $('cookDishes').onclick = e => {
   const b = e.target.closest('[data-dish]');
-  if (b) { selectedDishId = b.dataset.dish; buildPark(); }
+  if (b) { selectedDishId = b.dataset.dish; buildParkSetup(); }
 };
-$('raceTopics').onclick = e => { const b = e.target.closest('[data-rt]'); if (b) { raceTopic = b.dataset.rt; buildPark(); } };
-$('raceRanges').onclick = e => { const b = e.target.closest('[data-rr]'); if (b) { raceRange = +b.dataset.rr; buildPark(); } };
-$('raceSubs').onclick = e => { const b = e.target.closest('[data-rs]'); if (b) { S.sub[raceTopic] = b.dataset.rs; save(); buildPark(); } };
+$('raceTopics').onclick = e => { const b = e.target.closest('[data-rt]'); if (b) { raceTopic = b.dataset.rt; buildParkSetup(); } };
+$('raceRanges').onclick = e => { const b = e.target.closest('[data-rr]'); if (b) { raceRange = +b.dataset.rr; buildParkSetup(); } };
+$('raceSubs').onclick = e => { const b = e.target.closest('[data-rs]'); if (b) { S.sub[raceTopic] = b.dataset.rs; save(); buildParkSetup(); } };
 
 function stopRaceBots() {
   raceActive = false;
@@ -3292,7 +3461,11 @@ function renderKitchenScene(doneCount, isCookingFinale) {
         <line x1="428" y1="212" x2="440" y2="224" stroke="#64748b" stroke-width="2.5"/>
       </g>
 
-      <!-- Tay trái bưng đĩa bánh/món ăn nóng hổi -->
+      <!-- Tay trái bưng đĩa món ăn nóng hổi -->
+      ${isCookingFinale ? `
+      <g transform="translate(544 118)">
+        <svg viewBox="0 0 180 140" width="144" height="112">${(DISH_SVG[cookDish.id] || DISH_SVG.burger).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
+      </g>` : `
       <g transform="translate(550 156)">
         <ellipse cx="64" cy="34" rx="64" ry="14" fill="#e2e8f5"/>
         <ellipse cx="64" cy="30" rx="58" ry="11" fill="#fff"/>
@@ -3300,8 +3473,7 @@ function renderKitchenScene(doneCount, isCookingFinale) {
         <ellipse cx="44" cy="15" rx="3" ry="1.5" fill="#fff5d6"/>
         <ellipse cx="64" cy="12" rx="3" ry="1.5" fill="#fff5d6"/>
         <ellipse cx="84" cy="16" rx="3" ry="1.5" fill="#fff5d6"/>
-        ${isCookingFinale ? `<text x="64" y="24" text-anchor="middle" font-size="34">${cookDish.emoji}</text>` : ''}
-      </g>
+      </g>`}
     </g>
 
     <!-- Đồ dùng & nguyên liệu trên bàn bên TRÁI -->
@@ -3513,13 +3685,14 @@ function finishCooking() {
     sfx('win');
     confetti(null, 55);
 
+    const dishArt = DISH_SVG[cookDish.id] || DISH_SVG.burger;
     showModal(`
-      <h3>HOÀN THÀNH MÓN ĂN!</h3>
-      <div style="font-size:62px;margin:6px 0">${cookDish.emoji}</div>
-      <div class="mnote" style="line-height:1.45">
-        Chúc mừng Đầu bếp nhí Capy đã tích luỹ đủ <b>${COOK_TOTAL}/${COOK_TOTAL}</b> điểm nguyên liệu và chế biến thành công món <b>${cookDish.name}</b>!
+      <h3>MÓN NGON HOÀN THÀNH!</h3>
+      <div class="dish-showcase">
+        ${dishArt}
       </div>
-      <div class="mnote">${I.star} +${bonus} sao thưởng</div>
+      <div class="dish-name-pill">${cookDish.emoji} ${cookDish.name}</div>
+      <div class="mnote" style="margin-top:6px">${I.star} +${bonus} sao thưởng</div>
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="big alt" id="cookParkBtn" style="margin-top:0;flex:1">Công viên</button>
         <button class="big" id="cookAgainBtn" style="margin-top:0;flex:1;background:linear-gradient(160deg,#f45d8b,#d83b7a)">Nấu món mới</button>
