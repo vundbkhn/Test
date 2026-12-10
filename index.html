@@ -819,8 +819,10 @@ html:has(.shop-modal.on),body:has(.shop-modal.on){overflow:hidden}
 #roomShop{touch-action:pan-y;overscroll-behavior-y:contain}
 
 /* ===== Tắt zoom bằng chạm: chụm 2 ngón, bấm đúp ===== */
-html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-button,.pill,[role=button]{touch-action:manipulation}
+/* pan-x pan-y = chỉ cho vuốt, không cho chụm/bấm đúp để zoom (đặt cho mọi phần tử; các vùng cuộn riêng đã có touch-action riêng nên vẫn thắng) */
+*{touch-action:pan-x pan-y}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,textarea,select{touch-action:manipulation}
 </style>
 </head>
 <body>
