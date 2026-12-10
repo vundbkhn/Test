@@ -1,5 +1,5 @@
 {
-  "version": "3.7.1",
+  "version": "3.9.1",
   "app": "Bé Học Toán",
-  "notes": "Tách luồng Công viên trò chơi (chỉ hiện danh sách game, bấm vào game mới mở màn hình chọn bài & bắt đầu) và hiển thị hình minh họa món ăn hoàn thành sau khi nấu xong."
+  "notes": "Popup chiến thắng đua xe sinh động hơn (tia sáng, cúp, sao, xe về đích, pháo giấy) và màn thiết lập trò chơi gọn lại để vừa 1 màn hình dọc."
 }

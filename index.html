@@ -913,6 +913,263 @@ html[data-theme=dark] .park-setup-hero .psh-sub{color:#a8b8e0}
 html[data-theme=dark] .dish-showcase{background:radial-gradient(circle at 50% 42%,#3d2d4a 0%,#2a1d36 100%);border-color:#533b66}
 html[data-theme=dark] .dish-name-pill{background:#3d2238;border-color:#783862;color:#ffb3d6}
 
+
+/* ===== v3.8.0: iOS 27 Liquid Glass — mỗi khung / nút chỉ còn 1 lớp, không bóng đổ, không viền 3D ===== */
+:root{
+  --glass:rgba(255,255,255,.5);
+  --glass2:rgba(255,255,255,.76);
+  --gb:1px solid rgba(255,255,255,.88);
+  --gs:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(80,100,170,.16);
+  --gblur:blur(22px) saturate(180%);
+  --gtint:inset 0 1px 0 rgba(255,255,255,.5);
+}
+html[data-theme=dark]{
+  --glass:rgba(52,62,112,.42);
+  --glass2:rgba(32,39,80,.76);
+  --gb:1px solid rgba(255,255,255,.16);
+  --gs:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.06);
+  --gtint:inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+/* --- Khung kính: 1 lớp nền mờ + 1 viền mảnh --- */
+.pill,.panel,.card,.card.tc,.sk,.wrow,.lic,.qb,.lm,.mascot,.dstreak,.dcal,.tb-ic,.rc,#rs,#msg,.mapzone,.mi,
+.pg-card,.park-setup-hero,.dish-btn,.ing-card,.cook-ing-grid,.cook-chip,.rtabs,.rstyles,.rfed-pill,.feed-dock,.rbub,.shopt,.lbl,.opt{
+  background:var(--glass);border:var(--gb);box-shadow:var(--gs);text-shadow:none;
+  -webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);
+}
+.right,html[data-theme=dark] .right,.sk,html[data-theme=dark] .sk,.wrow,html[data-theme=dark] .wrow,.ovc,html[data-theme=dark] .ovc{
+  background:var(--glass2);border:var(--gb);box-shadow:var(--gs);
+  -webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);
+}
+.card{border-width:1.5px}
+.card.sel,.card.tc.sel,.pill.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--glass2));box-shadow:var(--gs)}
+.card.tc{margin-bottom:0}
+.left,.roomsvg,#roomView,.cook-stage,#raceTrack,.cook-stage.cooking-now{box-shadow:none}
+.cook-stage{border:var(--gb)}
+.mi{border-width:2px}
+.mn.done .mi{border-color:#34c759;box-shadow:var(--gs)}
+.mn em,#mapBody .mn em{box-shadow:none}
+.dc.td{box-shadow:none;outline:2px solid #ff8a1f;outline-offset:-2px}
+.aprs,.aprt.sel .aprs{box-shadow:none}
+.aprs{outline:1px solid rgba(120,130,170,.3);outline-offset:-1px}
+.aprt.sel .aprs{outline:3px solid var(--ac);outline-offset:-3px}
+
+/* --- Nút chính: kính nhuộm màu, phẳng, không bóng 3D --- */
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,
+#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{
+  background:linear-gradient(160deg,var(--ac2),var(--ac));
+  border:1px solid rgba(255,255,255,.5);box-shadow:var(--gtint);color:#fff;text-shadow:none;
+}
+#again{--ac:#2f6fe4;--ac2:#6aa2ff}
+#rvBtn,#wrongAll,#wrongBtn,#dailyGo,#openShopBtn{--ac:#ff8a1f;--ac2:#ffc56b}
+#feedBtn{--ac:#28a745;--ac2:#5fd68a}#feedBtn.on{--ac:#d63031;--ac2:#ff7675}
+.pg-go{--ac:#e63946;--ac2:#ff6b6b}.pg-card.cook .pg-go{--ac:#d83b7a;--ac2:#f45d8b;background:linear-gradient(160deg,var(--ac2),var(--ac));box-shadow:var(--gtint)}
+#startParkGameBtn{--ac:#e63946;--ac2:#ff6b6b}
+#cookAgainBtn{--ac:#d83b7a;--ac2:#f45d8b}
+#dailyGo:disabled{background:rgba(120,130,170,.3);border-color:transparent;box-shadow:none;color:#6a7aa8}
+.rtab.sel{--ac:#2f6fe4;--ac2:#6aa2ff}
+.rstb.sel{--ac:#2f6fe4;--ac2:#6aa2ff}
+
+/* --- Nút phụ: kính trong --- */
+.big.alt,#lesson .big.alt,#home2,html[data-theme=dark] .big.alt{
+  background:var(--glass);border:var(--gb);box-shadow:var(--gs);color:var(--ink);
+  -webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);
+}
+.tabs.seg .pill.sel{background:var(--glass2);box-shadow:var(--gs);border:var(--gb)}
+.tl #wrongBtn{background:none;border:0;box-shadow:none}
+
+/* --- Nhấn: chỉ co nhẹ, không dịch bóng --- */
+.big:active,#lesson .big:active,#rvBtn:active,#wrongAll:active,#wrongBtn:active,.card:active,.card.tc:active,.rc:active,.pg-card:active{
+  transform:scale(.97);box-shadow:var(--gtint);filter:brightness(.97)}
+.big.alt:active,#lesson .big.alt:active,#home2:active,.card:active,.card.tc:active,.pg-card:active{box-shadow:var(--gs)}
+.tbtn:active .tb-ic{transform:scale(.92);box-shadow:var(--gs)}
+.tl #wrongBtn:active{transform:none;box-shadow:none;filter:none}
+.rc.sel{transform:none}
+
+/* --- Hộp thoại kiểu iOS 27 --- */
+.modal,.shop-modal{background:rgba(20,28,60,.3);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.mbox,html[data-theme=dark] .mbox,.shop-box{
+  background:var(--glass2);border:var(--gb);box-shadow:var(--gs);border-radius:34px;
+  -webkit-backdrop-filter:blur(40px) saturate(190%);backdrop-filter:blur(40px) saturate(190%);
+}
+#roomView .feed-dock{background:var(--glass2);border-top:var(--gb);box-shadow:none}
+.card.tc{border:1.5px solid rgba(255,255,255,.88)}
+.card.sel,.card.tc.sel{border-width:1.5px}
+
+/* --- Công viên trò chơi & nấu ăn --- */
+.pg-card{border:2px solid rgba(255,255,255,.88);box-shadow:var(--gs);transition:transform .16s,border-color .16s,background .16s}
+.pg-card.race{background:linear-gradient(160deg,rgba(255,238,236,.82),rgba(255,214,211,.5))}
+.pg-card.cook{background:linear-gradient(160deg,rgba(251,238,255,.82),rgba(244,214,255,.5))}
+.pg-card.sel,.pg-card.cook.sel{transform:none;box-shadow:var(--gs);border-color:#f0605f}
+.pg-card.cook.sel{border-color:#d83b7a}
+.pg-tag{background:rgba(255,255,255,.7)}
+.pg-chk{box-shadow:none;border:1.5px solid rgba(255,255,255,.9)}
+.park-setup-hero{border:1.5px solid rgba(255,255,255,.88)}
+.park-setup-hero{background:linear-gradient(160deg,rgba(255,238,236,.8),rgba(255,214,211,.5))}
+.park-setup-hero.cook{background:linear-gradient(160deg,rgba(251,238,255,.8),rgba(244,214,255,.5))}
+.dish-btn{border-width:1.5px}
+.dish-btn.sel{border-color:#d83b7a;background:rgba(255,224,240,.75);box-shadow:var(--gs)}
+.ing-card{border-width:1.5px}
+.ing-card.active{border-color:#ff8a1f;background:rgba(255,238,210,.75);box-shadow:var(--gs);transform:none}
+.ing-card.done{border-color:#2fb766;background:rgba(220,248,232,.7)}
+.ing-done-badge,.shtag,.shok,#shopBdg{box-shadow:none}
+.dish-showcase{background:radial-gradient(circle at 50% 42%,rgba(255,249,230,.9) 0%,rgba(255,228,240,.8) 68%,rgba(251,208,228,.7) 100%);border:var(--gb);box-shadow:var(--gs)}
+.dish-showcase svg{filter:none}
+.dish-name-pill{background:rgba(255,224,239,.7);border:1.5px solid rgba(247,184,212,.85);box-shadow:none}
+
+/* --- Cửa hàng --- */
+.shopt{background:var(--glass)}
+#roomShop .shopt{box-shadow:var(--gs)}
+#roomShop .shopt.can{box-shadow:inset 0 0 0 2px rgba(53,196,106,.75)}
+.shopt.can{animation:none}
+
+/* --- Công tắc & thanh trượt: viền mảnh thay bóng --- */
+.row input[type=checkbox]::after{box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.row input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 .5px rgba(0,0,0,.14)}
+.row input[type=range]::-moz-range-thumb{box-shadow:0 0 0 .5px rgba(0,0,0,.14)}
+.bhp,.bond .top,.bond .bot,.rc .rchk,.rstb.sel{box-shadow:none}
+
+/* ===== v3.8.1: bỏ lớp viền trắng/vòng sáng thừa — mỗi khung chỉ 1 viền mảnh duy nhất ===== */
+:root{--gline:rgba(110,130,190,.2);--gb:1px solid var(--gline);--gs:none;--gtint:none;--glass:rgba(255,255,255,.56)}
+html[data-theme=dark]{--gline:rgba(255,255,255,.14);--gb:1px solid var(--gline);--gs:none;--gtint:none;--glass:rgba(52,62,112,.46)}
+.card.tc,.card,.pg-card,.park-setup-hero,.dish-btn,.ing-card,.cook-stage,.dish-showcase,.mi,.pg-chk{border:var(--gb)}
+.card.tc .ic,.lic{box-shadow:none}
+.tb-ic,.pill,.panel,.card,.card.tc,.sk,.wrow,.lic,.qb,.lm,.mascot,.dstreak,.dcal,.rc,#rs,#msg,.mapzone,.mi,.pg-card,.park-setup-hero,.dish-btn,.ing-card,.cook-ing-grid,.cook-chip,.rtabs,.rstyles,.rfed-pill,.feed-dock,.rbub,.shopt,.lbl,.opt,.right,.mbox,.shop-box,.big.alt,#home2{box-shadow:none}
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border-color:transparent;box-shadow:none}
+/* chọn = đổi màu viền, 1 vòng duy nhất */
+.card.sel,.card.tc.sel,.pg-card.sel,.pg-card.cook.sel,.dish-btn.sel,.ing-card.active{border-width:1px;box-shadow:inset 0 0 0 1px var(--selc,var(--ac))}
+.card.sel,.card.tc.sel{border-color:var(--ac)}
+.pg-card.sel{--selc:#f0605f}.pg-card.cook.sel,.dish-btn.sel{--selc:#d83b7a}.ing-card.active{--selc:#ff8a1f}
+.ing-card.done{border-color:#2fb766}
+.mn.done .mi{border-color:#34c759;box-shadow:none}
+.big:active,#lesson .big:active,#rvBtn:active,#wrongAll:active,#wrongBtn:active,.big.alt:active,#home2:active,.tbtn:active .tb-ic{box-shadow:none}
+
+/* ===== v3.8.2: rà soát toàn bộ các màn còn lại ===== */
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{-webkit-backdrop-filter:none;backdrop-filter:none;outline:0}
+.tl #wrongBtn{background:none}
+.q{border:0;background:rgba(110,130,200,.09);box-shadow:none}
+html[data-theme=dark] .q{background:rgba(255,255,255,.07);border:0}
+#toast,#toast.show,#toast.bad{box-shadow:none}
+.ri{box-shadow:none}
+.row input[type=checkbox],.row input[type=checkbox]:checked{border:0;box-shadow:none;outline:0}
+.row input[type=checkbox]::after,.row input[type=range]::-webkit-slider-thumb,.row input[type=range]::-moz-range-thumb{box-shadow:none;border:0}
+.tabs.seg .pill.sel{box-shadow:none}
+.lic{box-shadow:none}
+.tb-ic svg,.shi svg,#done .st svg,.dish-showcase svg,.bchar svg{filter:none}
+.row input[type=range]::-webkit-slider-thumb{border:1px solid rgba(110,130,190,.35)}
+.row input[type=range]::-moz-range-thumb{border:1px solid rgba(110,130,190,.35)}
+
+/* ===== v3.8.3: sửa viền "lòi" quanh nút/khung — gradient bị lặp lại vào vùng viền ===== */
+button,.pill,.card,.panel,.pg-card,.park-setup-hero,.dish-btn,.dish-name-pill,.ing-card,.cook-ing-grid,.cook-chip,.dish-showcase,.rc,.shopt,.qb,.lm,.mascot,.dstreak,.dcal,.tb-ic,.mbox,.shop-box,.right,.q,.opt,.sk,.wrow,.big,.pg-go,.pg-tag,.rtabs,.rtab,.rstyles,.rstb,.rfed-pill,.rbub,.feed-dock,.lbl,.lic,#rs,#msg,.mapzone,.mi,.dc{background-origin:border-box;background-clip:border-box}
+/* trạng thái chọn: chỉ đổi màu viền + nền nhạt, không thêm vòng thứ hai */
+.card.sel,.card.tc.sel,.pg-card.sel,.pg-card.cook.sel,.dish-btn.sel,.ing-card.active{box-shadow:none}
+.card.sel,.card.tc.sel{background:color-mix(in srgb,var(--ac) 16%,var(--glass2));border-color:var(--ac)}
+.pg-card.sel{border-color:#f0605f;background:linear-gradient(160deg,rgba(255,226,224,.9),rgba(255,206,203,.65))}
+.pg-card.cook.sel{border-color:#d83b7a;background:linear-gradient(160deg,rgba(250,228,255,.9),rgba(240,205,252,.65))}
+.dish-btn.sel{border-color:#d83b7a}
+.ing-card.active{border-color:#ff8a1f}
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border:0!important;box-shadow:none!important;outline:0}
+.tl #wrongBtn{border:0!important}
+
+/* ===== v3.9.0: popup chiến thắng đua xe + màn thiết lập vừa 1 màn hình dọc ===== */
+.mbox:has(.rw){width:min(360px,92vw);padding:22px 18px 18px;overflow:hidden;position:relative}
+.rw{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.rw>*{position:relative;z-index:1}
+.rw .rw-rays{position:absolute;z-index:0;left:50%;top:-6px;width:340px;height:340px;margin-left:-170px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,196,51,.34) 0 10deg,rgba(255,196,51,0) 10deg 20deg);
+  -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 66%);mask-image:radial-gradient(circle,#000 8%,transparent 66%);
+  animation:rwSpin 14s linear infinite}
+.rw.lose .rw-rays{background:repeating-conic-gradient(from 0deg,rgba(106,162,255,.26) 0 10deg,rgba(106,162,255,0) 10deg 20deg)}
+.rw-trophy{font-size:80px;line-height:1.15;margin:2px 0 8px;animation:rwPop .7s cubic-bezier(.2,1.5,.4,1) both,rwFloat 2.6s ease-in-out .8s infinite}
+.rw-title{margin:6px 0 2px;font-size:30px;font-weight:900;letter-spacing:.5px;color:#f08a00;
+  background:linear-gradient(180deg,#ffc933,#ff7a1a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rwUp .5s .2s both}
+.rw.lose .rw-title{background:linear-gradient(180deg,#6aa2ff,#2f6fe4);-webkit-background-clip:text;background-clip:text}
+.rw-stars{display:flex;gap:6px;justify-content:center;margin:2px 0 4px}
+.rw-star{width:44px;height:44px;opacity:0;transform:scale(.2) rotate(-40deg);animation:rwStar .55s cubic-bezier(.2,1.6,.4,1) forwards}
+.rw-star:nth-child(1){animation-delay:.45s}.rw-star:nth-child(2){animation-delay:.65s;margin-top:-8px}.rw-star:nth-child(3){animation-delay:.85s}
+.rw-desc{font-size:15px;font-weight:800;color:#4a5a88;line-height:1.35;margin:4px 6px 8px;text-wrap:balance;animation:rwUp .5s .5s both}
+html[data-theme=dark] .rw-desc{color:#c3cdf2}
+.rw-lane{position:relative;width:100%;height:46px;margin:2px 0 8px;border-radius:16px;overflow:hidden;background:rgba(110,130,200,.12);animation:rwUp .5s .6s both}
+.rw-lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(110,130,200,.35)}
+.rw-flag{position:absolute;right:0;top:0;bottom:0;width:18px;background:repeating-conic-gradient(#1e2a52 0 25%,#fff 0 50%) 0 0/9px 9px}
+.rw-car{position:absolute;bottom:4px;left:0;width:64px;height:35px;animation:rwDrive 1.3s .7s cubic-bezier(.3,.7,.2,1) forwards}
+.rw.lose .rw-car{animation-name:rwDriveShort}
+.rw-reward{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;background:rgba(255,201,51,.2);border:1px solid rgba(240,160,0,.4);font-weight:900;color:#a85d00;animation:rwPop .5s 1.05s cubic-bezier(.2,1.5,.4,1) both}
+.rw-reward svg{width:22px;height:22px}.rw-reward b{font-size:22px}.rw-reward span{font-size:14px;font-weight:800}
+html[data-theme=dark] .rw-reward{color:#ffd77a}
+.rw-btns{display:flex;gap:10px;width:100%;margin-top:16px;animation:rwUp .5s 1.15s both}
+.rw-btns .big{margin-top:0;flex:1;padding:14px 6px;font-size:18px;width:auto}
+@keyframes rwSpin{to{transform:rotate(360deg)}}
+@keyframes rwPop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes rwFloat{50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes rwUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rwStar{to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes rwDrive{from{left:-20%}to{left:calc(100% - 82px)}}
+@keyframes rwDriveShort{from{left:-20%}to{left:58%}}
+.rw-star.off{opacity:.9}
+@media(prefers-reduced-motion:reduce){.rw *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* --- Màn thiết lập trò chơi: gọn, vừa 1 màn hình dọc --- */
+#parkSetupScr.on{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden}
+#parkSetupScr .top{flex:none}
+#parkSetupScr .top .pill{padding:6px 14px;font-size:16px}
+#parkSetupScr h2{font-size:19px}
+#parkSetupScr .panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-top:8px!important;padding:10px 12px!important;border-radius:26px}
+#parkSetupScr .park-setup-hero{flex:none;padding:6px 12px;margin-bottom:6px;border-radius:18px;gap:10px}
+#parkSetupScr .park-setup-hero .psh-art{width:58px;height:36px}
+#parkSetupScr .psh-name{font-size:15px}
+#parkSetupScr .psh-sub{font-size:11.5px;line-height:1.25;margin-top:1px}
+#parkSetupScr .panel>div[style*="uppercase"],#parkSetupScr #cookDishWrap>div[style*="uppercase"],#parkSetupScr #raceRh,#parkSetupScr #raceSubWrap>div{font-size:11px!important;margin:6px 2px 4px!important;letter-spacing:.4px}
+#parkSetupScr #cookDishWrap{flex:none;margin-bottom:0!important}
+#parkSetupScr .dish-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:0}
+#parkSetupScr .dish-btn{padding:5px 2px;border-radius:14px;font-size:10.5px;line-height:1.15;gap:2px;min-height:0;text-align:center}
+#parkSetupScr .dish-ico{width:40px;height:32px}
+#parkSetupScr #raceTopics{flex:1 1 auto;min-height:96px;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:1px!important;align-content:start}
+#parkSetupScr #raceTopics .card{padding:5px 2px 6px!important;font-size:11.5px!important;line-height:1.15;border-radius:14px!important;gap:0}
+#parkSetupScr #raceTopics .card .ic{height:40px!important;margin-bottom:3px!important;padding:3px;border-radius:11px}
+#parkSetupScr #raceTopics .card .ic svg{width:34px;height:34px}
+#parkSetupScr #raceSubWrap{flex:none}
+#parkSetupScr #raceSubs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none}
+#parkSetupScr #raceSubs::-webkit-scrollbar{display:none}
+#parkSetupScr #raceSubs .pill{flex:none;white-space:nowrap}
+#parkSetupScr .rgrid{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+#parkSetupScr .rgrid .rc{padding:8px 2px!important;border-radius:14px!important;min-height:0}
+#parkSetupScr .rgrid .rc .rn{font-size:19px!important;line-height:1.2}
+#parkSetupScr .rgrid .rc .rn.sm{font-size:13px!important;line-height:1.3;white-space:normal}
+#parkSetupScr #startParkGameBtn{flex:none;margin-top:10px!important;padding:13px 8px;font-size:18px}
+@media(max-height:700px){#parkSetupScr .psh-sub{display:none}#parkSetupScr .park-setup-hero .psh-art{width:48px;height:30px}}
+
+/* ===== v3.9.1: cửa hàng & nhà Capy — thẻ vật phẩm kính phẳng, giá là viên thuốc nhỏ trong thẻ ===== */
+.shopt,.shopt.rare,#roomShop .shopt,html[data-theme=dark] .shopt,html[data-theme=dark] .shopt.rare{
+  background:var(--glass2);border:var(--gb);border-radius:20px;box-shadow:none;overflow:hidden;animation:none;padding:0 0 8px;gap:0}
+.shopt.rare,html[data-theme=dark] .shopt.rare{background:color-mix(in srgb,#b79bff 14%,var(--glass2));border-color:rgba(150,120,230,.4)}
+.shopt.can,#roomShop .shopt.can{border-color:rgba(47,183,102,.55);box-shadow:none}
+.shopt.hide{background:var(--glass);opacity:.8}
+.shopt .shn,#roomShop .shopt .shn,html[data-theme=dark] .shn{background:none;color:var(--ink);padding:9px 8px 2px;min-height:38px;font-size:13px}
+.shopt .shi,#roomShop .shopt .shi{margin:4px 8px 0;border-radius:14px;background:rgba(110,130,200,.1);padding:6px;min-height:76px}
+html[data-theme=dark] .shopt .shi{background:rgba(255,255,255,.06)}
+.shopt .shp,#roomShop .shopt .shp{align-self:center;margin:8px 8px 0;padding:5px 16px;min-height:0;width:auto;border-radius:999px;
+  background:rgba(30,42,82,.08);color:var(--ink);font-size:15px;box-shadow:none}
+html[data-theme=dark] .shopt .shp{background:rgba(255,255,255,.1)}
+.shopt.can .shp{background:#2fb766;color:#fff}
+.shopt.own .shp{background:rgba(47,183,102,.16);color:#1e8d4c}
+.shopt.no .shp{background:rgba(227,93,93,.12);color:#d04a4a}
+.shopt.hide .shp{background:rgba(120,130,170,.18);color:#5a6a98}
+.shopt .shtag{top:6px;left:6px;box-shadow:none}.shopt .shok{top:6px;right:6px;box-shadow:none}
+#roomShop .shopt .shtag,#roomShop .shopt .shok{top:6px}
+.shop-tabs .pill{background:var(--glass);border:var(--gb)}
+.shop-tabs .pill.sel{background:linear-gradient(160deg,var(--ac2),var(--ac));border:0;color:#fff}
+/* huy hiệu số trên nút Cửa hàng: nằm trong nút, không đè chữ */
+#openShopBtn #shopBdg{position:static;margin-left:2px;min-width:22px;height:22px;background:rgba(255,255,255,.92);color:#d9650a;border:0}
+/* thanh thức ăn */
+.fbtn{background:var(--glass);border:var(--gb);box-shadow:none}
+.fbtn em{background:rgba(47,183,102,.16)}.fbtn em.pr{background:rgba(255,170,30,.2)}
+.feed-dock{border-radius:24px;border:var(--gb)}
+#roomShop .shopt.can .shp,.shopt.can .shp{background:#2fb766;color:#fff}
+#roomShop .shopt.own .shp{background:rgba(47,183,102,.16);color:#1e8d4c}
+#roomShop .shopt.no .shp{background:rgba(227,93,93,.12);color:#d04a4a}
+#roomShop .shopt.hide .shp{background:rgba(120,130,170,.18);color:#5a6a98}
+.shopt .shtag,#roomShop .shopt .shtag{top:48px;left:14px}.shopt .shok,#roomShop .shopt .shok{top:48px;right:14px}
 </style>
 </head>
 <body>
@@ -1043,7 +1300,7 @@ html[data-theme=dark] .dish-name-pill{background:#3d2238;border-color:#783862;co
     <div id="raceRh" style="font-size:13px;font-weight:800;color:#6a7aa8;text-transform:uppercase;margin:10px 0 6px">2. Chọn phạm vi</div>
     <div class="rgrid" id="raceRanges"></div>
 
-    <button class="big" id="startParkGameBtn" style="margin-top:14px;background:linear-gradient(160deg,#ff6b6b,#e63946);box-shadow:0 8px 20px rgba(230,57,70,.35)">Bắt đầu chơi!</button>
+    <button class="big" id="startParkGameBtn" style="margin-top:14px">Bắt đầu chơi!</button>
   </div>
 </section>
 
@@ -3159,12 +3416,12 @@ function buildParkSetup() {
   const startBtn = $('startParkGameBtn');
   if (isCook) {
     startBtn.textContent = 'Bắt đầu nấu ăn (50 điểm)!';
-    startBtn.style.background = 'linear-gradient(160deg,#f45d8b,#d83b7a)';
-    startBtn.style.boxShadow = '0 8px 20px rgba(216,59,122,.35)';
+    startBtn.style.setProperty('--ac', '#d83b7a');
+    startBtn.style.setProperty('--ac2', '#f45d8b');
   } else {
     startBtn.textContent = 'Bắt đầu đua xe (50 chặng)!';
-    startBtn.style.background = 'linear-gradient(160deg,#ff6b6b,#e63946)';
-    startBtn.style.boxShadow = '0 8px 20px rgba(230,57,70,.35)';
+    startBtn.style.setProperty('--ac', '#e63946');
+    startBtn.style.setProperty('--ac2', '#ff6b6b');
   }
 }
 
@@ -3304,16 +3561,27 @@ function finishRace(isWin, winnerName) {
     ? `Chúc mừng bé và Capy MacQueen 95 đã về đích đầu tiên sau ${RACE_TOTAL} chặng đua!`
     : `${winnerName} đã cán đích trước một chút. Bé đạt ${racePlayerPos}/${RACE_TOTAL} bước, thử đua lại nhé!`;
 
+  const frac = racePlayerPos / RACE_TOTAL;
+  const nStars = isWin ? 3 : (frac >= 0.8 ? 2 : 1);
+  const starSvg = on => `<svg viewBox="0 0 24 24" class="rw-star ${on ? 'on' : 'off'}"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.4 1.3-6.6L2.5 9.4l6.6-.8z" fill="${on ? '#ffc933' : '#cfd6ea'}" stroke="${on ? '#f2a100' : '#b9c2dc'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+  const miniCar = `<svg viewBox="0 0 140 76" class="rw-car"><rect x="18" y="34" width="104" height="26" rx="13" fill="#e63946"/><path d="M42 34l14-14h30l14 14z" fill="#ff758f"/><circle cx="68" cy="28" r="12" fill="#d28a45"/><circle cx="64" cy="26" r="2" fill="#1e2a52"/><circle cx="72" cy="26" r="2" fill="#1e2a52"/><path d="M32 48l22-7-7 9 18-5-24 10 6-7z" fill="#ffd23a"/><text x="94" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#ffd23a">95</text><circle cx="42" cy="60" r="10" fill="#1e2a52"/><circle cx="42" cy="60" r="4" fill="#e63946"/><circle cx="98" cy="60" r="10" fill="#1e2a52"/><circle cx="98" cy="60" r="4" fill="#e63946"/></svg>`;
+
   showModal(`
-    <h3>${title}</h3>
-    <div style="font-size:54px;margin:6px 0">${isWin ? '🏆' : '🏁'}</div>
-    <div class="mnote" style="line-height:1.4">${desc}</div>
-    <div class="mnote">${I.star} +${bonus} sao thưởng</div>
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="big alt" id="raceParkBtn" style="margin-top:0;flex:1">Công viên</button>
-      <button class="big" id="raceAgainBtn" style="margin-top:0;flex:1">Đua lại</button>
+    <div class="rw ${isWin ? 'win' : 'lose'}">
+      <div class="rw-rays"></div>
+      <div class="rw-trophy">${isWin ? '🏆' : '🏁'}</div>
+      <h3 class="rw-title">${isWin ? 'CHIẾN THẮNG!' : 'CỐ GẮNG LÊN NÀO!'}</h3>
+      <div class="rw-stars">${[0, 1, 2].map(i => starSvg(i < nStars)).join('')}</div>
+      <div class="rw-desc">${desc}</div>
+      <div class="rw-lane"><i class="rw-flag"></i>${miniCar}</div>
+      <div class="rw-reward">${I.star}<b>+${bonus}</b><span>sao thưởng</span></div>
+      <div class="rw-btns">
+        <button class="big alt" id="raceParkBtn">Công viên</button>
+        <button class="big" id="raceAgainBtn">Đua lại</button>
+      </div>
     </div>
   `);
+  if (isWin) setTimeout(() => confetti(null, 45), 450);
   speak(isWin ? 'Chúc mừng bé đã chiến thắng đường đua!' : 'Cố gắng lên nhé, bé sắp thắng rồi!');
   $('raceParkBtn').onclick = () => { closeModal(); buildPark(); show('parkScr'); };
   $('raceAgainBtn').onclick = () => { closeModal(); startRaceGame(); };
@@ -3695,7 +3963,7 @@ function finishCooking() {
       <div class="mnote" style="margin-top:6px">${I.star} +${bonus} sao thưởng</div>
       <div style="display:flex;gap:10px;margin-top:14px">
         <button class="big alt" id="cookParkBtn" style="margin-top:0;flex:1">Công viên</button>
-        <button class="big" id="cookAgainBtn" style="margin-top:0;flex:1;background:linear-gradient(160deg,#f45d8b,#d83b7a)">Nấu món mới</button>
+        <button class="big" id="cookAgainBtn" style="margin-top:0;flex:1">Nấu món mới</button>
       </div>
     `);
     speak(`Tuyệt vời! Bé đã nấu xong món ${cookDish.name} thơm ngon rồi!`);
