@@ -1,5 +1,5 @@
 {
-  "version": "3.6.0",
+  "version": "3.7.0",
   "app": "Bé Học Toán",
-  "notes": "Thay thế Bản đồ bằng Công viên trung tâm trò chơi với game Capy Đua Xe 50 chặng."
+  "notes": "Bỏ giới hạn 3-10s của bot trong Đua Xe, sắp xếp lại giao diện Công viên trò chơi và thêm game Đầu Bếp Nhí Capy tích luỹ nguyên liệu 50 điểm."
 }
