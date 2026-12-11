@@ -1,5 +1,5 @@
 {
-  "version": "3.16.0",
+  "version": "3.17.0",
   "app": "Bé Học Toán",
-  "notes": "Rà soát tổng thể code và tối ưu responsive toàn bộ Công viên: danh sách trò chơi, màn hình chọn, Đua xe, Đầu bếp/Kem và Nhà hàng ở iPhone/iPad ngang-dọc."
+  "notes": "Cân chỉnh giao diện riêng cho PC Full HD 16:9, iPhone ngang 19.5:9 và iPad A16 viewport 1180x820/820x1180; sửa bố cục Thử thách ngày, Công viên, màn chọn và toàn bộ minigame."
 }
