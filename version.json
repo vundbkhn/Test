@@ -1,5 +1,5 @@
 {
-  "version": "3.18.0",
+  "version": "3.19.0",
   "app": "Bé Học Toán",
-  "notes": "Tự động kiểm tra và cập nhật phiên bản khi mở app; xóa Thử thách ngày; tự nhận diện phone/tablet/desktop, hướng màn hình và chiều cao khả dụng để căn chỉnh toàn bộ game."
+  "notes": "Sửa giao diện ngang: Nhà Capy và Công viên song song; khôi phục vuốt dọc; thu gọn màn chọn minigame theo icon; phóng lớn khu bếp Capy và thu nhỏ cột điều khiển/nguyên liệu."
 }

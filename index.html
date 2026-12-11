@@ -1746,6 +1746,72 @@ html[data-device="desktop"] #raceTopics{grid-template-columns:repeat(6,minmax(0,
   #cookScr>.cook-wrap{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
   #cookScr .cook-left-col,#cookScr .cook-right-col{overflow:visible!important}
 }
+
+
+/* ===== v3.19.0: landscape touch + compact setup + larger kitchen ===== */
+html,body{overscroll-behavior-y:auto!important;touch-action:pan-x pan-y}
+.screen.on{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
+.panel,#parkSetupScr>.panel,#roomScr.on,#cookScr.on,#raceScr.on,#parkScr.on{touch-action:pan-y;overscroll-behavior-y:contain}
+.qrow.home-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:none;margin:10px 0}
+.qrow.home-actions .qb{min-width:0;justify-content:center;text-align:left;padding:12px 16px}
+.qrow.home-actions .qb span{min-width:0}.qrow.home-actions .qb em{white-space:normal}
+
+@media (orientation:landscape){
+  body{overflow-y:auto!important}
+  #home.on{height:auto!important;min-height:100svh!important;max-height:none!important;overflow-y:auto!important}
+  #home .top{height:auto!important;min-height:46px!important}
+  #home .tl{display:grid!important;grid-template-columns:repeat(4,minmax(80px,1fr));width:min(680px,60vw);gap:8px}
+  #home .tbtn{width:100%!important;min-width:0!important;height:52px!important;padding:5px!important}
+  #home .mascot{margin:6px 0!important;padding:7px 12px!important;min-height:72px}
+  #home .mimg{width:58px!important}.qrow.home-actions{margin:6px 0!important}
+  .qrow.home-actions .qb{min-height:68px;padding:8px 12px!important}
+
+  /* Selection screen: all controls participate in flow, bottom controls never overlay */
+  #parkSetupScr.on{display:flex!important;flex-direction:column;height:100svh!important;min-height:0!important;overflow:hidden!important}
+  #parkSetupScr>.top{flex:0 0 auto}
+  #parkSetupScr>.panel{flex:1 1 auto;display:grid!important;grid-template-columns:minmax(180px,23%) minmax(0,77%)!important;grid-template-rows:minmax(0,1fr) auto auto!important;gap:6px 10px!important;min-height:0!important;height:auto!important;overflow-y:auto!important;padding:7px 10px!important}
+  #parkSetupHero{display:none!important}
+  #raceCharWrap,#cookDishWrap{grid-column:1;grid-row:1;margin:0!important;min-height:0;overflow-y:auto!important}
+  #raceCharWrap .rchars,#cookDishWrap .dish-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start;gap:5px!important;max-height:none!important;overflow:visible!important}
+  #raceCharWrap .rchar,#cookDishWrap .dish-btn{min-width:0!important;padding:4px 2px!important;border-radius:12px!important}
+  #raceCharWrap .rchar svg{width:29px!important;height:35px!important}
+  #raceCharWrap .rchar span,#cookDishWrap .dish-btn span{font-size:10px!important;line-height:1.05}
+  #parkSetupScr>.panel>div[style*="1. Chọn"]{display:none!important}
+  #raceTopics{grid-column:2;grid-row:1;margin:0!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:minmax(62px,1fr);gap:5px!important;max-height:none!important;min-height:0!important;overflow-y:auto!important;padding:1px!important;align-content:start}
+  #raceTopics .card{min-width:0!important;min-height:0!important;padding:4px!important;border-radius:13px!important;font-size:0!important}
+  #raceTopics .card .ic{height:42px!important;margin:0!important;padding:3px!important;border-radius:10px!important}
+  #raceTopics .card .ic svg{width:34px!important;height:34px!important}
+  #raceTopics .topic-name{display:block;font-size:10px;line-height:1.05;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #raceSubWrap{grid-column:1/-1;grid-row:2;margin:0!important;align-self:auto!important}
+  #raceSubWrap>div:first-child{display:none}
+  #raceSubs{display:flex!important;gap:5px;overflow-x:auto;flex-wrap:nowrap!important;padding:1px}
+  #raceSubs .pill{flex:none;padding:5px 9px!important;font-size:10px!important}
+  #raceRh{display:none!important}
+  #raceRanges{grid-column:2;grid-row:2;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:0!important;transform:none!important}
+  #raceRanges .rc{min-height:42px!important;padding:4px!important;border-radius:12px!important}
+  #raceRanges .rn{font-size:18px!important}
+  #startParkGameBtn{position:static!important;grid-column:1/-1;grid-row:3;min-height:42px!important;height:auto!important;margin:0!important;padding:8px!important;font-size:15px!important}
+
+  /* Chef: bigger scene, smaller utility column */
+  #cookScr.on{display:flex!important;flex-direction:column;height:100svh!important;overflow:hidden!important}
+  #cookScr>.cook-wrap{flex:1;display:grid!important;grid-template-columns:minmax(0,72fr) minmax(280px,28fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px!important;min-height:0;overflow:hidden!important}
+  #cookScr .cook-left-col{display:grid!important;grid-template-rows:minmax(0,78fr) minmax(92px,22fr)!important;gap:7px;min-height:0}
+  #cookScr .cook-stage{height:100%!important;min-height:0!important}
+  #cookScr #cookKitchenArt,#cookScr #cookKitchenArt>svg,#cookScr .cook-stage svg.kscene{width:100%!important;height:100%!important;max-height:none!important;display:block;object-fit:contain!important}
+  #cookScr .cook-ing-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:5px!important;overflow-y:auto!important}
+  #cookScr .ing-card{padding:3px!important;min-width:0}
+  #cookScr .cook-right-col{min-width:0;overflow-y:auto!important}
+  #cookScr .cook-right-col .right{padding:7px!important;gap:5px!important}
+  #cookScr .cook-right-col .q{min-height:80px!important;padding:7px!important}
+  #cookScr .cook-right-col .opt{padding:7px 3px!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #home .mascot{min-height:58px}.qrow.home-actions .qb{min-height:56px}
+  #raceTopics{grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-auto-rows:55px}
+  #raceTopics .card .ic{height:37px!important}.topic-name{display:none!important}
+  #parkSetupScr>.panel{grid-template-columns:150px minmax(0,1fr)!important}
+  #cookScr>.cook-wrap{grid-template-columns:minmax(0,76fr) minmax(245px,24fr)!important}
+}
 </style>
 </head>
 <body>
@@ -1759,7 +1825,7 @@ html[data-device="desktop"] #raceTopics{grid-template-columns:repeat(6,minmax(0,
     
   </div>
   <div class="mascot" id="mascot"><div class="mimg" id="mimg"></div><div class="mbub" id="mbub"></div></div>
-  <div class="qrow park-only"><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
+  <div class="qrow home-actions"><button class="qb" id="roomHomeBtn"><i class="qi" style="background:#fff1de"><svg viewBox="0 0 24 24" fill="none" stroke="#e88a27" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9 21v-6h6v6"/></svg></i><span><b>Nhà Capy</b><em>Trang trí và chăm sóc Capy</em></span></button><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
   <button class="big alt" id="dueBtn" style="display:none"></button>
   <h2>Chọn bài học</h2>
   <div class="grid g4" id="topics"></div>
@@ -2210,7 +2276,7 @@ html[data-device="desktop"] #raceTopics{grid-template-columns:repeat(6,minmax(0,
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.18.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.19.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -4613,7 +4679,7 @@ function buildParkSetup() {
 
   $('raceTopics').innerHTML = TOPICS.map(t => `
     <button class="card ${t.id === raceTopic ? 'sel' : ''}" data-rt="${t.id}" style="padding:8px 6px;font-size:13px;border-radius:18px">
-      <div class="ic" style="height:50px;margin-bottom:4px">${t.i}</div>${t.n}
+      <div class="ic" style="height:50px;margin-bottom:4px">${t.i}</div><span class="topic-name">${t.n}</span>
     </button>`).join('');
 
   const nw = NEWT.includes(raceTopic);
@@ -6070,7 +6136,7 @@ $('roomView').onclick=e=>{
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
   $('parkSub').textContent='Capy Đua Xe 95'}
-$('mascot').onclick=()=>{buildRoom();show('roomScr')};
+$('mascot').onclick=()=>{buildRoom();show('roomScr')};$('roomHomeBtn').onclick=()=>{buildRoom();show('roomScr')};
 
 /* ---------- Chế độ trong màn bài học ---------- */
 $('mTime').onclick=()=>{ac();startMusic();startTime()};
