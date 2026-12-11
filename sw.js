@@ -1,5 +1,5 @@
-/* Capy Cooking / Bé Học Toán - offline-first release 3.12.0 */
-const CACHE = 'behoctoaan-v30';
+/* Capy Cooking / Bé Học Toán - offline-first release 3.12.1 */
+const CACHE = 'behoctoaan-v31';
 const APP_FILES = ['./', './index.html', './version.json'];
 
 self.addEventListener('install', event => {
@@ -26,7 +26,6 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  // Không cache chính service worker để trình duyệt luôn kiểm tra bản mới.
   if (url.pathname.endsWith('/sw.js')) return;
 
   event.respondWith((async () => {

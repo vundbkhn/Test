@@ -1725,7 +1725,7 @@ html[data-theme=dark] .pg-card.ice,html[data-theme=dark] .park-setup-hero.ice{ba
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.12.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.12.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -5657,9 +5657,17 @@ setIcons();buildHome();checkUpdate(1);
         75%{transform:translateX(3px) rotate(1.5deg)}
       }
       @keyframes ccVortexSpin{
-        0%{transform:scaleX(1) skewX(-8deg)}
-        50%{transform:scaleX(.86) skewX(10deg)}
-        100%{transform:scaleX(1) skewX(-8deg)}
+        0%,100%{transform:scaleX(1) skewX(-3deg) translateY(0)}
+        25%{transform:scaleX(.9) skewX(4deg) translateY(1px)}
+        50%{transform:scaleX(.84) skewX(-4deg) translateY(-1px)}
+        75%{transform:scaleX(.93) skewX(3deg) translateY(1px)}
+      }
+      @keyframes ccBlendChunks{
+        0%{transform:translate(0,0) rotate(0deg) scale(1)}
+        25%{transform:translate(2px,2px) rotate(35deg) scale(.9)}
+        50%{transform:translate(-2px,1px) rotate(90deg) scale(.76)}
+        75%{transform:translate(1px,-1px) rotate(145deg) scale(.65)}
+        100%{transform:translate(0,0) rotate(180deg) scale(.55)}
       }
       @keyframes ccOvenDoorOpen{
         0%{transform:scaleY(1)}
@@ -5675,18 +5683,18 @@ setIcons();buildHome();checkUpdate(1);
       .cc3d-chef-arm{transform-box:fill-box;transform-origin:20% 20%;animation:ccArmStir 1.3s ease-in-out infinite}
 
       /* Trạng thái hoạt động của từng dụng cụ */
-      @keyframes ccFoodFlyIn{0%{transform:translate(-52px,-42px) scale(1.05) rotate(-18deg);opacity:0}18%{opacity:1}72%{transform:translate(0,3px) scale(.82) rotate(165deg);opacity:1}100%{transform:translate(0,15px) scale(.18) rotate(300deg);opacity:0}}
+      @keyframes ccFoodFlyIn{0%{transform:translate(0,-24px) scale(1.05) rotate(-18deg);opacity:0}18%{opacity:1}72%{transform:translate(0,2px) scale(.82) rotate(80deg);opacity:1}100%{transform:translate(0,12px) scale(.18) rotate(130deg);opacity:0}}
       @keyframes ccOvenDoorOpen{0%,100%{transform:rotateX(0deg) translateY(0)}22%,78%{transform:rotateX(-72deg) translateY(3px)}}
       @keyframes ccPanToss{0%,100%{transform:translateY(0) rotate(0deg)}28%{transform:translateY(-15px) rotate(-13deg)}58%{transform:translateY(-7px) rotate(8deg)}78%{transform:translateY(-2px) rotate(-3deg)}}
       @keyframes ccBlenderShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3px) rotate(-1.8deg)}40%{transform:translateX(3px) rotate(1.8deg)}60%{transform:translateX(-2px) rotate(-1deg)}80%{transform:translateX(2px) rotate(1deg)}}
-      @keyframes ccVortexSpin{0%{transform:rotate(0deg) scaleY(1)}50%{transform:rotate(180deg) scaleY(.78)}100%{transform:rotate(360deg) scaleY(1)}}
       .cc3d-oven-food,.cc3d-pan-food-flight,.cc3d-blender-food-flight{opacity:0;transform-box:fill-box;transform-origin:center}
       .cc3d-stage-wrap.anim-oven .cc3d-oven-food,
       .cc3d-stage-wrap.anim-pan .cc3d-pan-food-flight,
       .cc3d-stage-wrap.anim-blender .cc3d-blender-food-flight{animation:ccFoodFlyIn 1.05s cubic-bezier(.2,.7,.3,1) both}
       .cc3d-stage-wrap.anim-oven .cc3d-oven-door{transform-box:fill-box;transform-origin:50% 0%;animation:ccOvenDoorOpen 2.4s ease-in-out}
-      .cc3d-stage-wrap.anim-blender .cc3d-vortex{transform-box:fill-box;transform-origin:50% 50%;animation:ccVortexSpin .38s linear 6 1.05s}
-      .cc3d-stage-wrap.anim-blender .cc3d-blender-liquid{animation:ccVortexSpin .32s linear 7 1.05s}
+      .cc3d-stage-wrap.anim-blender .cc3d-vortex{transform-box:fill-box;transform-origin:50% 50%;animation:ccVortexSpin .28s ease-in-out 9 1.05s}
+      .cc3d-stage-wrap.anim-blender .cc3d-blender-liquid{transform-box:fill-box;transform-origin:50% 50%;animation:ccVortexSpin .28s ease-in-out 9 1.05s}
+      .cc3d-stage-wrap.anim-blender .cc3d-blender-chunks{transform-box:fill-box;transform-origin:50% 50%;animation:ccBlendChunks .42s linear 6 1.05s}
       .cc3d-stage-wrap.anim-pan .cc3d-pan-food{animation:ccPanToss .85s ease-in-out 3}
       .cc3d-stage-wrap.anim-oven .cc3d-oven-food{animation-delay:.18s}
       .cc3d-stage-wrap.anim-pan .cc3d-pan-food-flight{animation-delay:.12s}
@@ -5700,7 +5708,6 @@ setIcons();buildHome();checkUpdate(1);
       .cc3d-stage-wrap.anim-pan .cc3d-sizzle{transform-box:fill-box;transform-origin:50% 50%;animation:ccSizzleRing .6s ease-out 3}
 
       .cc3d-stage-wrap.anim-blender .cc3d-blender-lid{transform-box:fill-box;transform-origin:0% 50%;animation:ccLidPop 1.4s ease-in-out}
-      .cc3d-stage-wrap.anim-blender .cc3d-fly-fruit{transform-box:fill-box;transform-origin:50% 50%;animation:ccFruitDrop 1.1s cubic-bezier(.3,.8,.4,1) forwards}
       .cc3d-stage-wrap.anim-blender .cc3d-blender-anim{transform-box:fill-box;transform-origin:50% 100%;animation:ccBlenderShake .14s linear 10 1.05s}
       .cc3d-stage-wrap.anim-blender .cc3d-vortex{transform-box:fill-box;transform-origin:50% 50%;animation:ccVortexSpin .24s linear 7 1.05s}
 
@@ -5869,6 +5876,8 @@ setIcons();buildHome();checkUpdate(1);
         <linearGradient id="kGlassJar" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="50%" stop-color="#e0fbfc" stop-opacity=".35"/><stop offset="100%" stop-color="#98c1d9" stop-opacity=".65"/>
         </linearGradient>
+        <!-- Giới hạn tuyệt đối mọi mảnh trái cây và hỗn hợp trong lòng cối -->
+        <clipPath id="kBlenderInnerClip"><path d="M25 25 H87 L81 83 H31 Z"/></clipPath>
       </defs>
 
       <!-- Nền tường & ánh nắng -->
@@ -5914,7 +5923,7 @@ setIcons();buildHome();checkUpdate(1);
       </g>
 
       <!-- NHÂN VẬT ĐẦU BẾP CAPYBARA 3D (Giữa, đứng sau quầy) -->
-      <g transform="translate(248,158)">
+      <g transform="translate(248,320)">
         <g class="cc3d-chef-anim">
           <!-- Mũ đầu bếp phồng 3D -->
           <path d="M36 44 C20 44 14 30 22 20 C22 8 38 4 46 10 C54 2 72 2 80 10 C88 4 104 8 104 20 C112 30 106 44 90 44 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
@@ -5964,7 +5973,7 @@ setIcons();buildHome();checkUpdate(1);
       </g>
 
       <!-- DỤNG CỤ 1: LÒ NƯỚNG 3D MÀU XANH BẠC HÀ (Bên trái quầy) -->
-      <g transform="translate(18,370)">
+      <g transform="translate(18,426)">
         <g transform="translate(78,96) scale(${ovenScale}) translate(-78,-96)">
           <ellipse cx="78" cy="96" rx="74" ry="7" fill="rgba(74,44,24,.22)"/>
           <!-- Thân lò 3D -->
@@ -6001,7 +6010,7 @@ setIcons();buildHome();checkUpdate(1);
       </g>
 
       <!-- DỤNG CỤ 2: BẾP & CHẢO RÁN 3D XÈO XÈO (Giữa quầy) -->
-      <g transform="translate(220,448)">
+      <g transform="translate(220,468)">
         <g transform="translate(66,53) scale(${panScale}) translate(-66,-53)">
           <ellipse cx="66" cy="53" rx="60" ry="6" fill="rgba(74,44,24,.22)"/>
           <!-- Đế bếp từ 3D -->
@@ -6036,7 +6045,7 @@ setIcons();buildHome();checkUpdate(1);
       </g>
 
       <!-- DỤNG CỤ 3: MÁY XAY SINH TỐ 3D MỞ NẮP & XOAY TRÒN (Bên phải quầy) -->
-      <g transform="translate(490,330)">
+      <g transform="translate(490,400)">
         <g transform="translate(56,123) scale(${blenderScale}) translate(-56,-123)">
           <g class="cc3d-blender-anim">
             <ellipse cx="56" cy="123" rx="46" ry="7" fill="rgba(74,44,24,.22)"/>
@@ -6048,23 +6057,27 @@ setIcons();buildHome();checkUpdate(1);
             <path d="M86 34 H104 C110 34 112 40 112 46 V68 C112 74 108 78 102 78 H84" fill="none" stroke="#68b8a6" stroke-width="7" stroke-linecap="round"/>
             <!-- Cối thuỷ tinh 3D -->
             <path d="M24 24 H88 L82 84 H30 Z" fill="url(#kGlassJar)" stroke="#ffffff" stroke-width="2.2"/>
-            <!-- Hoa quả bay vào cối xay -->
-            <g class="cc3d-blender-food-flight"><circle cx="40" cy="-4" r="7" fill="#ff5d8f"/><circle cx="66" cy="-12" r="6" fill="#ffd166"/></g>
-            <!-- Sinh tố xoay nhuyễn bên trong cối -->
-            <g class="cc3d-vortex">
-              <path class="cc3d-blender-liquid" d="M27 46 Q56 38 85 46 L81 82 H31 Z" fill="${rColor}" opacity=".85"/>
-              <ellipse cx="56" cy="46" rx="28" ry="6" fill="#ffc8dd"/>
-              <circle cx="44" cy="60" r="5" fill="#ffe066" opacity=".85"/>
-              <circle cx="66" cy="66" r="6" fill="#ff4d6d" opacity=".85"/>
-              <circle cx="54" cy="72" r="4" fill="#ffffff" opacity=".8"/>
+            <!-- Toàn bộ nguyên liệu và hỗn hợp được clip bên trong thành cối -->
+            <g clip-path="url(#kBlenderInnerClip)">
+              <g class="cc3d-blender-food-flight">
+                <circle cx="40" cy="28" r="7" fill="#ff5d8f"/>
+                <circle cx="66" cy="22" r="6" fill="#ffd166"/>
+                <path d="M52 16 l7 5 -5 8 -7 -5Z" fill="#ff8c42"/>
+              </g>
+              <!-- Mặt sinh tố dâng lên; chuyển động gợn và xoáy chỉ nằm trong cối -->
+              <g class="cc3d-vortex">
+                <path class="cc3d-blender-liquid" d="M27 46 Q42 40 56 46 T85 46 L81 82 H31 Z" fill="${rColor}" opacity=".9"/>
+                <path d="M30 53 Q43 47 56 53 T82 53" fill="none" stroke="#fff0c2" stroke-width="3" opacity=".8"/>
+                <g class="cc3d-blender-chunks">
+                  <circle cx="44" cy="60" r="5" fill="#ffe066" opacity=".9"/>
+                  <circle cx="66" cy="66" r="6" fill="#ff4d6d" opacity=".9"/>
+                  <circle cx="54" cy="74" r="4" fill="#ffffff" opacity=".85"/>
+                  <path d="M36 70 Q56 82 76 68" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+                </g>
+              </g>
             </g>
             <!-- Vạch chia ml -->
             <path d="M34 40 H42 M35 54 H43 M36 68 H44" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".85"/>
-            <!-- Hoa quả bay vào máy xay khi mở nắp -->
-            <g class="cc3d-fly-fruit" opacity="0">
-              <circle cx="56" cy="14" r="11" fill="#ff2a5f"/>
-              <path d="M51 5 L56 8 L61 5" stroke="#38b000" stroke-width="3" fill="none"/>
-            </g>
             <!-- Nắp máy xay 3D (mở bật lên khi thả hoa quả) -->
             <g class="cc3d-blender-lid">
               <rect x="20" y="16" width="72" height="9" rx="4.5" fill="#438a7a"/>
