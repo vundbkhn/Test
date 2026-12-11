@@ -471,6 +471,8 @@ body{background:radial-gradient(55% 35% at 8% 0%,#cfe0ff 0,transparent 70%),radi
 .dgrid span{font-size:12px;font-weight:800;color:#6a7aa8}
 .dc{height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--ink);background:rgba(120,130,170,.1)}
 .dc.ok{background:linear-gradient(160deg,#6aa2ff,#2f6fe4);color:#fff}.dc.td{box-shadow:0 0 0 3px #ff8a1f}
+#dailyGo{margin-top:16px;background:linear-gradient(160deg,#ffc56b,#ff8a1f);box-shadow:0 10px 22px rgba(255,138,31,.35)}
+#dailyGo:disabled{background:rgba(120,130,170,.3);box-shadow:none;color:#6a7aa8}
 .mapbox{position:relative;margin-top:10px}.mapbox>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .mn{position:absolute;transform:translate(-50%,-50%);width:84px;border:0;background:none;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink)}
 .mi{box-sizing:border-box;width:66px;height:66px;border-radius:50%;background:var(--glass);border:3px solid #fff;box-shadow:var(--gs);display:flex;align-items:center;justify-content:center;padding:4px}.mi svg{width:100%;height:100%}
@@ -953,17 +955,18 @@ html[data-theme=dark]{
 .aprt.sel .aprs{outline:3px solid var(--ac);outline-offset:-3px}
 
 /* --- Nút chính: kính nhuộm màu, phẳng, không bóng 3D --- */
-.big,#lesson .big,#again,#dueGo,#vChk,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,
 #lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{
   background:linear-gradient(160deg,var(--ac2),var(--ac));
   border:1px solid rgba(255,255,255,.5);box-shadow:var(--gtint);color:#fff;text-shadow:none;
 }
 #again{--ac:#2f6fe4;--ac2:#6aa2ff}
-#rvBtn,#wrongAll,#wrongBtn,#openShopBtn{--ac:#ff8a1f;--ac2:#ffc56b}
+#rvBtn,#wrongAll,#wrongBtn,#dailyGo,#openShopBtn{--ac:#ff8a1f;--ac2:#ffc56b}
 #feedBtn{--ac:#28a745;--ac2:#5fd68a}#feedBtn.on{--ac:#d63031;--ac2:#ff7675}
 .pg-go{--ac:#e63946;--ac2:#ff6b6b}.pg-card.cook .pg-go{--ac:#d83b7a;--ac2:#f45d8b;background:linear-gradient(160deg,var(--ac2),var(--ac));box-shadow:var(--gtint)}
 #startParkGameBtn{--ac:#e63946;--ac2:#ff6b6b}
 #cookAgainBtn{--ac:#d83b7a;--ac2:#f45d8b}
+#dailyGo:disabled{background:rgba(120,130,170,.3);border-color:transparent;box-shadow:none;color:#6a7aa8}
 .rtab.sel{--ac:#2f6fe4;--ac2:#6aa2ff}
 .rstb.sel{--ac:#2f6fe4;--ac2:#6aa2ff}
 
@@ -1032,7 +1035,7 @@ html[data-theme=dark]{--gline:rgba(255,255,255,.14);--gb:1px solid var(--gline);
 .card.tc,.card,.pg-card,.park-setup-hero,.dish-btn,.ing-card,.cook-stage,.dish-showcase,.mi,.pg-chk{border:var(--gb)}
 .card.tc .ic,.lic{box-shadow:none}
 .tb-ic,.pill,.panel,.card,.card.tc,.sk,.wrow,.lic,.qb,.lm,.mascot,.dstreak,.dcal,.rc,#rs,#msg,.mapzone,.mi,.pg-card,.park-setup-hero,.dish-btn,.ing-card,.cook-ing-grid,.cook-chip,.rtabs,.rstyles,.rfed-pill,.feed-dock,.rbub,.shopt,.lbl,.opt,.right,.mbox,.shop-box,.big.alt,#home2{box-shadow:none}
-.big,#lesson .big,#again,#dueGo,#vChk,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border-color:transparent;box-shadow:none}
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border-color:transparent;box-shadow:none}
 /* chọn = đổi màu viền, 1 vòng duy nhất */
 .card.sel,.card.tc.sel,.pg-card.sel,.pg-card.cook.sel,.dish-btn.sel,.ing-card.active{border-width:1px;box-shadow:inset 0 0 0 1px var(--selc,var(--ac))}
 .card.sel,.card.tc.sel{border-color:var(--ac)}
@@ -1042,7 +1045,7 @@ html[data-theme=dark]{--gline:rgba(255,255,255,.14);--gb:1px solid var(--gline);
 .big:active,#lesson .big:active,#rvBtn:active,#wrongAll:active,#wrongBtn:active,.big.alt:active,#home2:active,.tbtn:active .tb-ic{box-shadow:none}
 
 /* ===== v3.8.2: rà soát toàn bộ các màn còn lại ===== */
-.big,#lesson .big,#again,#dueGo,#vChk,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{-webkit-backdrop-filter:none;backdrop-filter:none;outline:0}
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{-webkit-backdrop-filter:none;backdrop-filter:none;outline:0}
 .tl #wrongBtn{background:none}
 .q{border:0;background:rgba(110,130,200,.09);box-shadow:none}
 html[data-theme=dark] .q{background:rgba(255,255,255,.07);border:0}
@@ -1065,7 +1068,7 @@ button,.pill,.card,.panel,.pg-card,.park-setup-hero,.dish-btn,.dish-name-pill,.i
 .pg-card.cook.sel{border-color:#d83b7a;background:linear-gradient(160deg,rgba(250,228,255,.9),rgba(240,205,252,.65))}
 .dish-btn.sel{border-color:#d83b7a}
 .ing-card.active{border-color:#ff8a1f}
-.big,#lesson .big,#again,#dueGo,#vChk,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border:0!important;box-shadow:none!important;outline:0}
+.big,#lesson .big,#again,#dueGo,#vChk,#dailyGo,#rvBtn,#wrongAll,#wrongBtn,#feedBtn,#openShopBtn,.pg-go,#startParkGameBtn,.rtab.sel,.rstb.sel,#lesson .ranges .pill.sel,.rc.sel,#lesson .rc.sel,.vchips .pill.sel{border:0!important;box-shadow:none!important;outline:0}
 .tl #wrongBtn{border:0!important}
 
 /* ===== v3.9.0: popup chiến thắng đua xe + màn thiết lập vừa 1 màn hình dọc ===== */
@@ -1340,57 +1343,92 @@ html[data-theme=dark] .pg-card.rest{background:linear-gradient(160deg,#4a3826,#3
 .rchar.sel{border-color:#f0605f;background:linear-gradient(160deg,rgba(255,226,224,.9),rgba(255,206,203,.65))}
 #parkSetupScr #raceCharWrap>div:first-child{font-size:11px!important;margin:4px 2px 4px!important}
 
-/* ===== Responsive: iPhone ngang + iPad dọc/ngang ===== */
-html,body{min-height:100%;-webkit-text-size-adjust:100%}
-.screen{width:100%;}
-.qrow{grid-template-columns:minmax(0,1fr)}
-#parkBtn{width:100%;min-height:68px}
-@media (orientation:landscape) and (max-height:520px){
-  .screen{padding:8px 12px;max-width:none}
+
+/* ===== v3.13.0: responsive iPhone landscape + iPad portrait/landscape ===== */
+html,body{min-height:100%;width:100%;overscroll-behavior-x:none}
+body{min-height:100dvh}
+.screen{width:100%;min-width:0}
+.screen.on{min-height:100dvh}
+#play{width:100%;max-width:1500px;margin-inline:auto}
+.game{min-width:0;min-height:0}
+
+/* iPhone landscape: giữ sân chơi và bảng câu hỏi cạnh nhau, không ép layout dọc */
+@media (orientation:landscape) and (max-height:500px){
+  .screen{padding: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
   #play{max-width:none}
-  .game{grid-template-columns:minmax(250px,40%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;height:calc(100dvh - 16px);min-height:0}
-  .left{border-radius:20px}
-  .right{border-radius:20px;padding:10px;gap:7px;justify-content:center;overflow-y:auto}
-  .q{min-height:82px;padding:8px 10px;border-radius:18px;gap:3px}
-  .q .t{font-size:clamp(25px,5vh,42px)}
-  .q .s{font-size:clamp(14px,2.5vh,20px)}
-  .q .em{font-size:clamp(22px,4vh,36px)}
-  .spk{width:32px;height:32px;margin-top:0}
-  .opts{gap:7px}
-  .opt{padding:clamp(8px,2.2vh,16px) 3px;font-size:clamp(20px,4vh,34px);border-radius:15px}
-  .opts.txt .opt{font-size:clamp(13px,2.6vh,18px);padding:8px 4px}
-  .tip{font-size:13px;padding:6px 9px}
-  .res .face{font-size:clamp(48px,11vh,76px)}
-  .res .st{font-size:clamp(34px,8vh,52px);margin:2px 0}
-  .res .gain{font-size:15px;padding:8px;margin-top:6px}
-  .big{margin-top:10px;padding:10px;font-size:18px}
+  .game{
+    grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:8px;height:calc(100dvh - 12px)!important;min-height:0!important
+  }
+  .left{border-radius:18px}
+  .bar{top:7px;left:8px;right:8px;gap:5px}
+  .prog{height:11px}
+  .lbl{bottom:6px;right:7px;font-size:10px;padding:3px 8px}
+  .right{padding:8px;gap:6px;border-radius:18px;justify-content:space-evenly;overflow-y:auto}
+  .q{min-height:0;flex:1 1 auto;padding:7px 8px;border-radius:16px;gap:3px}
+  .q .t{font-size:clamp(22px,5.2vh,34px)}
+  .q .s{font-size:clamp(13px,3.2vh,19px)}
+  .q .em{font-size:clamp(20px,4.5vh,34px)}
+  .spk{width:30px;height:30px;margin-top:0}
+  .spk svg{width:18px;height:18px}
+  .opts{gap:6px}
+  .opt{padding:clamp(8px,2.2vh,14px) 3px;font-size:clamp(20px,4.4vh,30px);border-radius:14px}
+  .opts.txt .opt{font-size:clamp(12px,2.8vh,17px);padding:8px 4px}
+  .tip{font-size:12px;padding:6px 8px;margin-top:4px}
+  #toast{top:38px;font-size:12px;padding:5px 12px}
+  #done .res{min-height:calc(100dvh - 18px)}
 }
-/* iPad portrait: scene and answer area use separate balanced rows. */
-@media (min-width:700px) and (max-width:1100px) and (orientation:portrait){
-  .screen{max-width:100%;padding:22px 26px}
-  #home{max-width:1000px}
-  #home .g4{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  #home .card .ic{height:116px}
-  #home .card .ic svg{width:94px;height:94px}
-  .game{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(260px,40dvh) minmax(0,1fr);gap:14px;height:calc(100dvh - 44px);min-height:0}
-  #play{max-width:100%;}
+
+/* iPad landscape: tận dụng chiều ngang, giới hạn chiều cao theo vùng nhìn thấy */
+@media (min-width:768px) and (orientation:landscape) and (min-height:501px){
+  .screen{max-width:1600px;padding:clamp(12px,2vw,26px)}
+  #play{max-width:1560px}
+  .game{
+    grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+    gap:clamp(12px,1.5vw,22px);
+    height:calc(100dvh - 2*clamp(12px,2vw,26px));min-height:0
+  }
+  .left,.right{border-radius:26px}
+  .right{padding:clamp(14px,1.8vw,26px);gap:clamp(10px,1.2vw,18px)}
+  .q{min-height:0;padding:clamp(14px,2vw,26px)}
+  .opts{gap:clamp(8px,1vw,14px)}
+}
+
+/* iPad portrait: bố cục dọc cân đối, không để chiều cao cố định gây tràn */
+@media (min-width:768px) and (orientation:portrait){
+  .screen{max-width:1100px;padding:clamp(16px,3vw,30px)}
+  #play{max-width:1000px}
+  .game{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(280px, min(48dvh,560px)) minmax(260px,1fr)!important;
+    gap:12px;height:calc(100dvh - 2*clamp(16px,3vw,30px))!important;min-height:0!important
+  }
   .left{border-radius:26px}
-  .right{border-radius:26px;padding:18px 22px;justify-content:center;overflow-y:auto}
-  .q{min-height:130px}
-  .opt{padding:clamp(16px,2.5vh,28px) 6px}
+  .right{padding:clamp(14px,2.2vw,24px);gap:10px;justify-content:space-evenly;overflow-y:auto}
+  .q{min-height:110px;padding:14px}
+  .opts{gap:10px}
+  .opt{padding:clamp(14px,2.4vh,28px) 6px}
 }
-/* iPad landscape: wide two-column learning layout and wider home grid. */
-@media (min-width:900px) and (min-height:600px) and (orientation:landscape){
-  .screen{max-width:1440px;padding:22px 30px}
-  #home .g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-  #home .card .ic{height:120px}
-  .game{grid-template-columns:minmax(360px,44%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:18px;height:calc(100dvh - 44px);min-height:0}
-  #play{max-width:1440px}
-  .right{padding:22px;gap:16px}
-  .q{min-height:160px}
+
+/* Các màn hình phụ và cửa sổ trong game: co giãn theo viewport thực tế */
+@media (min-width:768px){
+  .shop-box{width:min(1000px,94vw);max-height:90dvh}
+  .ovc{width:min(460px,86vw)}
 }
-@media (min-width:1101px) and (orientation:landscape){
-  #home .g4{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (orientation:landscape) and (max-height:500px){
+  #roomScr.on,#mapScr.on,#parkSetupScr.on{height:100dvh;min-height:0;max-height:100dvh}
+  #roomScr.on{padding:6px 10px max(6px,env(safe-area-inset-bottom))}
+  .shop-modal{padding:6px}
+  .shop-box{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);padding:8px 12px}
+  #restScr.on,#restQuizScr.on{min-height:100dvh;padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+}
+@media (min-width:768px) and (orientation:portrait){
+  #roomScr.on,#mapScr.on,#parkSetupScr.on{max-width:1100px;margin-inline:auto}
+  .shop-box{width:min(1000px,94vw);max-height:88dvh}
+}
+@media (min-width:768px) and (orientation:landscape){
+  #roomScr.on,#mapScr.on,#parkSetupScr.on{max-width:1500px;margin-inline:auto}
 }
 
 </style>
@@ -1406,7 +1444,7 @@ html,body{min-height:100%;-webkit-text-size-adjust:100%}
     
   </div>
   <div class="mascot" id="mascot"><div class="mimg" id="mimg"></div><div class="mbub" id="mbub"></div></div>
-  <div class="qrow"><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
+  <div class="qrow"><button class="qb" id="dailyBtn"><i class="qi fl"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23a"/></svg></i><span><b>Thử thách ngày</b><em id="dailySub"></em></span></button><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
   <button class="big alt" id="dueBtn" style="display:none"></button>
   <h2>Chọn bài học</h2>
   <div class="grid g4" id="topics"></div>
@@ -1423,6 +1461,11 @@ html,body{min-height:100%;-webkit-text-size-adjust:100%}
   <div class="lmodes"><button class="lm" id="mTime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Đua đồng hồ</button><button class="lm" id="mBoss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14a7 7 0 0 1 14 0v5H5z"/><path d="M9 14h.01M15 14h.01M9 19v2M15 19v2"/></svg>Đấu boss</button><button class="lm" id="mDuo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0M10.5 19a5.5 5.5 0 0 1 11 0"/></svg>2 bé thi đấu</button></div>
 </section>
 
+<!-- SETTINGS -->
+<section id="dailyScr" class="screen">
+  <div class="top"><button class="pill ib sq" id="dailyBack"></button><h2 style="margin:0">Thử thách hằng ngày</h2><span style="width:50px"></span></div>
+  <div id="dailyBody"></div><button class="big" id="dailyGo"></button>
+</section>
 <!-- CÔNG VIÊN TRUNG TÂM TRÒ CHƠI (CHỈ HIỆN CÁC TRÒ CHƠI) -->
 <section id="parkScr" class="screen">
   <div class="top">
@@ -1991,7 +2034,7 @@ if(!TOPICS.some(t=>t.id===S.topic))S.topic='count';
 if(!S.sub)S.sub={};
 if(!S.stk)S.stk={};
 if(!Array.isArray(S.wrong))S.wrong=[];
-if(!S.log)S.log={};if(!S.time)S.time={};if(!S.chest)S.chest={};if(!S.room)S.room={items:{}};if(!S.tbest)S.tbest={};if(!S.spent)S.spent=0;
+if(!S.daily)S.daily={days:{}};if(!S.log)S.log={};if(!S.time)S.time={};if(!S.chest)S.chest={};if(!S.room)S.room={items:{}};if(!S.tbest)S.tbest={};if(!S.spent)S.spent=0;
 if(!S.auto)S.auto={};if(!S.lev)S.lev={};if(!S.speed)S.speed={};
 S.set=Object.assign({music:1,mv:.5,sfx:1,sv:.5,voice:1},S.set||{});
 topic=S.topic;range=S.range;let res=[];
@@ -2024,7 +2067,7 @@ function setIcons(){
   $('musicBtn').innerHTML=tb(S.set.music?I.fMusic:I.fMusicOff,'Nhạc');$('musicBtn').classList.toggle('off',!S.set.music);
   $('stkBtn').innerHTML=tb(I.fStk,'Sticker');$('setBtn').innerHTML=tb(I.fGear,'Cài đặt');
   $('wrongBtn').innerHTML=tb(I.fRedo,'Câu sai','<b id="wrongBadge" class="bdg">'+dueItems().length+'</b>');$('wrongBack').innerHTML=I.back;
-  $('lsBack').innerHTML=$('setBack').innerHTML=$('stkBack').innerHTML=I.back;$('parkBack').innerHTML=$('roomBack').innerHTML=$('raceQuit').innerHTML=I.back;
+  $('lsBack').innerHTML=$('setBack').innerHTML=$('stkBack').innerHTML=I.back;$('dailyBack').innerHTML=$('parkBack').innerHTML=$('roomBack').innerHTML=$('raceQuit').innerHTML=I.back;
   $('quit').innerHTML=I.close;$('spk').innerHTML=I.spk;
   $('scPill').innerHTML=I.star+'<span id="sc">0</span>';
   $('stkPill').innerHTML=I.cat+'<span><span id="stkN">0</span>/'+(STK_N-1)+'</span>';
@@ -2366,7 +2409,8 @@ function whyDiv(n,d){
 }
 function mkNum(d,yes){
   const [lo,hi]=[[10,99],[100,999],[100,999],[1000,9999]][lv()];
-  for(let g=0;g<200;g++){let n=rnd(lo,hi);if(yes){n-=n%d;if(n<lo)n+=d}if((n%d===0)===yes&&n>=lo&&n<=hi)  return yes?d*Math.ceil(lo/d):lo+1;
+  for(let g=0;g<200;g++){let n=rnd(lo,hi);if(yes){n-=n%d;if(n<lo)n+=d}if((n%d===0)===yes&&n>=lo&&n<=hi)return n}
+  return yes?d*Math.ceil(lo/d):lo+1;
 }
 const SG={2:'Chữ số tận cùng là 0, 2, 4, 6, 8',3:'Tổng các chữ số chia hết cho 3',5:'Chữ số tận cùng là 0 hoặc 5',9:'Tổng các chữ số chia hết cho 9'};
 function qDivis(){
@@ -3140,6 +3184,7 @@ function begin(){
   renderQ();
 }
 function start(){mode='normal';rev=0;tStart=Date.now();autoRange();qs=genQs(10);begin()}
+function startDaily(){mode='daily';rev=0;qs=genMixed(5);begin()}
 function startTime(){mode='time';rev=0;autoRange();qs=genQs(1);tmEnd=Date.now()+60000;begin();stopTimer();tmTimer=setInterval(tmTick,100);tmTick()}
 function startBoss(){mode='boss';rev=0;autoRange();bossK=rnd(0,BOSS.length-1);qs=genQs(10);begin()}
 function startDuo(){mode='duo';rev=0;autoRange();qs=genQs(10);begin()}
@@ -3165,7 +3210,7 @@ function renderQ(){
   const q=qs[idx],N=NQ();
   if(mode!=='time'){
     $('pg').style.width=(idx/N*100)+'%';
-    const pre=mode==='duo'?`Lượt ${duoN[idx%2]} · `:mode==='boss'?'Đấu boss · ':rev?'Ôn lại · ':'';
+    const pre=mode==='duo'?`Lượt ${duoN[idx%2]} · `:mode==='daily'?'Thử thách · ':mode==='boss'?'Đấu boss · ':rev?'Ôn lại · ':'';
     $('qs').textContent=`${pre}Câu ${idx+1}/${N} · ${q.s}`;
     $('qs').style.color=mode==='duo'?(idx%2?'#ee5a8a':'#2f6fe4'):'';
   }
@@ -3219,7 +3264,7 @@ $('opts').onclick=e=>{
     if(first){res[idx]=false;logAns(q,0);showTip(q,1);bankAdd(q,rev&&revMode==='practice');if(mode==='boss')bossHit(0);else hit(0);saveGame()}
   }
 };
-}
+function streakInfo(){const d=new Date(),days=S.daily.days;if(!days[dkey(d)])d.setDate(d.getDate()-1);let n=0;while(days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 function finish(){
   stopTimer();
   const N=mode==='time'?Math.max(1,res.length):NQ(),today=dkey();
@@ -3235,10 +3280,11 @@ function finish(){
   }
   title=['Cố gắng nhé!','Khá lắm!','Tuyệt vời!'][st-1];
   rsT=rev?`Ôn lại: bé đúng ${score}/${N} câu`:`Bé trả lời đúng ${score}/${N} câu`;
-  if(mode==='time'){const key=topic+'-'+range,best=S.tbest[key]||0;st=score>=12?3:score>=7?2:1;title='Hết giờ!';rsT=`Bé trả lời đúng ${score} câu trong 60 giây`;
+  if(mode==='daily'){S.daily.days[today]={s:score,n:N};const sk=streakInfo();bonus=5+Math.min(sk,7);title='Hoàn thành thử thách!';note.push(`Chuỗi ${sk} ngày liên tiếp`)}
+  else if(mode==='time'){const key=topic+'-'+range,best=S.tbest[key]||0;st=score>=12?3:score>=7?2:1;title='Hết giờ!';rsT=`Bé trả lời đúng ${score} câu trong 60 giây`;
     if(score>best){S.tbest[key]=score;note.push(best?`Kỷ lục mới! Trước đó ${best} câu`:'Kỷ lục đầu tiên!')}else note.push(`Kỷ lục của bé: ${best} câu`);giveStk=score>=7}
-  if(mode==='boss'){const win=bossHp<=0;st=win?3:bossHp<=50?2:1;title=win?'Đã hạ gục '+BOSS[bossK].n+'!':'Boss còn mạnh quá!';rsT=win?`Bé đúng ${score} câu và đánh bại boss`:`Boss còn ${Math.round(bossHp)}% máu, thử lại nhé`;if(win){bonus=10;note.push('Thưởng 10 sao')}giveStk=win}
-  if(mode==='duo'){const a=duoSc[0],b=duoSc[1];st=3;title=a===b?'Hoà nhau!':(a>b?duoN[0]:duoN[1])+' thắng!';rsT=`${duoN[0]} ${a} – ${b} ${duoN[1]}`}
+  else if(mode==='boss'){const win=bossHp<=0;st=win?3:bossHp<=50?2:1;title=win?'Đã hạ gục '+BOSS[bossK].n+'!':'Boss còn mạnh quá!';rsT=win?`Bé đúng ${score} câu và đánh bại boss`:`Boss còn ${Math.round(bossHp)}% máu, thử lại nhé`;if(win){bonus=10;note.push('Thưởng 10 sao')}giveStk=win}
+  else if(mode==='duo'){const a=duoSc[0],b=duoSc[1];st=3;title=a===b?'Hoà nhau!':(a>b?duoN[0]:duoN[1])+' thắng!';rsT=`${duoN[0]} ${a} – ${b} ${duoN[1]}`}
   S.stars+=score+bonus;S.game=null;save();
   const wrQ=qs.filter((q,i)=>res[i]===false);lastWrong=new Set(wrQ.map(qKey));
   $('rt').textContent=title;$('rs').textContent=rsT;
@@ -3391,7 +3437,7 @@ $('start').onclick=()=>{ac();startMusic();start()};
 $('resume').onclick=()=>{ac();startMusic();resume()};
 $('spk').onclick=()=>speak(qs[idx].say);
 $('quit').onclick=()=>{stopTimer();mode='normal';S.game=null;save();buildHome();show('home')};
-$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='boss')startBoss();else if(mode==='duo')startDuo();else start()};
+$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='boss')startBoss();else if(mode==='duo')startDuo();else if(mode==='daily'){buildHome();show('home')}else start()};
 $('home2').onclick=()=>{buildHome();show('home')};
 /* ================= v3.0: minigame, cơ chế chơi, đồ hoạ ================= */
 const CHECK='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3443,6 +3489,22 @@ function bossHit(ok){
     if(bossHp<=0){c.classList.add('dead');setTimeout(()=>confetti(c,36),200)}}
   else{c.classList.remove('hurt','taunt');void c.offsetWidth;c.classList.add('taunt')}
 }
+
+/* ---------- Thử thách hằng ngày ---------- */
+function buildDaily(){
+  const sk=streakInfo(),today=dkey(),done=S.daily.days[today],d=new Date(),y=d.getFullYear(),m=d.getMonth();
+  const off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
+  for(let k=1;k<=dim;k++){const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(k).padStart(2,'0'),dn=S.daily.days[key];cells+=`<b class="dc${dn?' ok':''}${key===today?' td':''}">${dn?CHECK:k}</b>`}
+  const total=Object.keys(S.daily.days).length;
+  $('dailyBody').innerHTML=`<div class="dstreak"><div class="dfl">${FLAME}</div><div><div class="dnum">${sk}</div><div class="dlab">ngày liên tiếp</div></div></div>
+   <div class="dcal"><div class="dmon">Tháng ${m+1} / ${y}</div><div class="dgrid">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}${cells}</div></div>
+   <div class="duetxt sm">Đã hoàn thành ${total} ngày. Mỗi ngày làm 5 câu hỗn hợp, nhận sao thưởng và tăng chuỗi ngày.</div>`;
+  const b=$('dailyGo');b.disabled=!!done;b.textContent=done?`Hôm nay bé đã xong (${done.s}/${done.n} câu)`:'Bắt đầu thử thách hôm nay';
+}
+$('dailyBtn').onclick=()=>{buildDaily();show('dailyScr')};
+$('dailyBack').onclick=()=>{buildHome();show('home')};
+$('dailyGo').onclick=()=>{if(S.daily.days[dkey()])return;ac();startMusic();startDaily()};
 
 /* ---------- Công viên trung tâm trò chơi: Capy Đua Xe & Đầu Bếp Nhí Capy ---------- */
 const RACE_TOTAL = 50;
@@ -5350,7 +5412,7 @@ function roomSVG(zId){
   const stIdx=(S.room.styles&&S.room.styles[z])||0;
   const SList=ROOM_STYLES[z]||ROOM_STYLES.bed;
   const sty=SList[stIdx%SList.length];
-  const st=z==='garden'?'sleep':z==='play'||z==='cook'?'joy':(m.id===SLEEP_ID?'sleep':'idle');
+  const st=z==='garden'?'sleep':z==='play'||z==='cook'?'joy':(m.id===SLEEP_ID?'sleep':S.daily.days[dkey()]?'joy':'idle');
   const d=new Date(),hA=(d.getHours()%12)*30+d.getMinutes()*.5,mA=d.getMinutes()*6,sA=d.getSeconds()*6;
   const lg=(id,x2,y2,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const rg=(id,cx,cy,r,stops)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(x=>`<stop offset="${x[0]}" stop-color="${x[1]}"${x[2]!=null?` stop-opacity="${x[2]}"`:''}/>`).join('')}</radialGradient>`;
@@ -5485,10 +5547,11 @@ function roomSVG(zId){
 }
 
 function mood(){
-  const last=S.last||0,hrs=(Date.now()-last)/36e5;
+  const last=S.last||0,hrs=(Date.now()-last)/36e5,dd=!!S.daily.days[dkey()];
   if(!last)return{id:SLEEP_ID,t:'Zzz... Capy đang chờ bé đến học cùng nè!'};
   if(hrs>72)return{id:SLEEP_ID,t:'Zzz... Capy ngủ gật vì nhớ bé quá!'};
-  return{id:101,t:'Capy vui quá! Cùng học và chơi nào bé ơi!'};
+  if(!dd)return{id:100,t:'Thử thách hôm nay đang chờ bé đó!'};
+  return{id:101,t:'Hôm nay bé giỏi lắm! Capy vui quá!'};
 }
 const ROOM_RARE=40;
 function roomIcon(id){
@@ -5709,6 +5772,7 @@ $('roomView').onclick=e=>{
 
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
+  const sk=streakInfo();$('dailySub').textContent=S.daily.days[dkey()]?'Đã xong hôm nay':sk?`Chuỗi ${sk} ngày`:'5 câu mỗi ngày';
   $('parkSub').textContent='Capy Đua Xe 95'}
 $('mascot').onclick=()=>{buildRoom();show('roomScr')};
 
@@ -5732,7 +5796,7 @@ function buildParent(){
   const mx=Math.max(10,...days.map(x=>x.m)),bars=days.map((x,i)=>{const h=Math.round(x.m/mx*90),bx=14+i*46;return `<rect x="${bx}" y="${110-h}" width="30" height="${h}" rx="7" fill="${i===6?'#2f6fe4':'#9db4ea'}"/><text x="${bx+15}" y="${106-h}" text-anchor="middle" font-size="12" font-weight="800" fill="#6a7aa8">${x.m||''}</text><text x="${bx+15}" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#6a7aa8">${x.l}</text>`}).join('');
   const week=days.reduce((a,x)=>a+x.m,0),tn=TOPICS.map(t=>({t,l:S.log[t.id]})).filter(x=>x.l&&x.l.t>=3).map(x=>({t:x.t,c:x.l.c,n:x.l.t,p:Math.round(x.l.c/x.l.t*100)})).sort((a,b)=>a.p-b.p);
   const weak=tn.filter(x=>x.p<60).slice(0,3).map(x=>x.t.n);
-  b.innerHTML=`<div class="pcards"><div><b>${days[6].m}</b><span>phút hôm nay</span></div><div><b>${week}</b><span>phút 7 ngày</span></div><div><b>${S.wrong.length}</b><span>câu cần ôn</span></div></div>
+  b.innerHTML=`<div class="pcards"><div><b>${days[6].m}</b><span>phút hôm nay</span></div><div><b>${week}</b><span>phút 7 ngày</span></div><div><b>${streakInfo()}</b><span>ngày liên tiếp</span></div><div><b>${S.wrong.length}</b><span>câu cần ôn</span></div></div>
    <div class="ptit">Thời gian học 7 ngày (phút)</div><svg viewBox="0 0 330 136" class="pchart">${bars}</svg>
    <div class="ptit">Kết quả theo bài</div>${tn.length?tn.map(x=>`<div class="prow"><span class="pn">${x.t.n}</span><div class="pbar"><i style="width:${x.p}%;background:${x.p>=85?'#34c759':x.p>=60?'#ff9f14':'#ef4a6b'}"></i></div><b>${x.p}%</b></div>`).join(''):'<div class="duetxt sm">Chưa đủ dữ liệu. Bé làm thêm vài câu nhé.</div>'}
    ${weak.length?`<div class="pweak">Cần luyện thêm: ${weak.join(', ')}</div>`:tn.length?'<div class="pweak ok">Bé đang làm tốt ở mọi bài đã học.</div>':''}`;

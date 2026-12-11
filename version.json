@@ -1,5 +1,5 @@
 {
-  "version": "3.13.1",
+  "version": "3.13.0",
   "app": "Bé Học Toán",
-  "notes": "Sửa lỗi khởi chạy do tham chiếu nút dailyBack đã gỡ; giữ các tối ưu giao diện v3.13.0."
+  "notes": "Tối ưu giao diện iPhone ngang và iPad cả ngang/dọc."
 }
