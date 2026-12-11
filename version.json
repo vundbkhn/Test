@@ -1,5 +1,5 @@
 {
-  "version": "3.19.0",
+  "version": "3.20.0",
   "app": "Bé Học Toán",
-  "notes": "Sửa giao diện ngang: Nhà Capy và Công viên song song; khôi phục vuốt dọc; thu gọn màn chọn minigame theo icon; phóng lớn khu bếp Capy và thu nhỏ cột điều khiển/nguyên liệu."
+  "notes": "Xóa dải trắng ở chế độ ngang; nút chức năng hình tròn; Nhà Capy/Công viên song song; màn chọn Đua xe gồm ba khối ngang; gộp Cộng-Trừ và Nhân-Chia; ẩn khung mô tả màn dọc."
 }
