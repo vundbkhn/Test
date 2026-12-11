@@ -5483,21 +5483,27 @@ setIcons();buildHome();checkUpdate(1);
       }
 
       /* Thanh chọn món ăn */
+      /* Mâm chọn món: lưới cố định, chạm hình để đổi món, không vuốt ngang */
       .cc3d-recipes{
-        display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;
-        -webkit-overflow-scrolling:touch;
+        display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
+        overflow:visible;padding:0;min-width:0;
       }
-      .cc3d-recipes::-webkit-scrollbar{display:none}
       .cc3d-rcp-btn{
-        flex:0 0 auto;border:1.5px solid rgba(255,255,255,.7);
-        background:rgba(255,250,240,.8);color:#5c371d;
-        border-radius:999px;padding:5px 11px;font-family:inherit;
-        font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
-        transition:.15s;
+        min-width:0;min-height:66px;padding:5px 2px 4px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+        border:1.5px solid rgba(255,255,255,.85);border-radius:13px;
+        background:linear-gradient(160deg,#fffdf7,#f7e6ce);color:#5c371d;
+        font-family:inherit;font-size:clamp(8px,2.1vw,10px);font-weight:900;
+        cursor:pointer;overflow:hidden;box-shadow:0 3px 7px rgba(92,55,29,.12);
+        transition:transform .18s,border-color .18s,box-shadow .18s;
       }
+      .cc3d-rcp-btn:active{transform:scale(.93)}
       .cc3d-rcp-btn.sel{
-        background:#4a2c18;color:#fff;border-color:#4a2c18;
+        border:2px solid #2f9e44;background:linear-gradient(160deg,#f0fff0,#c9f2d0);
+        box-shadow:0 0 0 2px rgba(56,176,0,.12),0 5px 10px rgba(43,147,72,.16);
       }
+      .cc3d-dish-preview{width:clamp(30px,8vw,43px);height:clamp(30px,8vw,43px);display:block;filter:drop-shadow(0 3px 3px rgba(74,44,24,.2))}
+      .cc3d-rcp-name{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
 
       /* Lưới 5 thẻ nguyên liệu 3D */
       .cc3d-ing-row{
@@ -5556,6 +5562,15 @@ setIcons();buildHome();checkUpdate(1);
         background:rgba(255,255,255,.62);color:#7f5539;box-shadow:none;
       }
 
+      @media (max-width:380px){
+        .cc3d-recipes{gap:4px}
+        .cc3d-rcp-btn{min-height:60px;border-radius:11px}
+        .cc3d-rcp-name{font-size:8px}
+        .cc3d-dock{padding-left:6px;padding-right:6px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .cc3d-stage-wrap *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+      }
       /* Responsive Mobile Dọc (Portrait) */
       @media (orientation: portrait) and (max-width: 540px){
         .cc3d-stage-wrap{flex:1.25 1 0;min-height:190px;border-radius:22px}
@@ -5636,7 +5651,22 @@ setIcons();buildHome();checkUpdate(1);
       .cc3d-chef-arm{transform-box:fill-box;transform-origin:20% 20%;animation:ccArmStir 1.3s ease-in-out infinite}
 
       /* Trạng thái hoạt động của từng dụng cụ */
-      .cc3d-stage-wrap.anim-oven .cc3d-oven-door{transform-box:fill-box;transform-origin:50% 100%;animation:ccOvenDoorOpen 2.4s ease-in-out}
+      @keyframes ccFoodFlyIn{0%{transform:translate(-52px,-42px) scale(1.05) rotate(-18deg);opacity:0}18%{opacity:1}72%{transform:translate(0,3px) scale(.82) rotate(165deg);opacity:1}100%{transform:translate(0,15px) scale(.18) rotate(300deg);opacity:0}}
+      @keyframes ccOvenDoorOpen{0%,100%{transform:rotateX(0deg) translateY(0)}22%,78%{transform:rotateX(-72deg) translateY(3px)}}
+      @keyframes ccPanToss{0%,100%{transform:translateY(0) rotate(0deg)}28%{transform:translateY(-15px) rotate(-13deg)}58%{transform:translateY(-7px) rotate(8deg)}78%{transform:translateY(-2px) rotate(-3deg)}}
+      @keyframes ccBlenderShake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-3px) rotate(-1.8deg)}40%{transform:translateX(3px) rotate(1.8deg)}60%{transform:translateX(-2px) rotate(-1deg)}80%{transform:translateX(2px) rotate(1deg)}}
+      @keyframes ccVortexSpin{0%{transform:rotate(0deg) scaleY(1)}50%{transform:rotate(180deg) scaleY(.78)}100%{transform:rotate(360deg) scaleY(1)}}
+      .cc3d-oven-food,.cc3d-pan-food-flight,.cc3d-blender-food-flight{opacity:0;transform-box:fill-box;transform-origin:center}
+      .cc3d-stage-wrap.anim-oven .cc3d-oven-food,
+      .cc3d-stage-wrap.anim-pan .cc3d-pan-food-flight,
+      .cc3d-stage-wrap.anim-blender .cc3d-blender-food-flight{animation:ccFoodFlyIn 1.05s cubic-bezier(.2,.7,.3,1) both}
+      .cc3d-stage-wrap.anim-oven .cc3d-oven-door{transform-box:fill-box;transform-origin:50% 0%;animation:ccOvenDoorOpen 2.4s ease-in-out}
+      .cc3d-stage-wrap.anim-blender .cc3d-vortex{transform-box:fill-box;transform-origin:50% 50%;animation:ccVortexSpin .38s linear 6 1.05s}
+      .cc3d-stage-wrap.anim-blender .cc3d-blender-liquid{animation:ccVortexSpin .32s linear 7 1.05s}
+      .cc3d-stage-wrap.anim-pan .cc3d-pan-food{animation:ccPanToss .85s ease-in-out 3}
+      .cc3d-stage-wrap.anim-oven .cc3d-oven-food{animation-delay:.18s}
+      .cc3d-stage-wrap.anim-pan .cc3d-pan-food-flight{animation-delay:.12s}
+      .cc3d-stage-wrap.anim-blender .cc3d-blender-food-flight{animation-delay:.2s}
       .cc3d-stage-wrap.anim-oven .cc3d-oven-glow{animation:ccOvenGlowPulse .45s ease-in-out 5}
       .cc3d-stage-wrap.anim-oven .cc3d-oven-steam{animation:ccSteamRise 1.2s ease-out 2}
 
@@ -5901,6 +5931,8 @@ setIcons();buildHome();checkUpdate(1);
           <circle cx="128" cy="62" r="9" fill="#ffffff" stroke="#438a7a" stroke-width="2"/>
           <line x1="128" y1="62" x2="134" y2="65" stroke="#ff9f43" stroke-width="2.5" stroke-linecap="round"/>
           <circle cx="128" cy="79" r="3.5" fill="#ffbe0b"/>
+          <!-- Miếng nguyên liệu bay vào khoang lò -->
+          <g class="cc3d-oven-food"><circle cx="64" cy="10" r="7" fill="#ff6b8a"/><path d="M60 4 Q64 0 68 4" fill="none" stroke="#38a34a" stroke-width="2"/></g>
           <!-- Hơi nước bốc lên từ lò nướng -->
           <g class="cc3d-oven-steam cc3d-steam-hidden" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
             <path d="M44 12 Q38 0 46 -12"/>
@@ -5931,6 +5963,8 @@ setIcons();buildHome();checkUpdate(1);
             <ellipse cx="56" cy="20" rx="9" ry="4" fill="#ffb703"/>
             <ellipse cx="84" cy="21" rx="14" ry="5" fill="#c14949"/>
           </g>
+          <!-- Nguyên liệu bay xuống chảo -->
+          <g class="cc3d-pan-food-flight"><circle cx="66" cy="-12" r="7" fill="#ffb703"/><circle cx="80" cy="-18" r="4" fill="#e85d3f"/></g>
           <!-- Vòng tròn xèo xèo -->
           <circle class="cc3d-sizzle" cx="56" cy="18" r="8" fill="none" stroke="#fff3b0" stroke-width="2" opacity="0"/>
           <circle class="cc3d-sizzle" cx="84" cy="18" r="7" fill="none" stroke="#ffd166" stroke-width="2" opacity="0"/>
@@ -5956,9 +5990,11 @@ setIcons();buildHome();checkUpdate(1);
             <path d="M86 34 H104 C110 34 112 40 112 46 V68 C112 74 108 78 102 78 H84" fill="none" stroke="#68b8a6" stroke-width="7" stroke-linecap="round"/>
             <!-- Cối thuỷ tinh 3D -->
             <path d="M24 24 H88 L82 84 H30 Z" fill="url(#kGlassJar)" stroke="#ffffff" stroke-width="2.2"/>
-            <!-- Sinh tố xoay tròn bên trong cối -->
+            <!-- Hoa quả bay vào cối xay -->
+            <g class="cc3d-blender-food-flight"><circle cx="40" cy="-4" r="7" fill="#ff5d8f"/><circle cx="66" cy="-12" r="6" fill="#ffd166"/></g>
+            <!-- Sinh tố xoay nhuyễn bên trong cối -->
             <g class="cc3d-vortex">
-              <path d="M27 46 Q56 38 85 46 L81 82 H31 Z" fill="${rColor}" opacity=".85"/>
+              <path class="cc3d-blender-liquid" d="M27 46 Q56 38 85 46 L81 82 H31 Z" fill="${rColor}" opacity=".85"/>
               <ellipse cx="56" cy="46" rx="28" ry="6" fill="#ffc8dd"/>
               <circle cx="44" cy="60" r="5" fill="#ffe066" opacity=".85"/>
               <circle cx="66" cy="66" r="6" fill="#ff4d6d" opacity=".85"/>
@@ -5999,7 +6035,7 @@ setIcons();buildHome();checkUpdate(1);
       <div class="cc3d-main">
         <div class="cc3d-stage-wrap" id="cc3dStage">
           <div class="cc3d-bubble">
-            <div class="cc3d-speech" id="cc3dSpeech">Bấm vào nguyên liệu (1 ⭐) hoặc Nhận nguyên liệu nhé!</div>
+            <div class="cc3d-speech" id="cc3dSpeech">Chạm nguyên liệu để nấu</div>
             <div class="cc3d-tool-tag" id="cc3dToolTag">Lò nướng 3D</div>
           </div>
           <div id="cc3dArtHost" style="width:100%;height:100%"></div>
@@ -6009,8 +6045,8 @@ setIcons();buildHome();checkUpdate(1);
           <div class="cc3d-recipes" id="cc3dRecipes"></div>
           <div class="cc3d-ing-row" id="cc3dIngRow"></div>
           <div class="cc3d-actions">
-            <button type="button" class="cc3d-btn earn" id="cc3dEarnBtn">⭐ Nhận nguyên liệu</button>
-            <button type="button" class="cc3d-btn cook" id="cc3dCookBtn">👨‍🍳 Chế biến món ăn</button>
+            <button type="button" class="cc3d-btn earn" id="cc3dEarnBtn">Nhận nguyên liệu</button>
+            <button type="button" class="cc3d-btn cook" id="cc3dCookBtn">Chế biến</button>
           </div>
         </div>
       </div>
@@ -6050,9 +6086,21 @@ setIcons();buildHome();checkUpdate(1);
     document.getElementById('cc3dCookBtn').onclick = () => handleCookButton();
   }
 
+  /* Hình món ăn vector dùng làm nút chọn món, không dùng emoji/ảnh raster. */
+  function dishPreviewSVG(recipe){
+    const c = recipe.color || '#ff9f43';
+    let art = '';
+    if(recipe.id === 'cake') art = `<ellipse cx="24" cy="37" rx="19" ry="4" fill="#b87942" opacity=".25"/><path d="M7 25 Q24 19 41 25 L37 34 Q24 39 11 34Z" fill="#f2b36f" stroke="#b87942"/><path d="M9 20 Q24 15 39 20 L37 27 Q24 31 11 27Z" fill="#fff0f5"/><path d="M10 19 Q24 11 38 19" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="12" r="5" fill="#e63962"/><path d="M22 7 Q24 3 27 6" fill="none" stroke="#38a34a" stroke-width="2"/>`;
+    else if(recipe.id === 'smoothie') art = `<path d="M13 12 H35 L32 39 H16Z" fill="#bde9ef" stroke="#fff" stroke-width="2"/><path d="M15 23 Q24 19 33 23 L31 37 H17Z" fill="${c}"/><ellipse cx="24" cy="22" rx="9" ry="3" fill="#fff0c2"/><path d="M18 9 L31 9" stroke="#438a7a" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="29" r="2" fill="#fff"/><circle cx="28" cy="33" r="2" fill="#ffe066"/>`;
+    else if(recipe.id === 'burger') art = `<path d="M6 22 Q7 9 24 9 Q41 9 42 22Z" fill="#e6a34a" stroke="#a85e24"/><path d="M7 23 H41 L38 28 H10Z" fill="#52b788"/><path d="M8 28 Q24 24 40 28 L38 34 H10Z" fill="#633b28"/><path d="M10 34 H38 Q36 42 24 42 Q12 42 10 34Z" fill="#d98a3d"/><circle cx="17" cy="16" r="1.2" fill="#fff3c4"/><circle cx="27" cy="13" r="1.2" fill="#fff3c4"/>`;
+    else if(recipe.id === 'pizza') art = `<path d="M5 39 L23 6 Q39 13 44 39Z" fill="#f5c36a" stroke="#b87942" stroke-width="1.5"/><path d="M9 35 L24 11 Q36 17 40 35Z" fill="#e85d3f"/><circle cx="22" cy="22" r="4" fill="#ffd166"/><circle cx="32" cy="29" r="4" fill="#ffd166"/><circle cx="18" cy="32" r="3" fill="#70a85a"/>`;
+    else art = `<ellipse cx="24" cy="35" rx="19" ry="4" fill="#b87942" opacity=".25"/><path d="M6 27 Q7 13 24 13 Q41 13 42 27 Q40 34 24 34 Q8 34 6 27Z" fill="#d99a4b" stroke="#a86b38"/><path d="M12 20 Q24 16 36 20" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round"/><path d="M31 12 Q36 8 39 12" fill="none" stroke="#fff" stroke-width="2"/>`;
+    return `<svg class="cc3d-dish-preview" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="41" rx="19" ry="3" fill="#6b4226" opacity=".12"/>${art}</svg>`;
+  }
+
   /* ---------- 9. Cập nhật & Render Bếp 3D ---------- */
   function syncStarsUI(){
-    const starSvg = (typeof I !== 'undefined' && I.star) ? I.star : '⭐';
+    const starSvg = (typeof I !== 'undefined' && I.star) ? I.star : ''; 
     const stars = (typeof S !== 'undefined' && typeof S.stars === 'number') ? S.stars : 0;
     const pill = document.getElementById('cc3dStarPill');
     if(pill) pill.innerHTML = `${starSvg}<span>${stars}</span>`;
@@ -6086,7 +6134,8 @@ setIcons();buildHome();checkUpdate(1);
     // Thanh chọn công thức
     document.getElementById('cc3dRecipes').innerHTML = RECIPES.map(r => {
       const cnt = getOwnedList(r.id).length;
-      return `<button type="button" class="cc3d-rcp-btn ${r.id === rcp.id ? 'sel' : ''}" data-rcp="${r.id}">${r.name} (${cnt}/${r.ings.length})</button>`;
+      const shortName = ({cake:'Bánh kem',smoothie:'Sinh tố',burger:'Burger',pizza:'Pizza',pancake:'Pancake'})[r.id] || r.name;
+      return `<button type="button" class="cc3d-rcp-btn ${r.id === rcp.id ? 'sel' : ''}" data-rcp="${r.id}" aria-label="${r.name}" title="${r.name}">${dishPreviewSVG(r)}<span class="cc3d-rcp-name">${shortName}</span><span class="cc3d-rcp-name">${cnt}/${r.ings.length}</span></button>`;
     }).join('');
 
     document.querySelectorAll('#cc3dRecipes .cc3d-rcp-btn').forEach(btn => {
@@ -6096,8 +6145,8 @@ setIcons();buildHome();checkUpdate(1);
         renderCapyCook3D(true);
         const nr = currentRecipe();
         const greet = nr.tool === 'blender'
-          ? 'Mở nắp máy xay nào! Thả hoa quả vào xay nha~'
-          : (nr.tool === 'pan' ? 'Bật bếp lên! Chảo nóng xèo xèo rồi nè~' : 'Mở lò nướng! Chuẩn bị nướng bánh thơm lừng nhé~');
+          ? 'Chạm nguyên liệu để xay'
+          : (nr.tool === 'pan' ? 'Chạm nguyên liệu để áp chảo' : 'Chạm nguyên liệu để nướng');
         document.getElementById('cc3dSpeech').textContent = greet;
       };
     });
@@ -6110,7 +6159,7 @@ setIcons();buildHome();checkUpdate(1);
         <button type="button" class="cc3d-ing ${isOwned ? 'owned' : ''}" data-ing="${key}">
           <div class="cc3d-ing-ico">${ingSVG3D(key)}</div>
           <div class="cc3d-ing-nm">${meta.n}</div>
-          <div class="cc3d-ing-badge">${isOwned ? '✓ Đã có' : '★ 1'}</div>
+          <div class="cc3d-ing-badge">${isOwned ? 'Đã có' : '1 sao'}</div>
         </button>`;
     }).join('');
 
@@ -6124,10 +6173,10 @@ setIcons();buildHome();checkUpdate(1);
     const totalCount = rcp.ings.length;
     if(readyCount >= totalCount){
       cookBtn.classList.remove('locked');
-      cookBtn.innerHTML = `✨ Ra món ${rcp.name}!`;
+      cookBtn.innerHTML = `Hoàn thành`;
     } else {
       cookBtn.classList.add('locked');
-      cookBtn.innerHTML = `👨‍🍳 Chế biến (${readyCount}/${totalCount})`;
+      cookBtn.innerHTML = `Chế biến ${readyCount}/${totalCount}`;
     }
 
     if(animateAppliance){
@@ -6168,8 +6217,8 @@ setIcons();buildHome();checkUpdate(1);
       const msg = rcp.tool === 'blender'
         ? `Đã mua ${meta.n} (-1⭐)! Mở nắp máy xay, ${meta.n} bay vào xoay tròn!`
         : (rcp.tool === 'pan'
-            ? `Đã mua ${meta.n} (-1⭐)! Rán ${meta.n} trên chảo xèo xèo bay hơi!`
-            : `Đã mua ${meta.n} (-1⭐)! Mở lò nướng bốc hơi xèo xèo!`);
+            ? `${meta.n} đang được áp chảo`
+            : `${meta.n} đang được đưa vào lò nướng`);
       triggerApplianceAnim(rcp.tool, msg, snd);
       speakText(`Đã thêm ${meta.n}!`);
 
