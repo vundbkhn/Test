@@ -1,5 +1,5 @@
 {
-  "version": "3.13.0",
+  "version": "3.14.0",
   "app": "Bé Học Toán",
-  "notes": "Tối ưu giao diện iPhone ngang và iPad cả ngang/dọc."
+  "notes": "Kiểm tra lỗi và tối ưu iPhone ngang 19.5:9, iPad ngang/dọc; sửa tràn/cắt ở thử thách ngày, bản đồ và minigame công viên."
 }
