@@ -1,54 +1,9 @@
-/* Capy Cooking / Bé Học Toán - offline-first release 3.12.1 */
-const CACHE = 'behoctoaan-v31';
-const APP_FILES = ['./', './index.html', './version.json'];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key.startsWith('behoctoaan-') && key !== CACHE)
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js')) return;
-
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') {
-        const copy = response.clone();
-        event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {}));
-      }
-      return response;
-    } catch (error) {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) return cached;
-      if (request.mode === 'navigate') {
-        const index = await cache.match('./index.html') || await cache.match('./');
-        if (index) return index;
-      }
-      return new Response('Bạn đang ngoại tuyến và tài nguyên này chưa được lưu.', {
-        status: 503,
-        statusText: 'Offline',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-      });
-    }
-  })());
+/* Bé Học Toán - service worker: chạy ngoại tuyến, luôn thử lấy bản mới nhất từ mạng trước */
+const CACHE='behoctoan-v34';
+const FILES=['./','./index.html','./version.json'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html')||caches.match('./'))));
 });
