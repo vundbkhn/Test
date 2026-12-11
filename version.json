@@ -1,5 +1,5 @@
 {
-  "version": "3.17.0",
+  "version": "3.17.1",
   "app": "Bé Học Toán",
-  "notes": "Cân chỉnh giao diện riêng cho PC Full HD 16:9, iPhone ngang 19.5:9 và iPad A16 viewport 1180x820/820x1180; sửa bố cục Thử thách ngày, Công viên, màn chọn và toàn bộ minigame."
+  "notes": "Sửa tự động cập nhật phiên bản, bỏ thử thách 5 câu mỗi ngày và tối ưu bố cục game theo viewport thiết bị."
 }
