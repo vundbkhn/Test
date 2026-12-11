@@ -1,5 +1,5 @@
 {
-  "version": "3.7.1",
+  "version": "3.11.1",
   "app": "Bé Học Toán",
-  "notes": "Tách luồng Công viên trò chơi (chỉ hiện danh sách game, bấm vào game mới mở màn hình chọn bài & bắt đầu) và hiển thị hình minh họa món ăn hoàn thành sau khi nấu xong."
+  "notes": "Capy Cooking 3D: nâng cấp SVG và hoạt ảnh dụng cụ nấu ăn; tối ưu cập nhật và bộ nhớ đệm ngoại tuyến."
 }
