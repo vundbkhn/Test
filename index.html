@@ -1699,6 +1699,53 @@ button,input,select{font:inherit}
   #parkSetupScr>.panel{overflow-y:auto!important;padding-bottom:18px!important}
   #raceTrack{max-height:560px!important}
 }
+
+
+/* ===== v3.18.0: automatic viewport adaptation ===== */
+:root{--app-w:100vw;--app-h:100dvh;--app-scale:1;--safe-x:max(10px,env(safe-area-inset-left));--safe-y:max(8px,env(safe-area-inset-top))}
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+.qrow.park-only{grid-template-columns:1fr;max-width:760px;margin:10px auto}
+.qrow.park-only .qb{justify-content:center;text-align:center;padding:14px 18px}
+[data-device="phone"]{--ui-density:.86}[data-device="tablet"]{--ui-density:1}[data-device="desktop"]{--ui-density:1.08}
+.screen.on{width:min(100%,var(--layout-max,1500px));margin-inline:auto;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.panel,.right,.left,#raceTrack,.cook-stage,.rk{max-width:100%;min-width:0}
+
+/* Compact is based on actual available height, not a model name */
+html.compact .top{height:clamp(36px,9vh,52px)!important;margin-bottom:4px!important}
+html.compact .top h2{font-size:clamp(17px,4.6vh,25px)!important}
+html.compact .screen.on{padding-top:5px!important;padding-bottom:5px!important}
+html.compact #parkGames .pg-desc{display:none}
+html.compact #parkGames .pg-art{height:clamp(52px,18vh,90px)!important}
+html.compact #raceTopics .card .ic{height:clamp(24px,8vh,42px)!important}
+html.compact #raceTopics .card{padding:4px!important}
+html.compact #startParkGameBtn{min-height:38px!important;padding:7px!important}
+
+/* Phone landscape: prioritize play area and keep controls reachable */
+html[data-device="phone"][data-orientation="landscape"]{--layout-max:none}
+html[data-device="phone"][data-orientation="landscape"] #parkGames{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-device="phone"][data-orientation="landscape"] #parkSetupScr>.panel{grid-template-columns:minmax(135px,24%) minmax(0,76%)!important}
+html[data-device="phone"][data-orientation="landscape"] #raceTopics{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html[data-device="phone"][data-orientation="landscape"] #raceScr.on{grid-template-columns:minmax(0,1.55fr) minmax(235px,.65fr)!important}
+html[data-device="phone"][data-orientation="landscape"] #cookScr>.cook-wrap{grid-template-columns:minmax(0,1.4fr) minmax(245px,.6fr)!important}
+
+/* Tablet uses point viewport naturally; portrait and landscape each get balanced widths */
+html[data-device="tablet"]{--layout-max:1180px}
+html[data-device="tablet"][data-orientation="portrait"]{--layout-max:820px}
+html[data-device="tablet"][data-orientation="portrait"] #parkGames{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-device="tablet"][data-orientation="landscape"] #parkGames{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-device="tablet"][data-orientation="landscape"] #raceTopics{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+
+/* Desktop scales content, not controls, and avoids excessive empty space */
+html[data-device="desktop"]{--layout-max:1500px}
+html[data-device="desktop"] #parkGames{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-device="desktop"] #raceTopics{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+
+@media (orientation:portrait){
+  #raceScr.on,#cookScr.on{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow-y:auto!important}
+  #raceTrack{aspect-ratio:373/330!important;height:auto!important}
+  #cookScr>.cook-wrap{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
+  #cookScr .cook-left-col,#cookScr .cook-right-col{overflow:visible!important}
+}
 </style>
 </head>
 <body>
@@ -1712,7 +1759,7 @@ button,input,select{font:inherit}
     
   </div>
   <div class="mascot" id="mascot"><div class="mimg" id="mimg"></div><div class="mbub" id="mbub"></div></div>
-  <div class="qrow"><button class="qb" id="dailyBtn"><i class="qi fl"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23a"/></svg></i><span><b>Thử thách ngày</b><em id="dailySub"></em></span></button><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
+  <div class="qrow park-only"><button class="qb" id="parkBtn"><i class="qi mp" style="background:#e6f7ee"><svg viewBox="0 0 24 24" fill="none" stroke="#2fb766" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg></i><span><b>Công viên</b><em id="parkSub">Trung tâm trò chơi</em></span></button></div>
   <button class="big alt" id="dueBtn" style="display:none"></button>
   <h2>Chọn bài học</h2>
   <div class="grid g4" id="topics"></div>
@@ -1730,10 +1777,6 @@ button,input,select{font:inherit}
 </section>
 
 <!-- SETTINGS -->
-<section id="dailyScr" class="screen">
-  <div class="top"><button class="pill ib sq" id="dailyBack"></button><h2 style="margin:0">Thử thách hằng ngày</h2><span style="width:50px"></span></div>
-  <div id="dailyBody"></div><button class="big" id="dailyGo"></button>
-</section>
 <!-- CÔNG VIÊN TRUNG TÂM TRÒ CHƠI (CHỈ HIỆN CÁC TRÒ CHƠI) -->
 <section id="parkScr" class="screen">
   <div class="top">
@@ -2167,7 +2210,7 @@ button,input,select{font:inherit}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.7.1'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.18.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -3674,27 +3717,29 @@ function updP(){document.querySelectorAll('#settings input[type=range]').forEach
 document.querySelectorAll('#settings input[type=range]').forEach(r=>r.addEventListener('input',updP));
 $('sSv').onchange=e=>{S.set.sv=e.target.value/100;save();tone(660,.15)};
 
-/* ---------- Tự động kiểm tra & cập nhật (chạy offline được nhờ service worker) ---------- */
+/* ---------- Tự động nhận và cập nhật phiên bản mới khi mở app ---------- */
+let updateReloading=false;
 async function applyUpdate(){
-  try{try{sessionStorage.upd=1}catch(e){}
-    if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
-  location.replace(location.pathname+'?u='+Date.now());
+  try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();if(reg.waiting){reg.waiting.postMessage({type:'SKIP_WAITING'})}}}}catch(e){}
+  try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+  location.replace(location.pathname+'?v='+Date.now());
 }
 async function checkUpdate(auto){
-  const st=$('vStat');st.textContent='Đang kiểm tra...';
+  const st=$('vStat');if(st)st.textContent='Đang kiểm tra phiên bản mới...';
   try{
-    const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'});
-    if(!r.ok)throw 0;
-    const m=/APP_VERSION\s*=\s*'([\d.]+)'/.exec(await r.text()),v=m&&m[1];
-    S.lastChk=Date.now();save();$('vLast').textContent=new Date(S.lastChk).toLocaleString('vi-VN');
-    if(v&&v!==APP_VERSION){
-      if(auto&&sessionStorage.upd){st.textContent='Có bản mới '+v;return}
-      st.textContent='Có bản mới '+v+', đang cập nhật...';await applyUpdate();
-    }else st.textContent='Bé đang dùng phiên bản mới nhất.';
-  }catch(e){st.textContent=navigator.onLine?'Không kiểm tra được, thử lại sau.':'Đang ngoại tuyến, app vẫn dùng bình thường.'}
+    const r=await fetch('version.json?_='+Date.now(),{cache:'no-store',headers:{'cache-control':'no-cache'}});
+    if(!r.ok)throw new Error('version');
+    const info=await r.json(),v=String(info.version||'');
+    S.lastChk=Date.now();save();const last=$('vLast');if(last)last.textContent=new Date(S.lastChk).toLocaleString('vi-VN');
+    if(v&&v!==APP_VERSION){if(st)st.textContent='Đang cập nhật lên '+v+'...';await applyUpdate();return}
+    if(st)st.textContent='Bé đang dùng phiên bản mới nhất.';
+  }catch(e){if(st)st.textContent=navigator.onLine?'Chưa kiểm tra được phiên bản mới.':'Đang ngoại tuyến, app vẫn dùng bình thường.'}
 }
-$('vChk').onclick=()=>checkUpdate(0);
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const vChk=$('vChk');if(vChk)vChk.onclick=()=>checkUpdate(0);
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(updateReloading)return;updateReloading=true;location.reload()});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(async reg=>{await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});setInterval(()=>reg.update().catch(()=>{}),30*60*1000)}).catch(()=>{});
+}
 /* manifest tạo tại chỗ để cả app chỉ cần 1 file index.html */
 try{const ic=document.querySelector('link[rel=apple-touch-icon]').href,u=location.href.split('#')[0].split('?')[0];
   const l=document.createElement('link');l.rel='manifest';
@@ -3705,7 +3750,7 @@ $('start').onclick=()=>{ac();startMusic();start()};
 $('resume').onclick=()=>{ac();startMusic();resume()};
 $('spk').onclick=()=>speak(qs[idx].say);
 $('quit').onclick=()=>{stopTimer();mode='normal';S.game=null;save();buildHome();show('home')};
-$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='boss')startBoss();else if(mode==='duo')startDuo();else if(mode==='daily'){buildHome();show('home')}else start()};
+$('again').onclick=()=>{ac();if(rev&&revMode==='due'&&dueItems().length)startReview(dueItems(),'due');else if(rev&&S.wrong.length)startReview(S.wrong,'practice');else if(mode==='time')startTime();else if(mode==='boss')startBoss();else if(mode==='duo')startDuo();else start()};
 $('home2').onclick=()=>{buildHome();show('home')};
 /* ================= v3.0: minigame, cơ chế chơi, đồ hoạ ================= */
 const CHECK='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -3757,22 +3802,6 @@ function bossHit(ok){
     if(bossHp<=0){c.classList.add('dead');setTimeout(()=>confetti(c,36),200)}}
   else{c.classList.remove('hurt','taunt');void c.offsetWidth;c.classList.add('taunt')}
 }
-
-/* ---------- Thử thách hằng ngày ---------- */
-function buildDaily(){
-  const sk=streakInfo(),today=dkey(),done=S.daily.days[today],d=new Date(),y=d.getFullYear(),m=d.getMonth();
-  const off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
-  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
-  for(let k=1;k<=dim;k++){const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(k).padStart(2,'0'),dn=S.daily.days[key];cells+=`<b class="dc${dn?' ok':''}${key===today?' td':''}">${dn?CHECK:k}</b>`}
-  const total=Object.keys(S.daily.days).length;
-  $('dailyBody').innerHTML=`<div class="dstreak"><div class="dfl">${FLAME}</div><div><div class="dnum">${sk}</div><div class="dlab">ngày liên tiếp</div></div></div>
-   <div class="dcal"><div class="dmon">Tháng ${m+1} / ${y}</div><div class="dgrid">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}${cells}</div></div>
-   <div class="duetxt sm">Đã hoàn thành ${total} ngày. Mỗi ngày làm 5 câu hỗn hợp, nhận sao thưởng và tăng chuỗi ngày.</div>`;
-  const b=$('dailyGo');b.disabled=!!done;b.textContent=done?`Hôm nay bé đã xong (${done.s}/${done.n} câu)`:'Bắt đầu thử thách hôm nay';
-}
-$('dailyBtn').onclick=()=>{buildDaily();show('dailyScr')};
-$('dailyBack').onclick=()=>{buildHome();show('home')};
-$('dailyGo').onclick=()=>{if(S.daily.days[dkey()])return;ac();startMusic();startDaily()};
 
 /* ---------- Công viên trung tâm trò chơi: Capy Đua Xe & Đầu Bếp Nhí Capy ---------- */
 const RACE_TOTAL = 50;
@@ -5680,7 +5709,7 @@ function roomSVG(zId){
   const stIdx=(S.room.styles&&S.room.styles[z])||0;
   const SList=ROOM_STYLES[z]||ROOM_STYLES.bed;
   const sty=SList[stIdx%SList.length];
-  const st=z==='garden'?'sleep':z==='play'||z==='cook'?'joy':(m.id===SLEEP_ID?'sleep':S.daily.days[dkey()]?'joy':'idle');
+  const st=z==='garden'?'sleep':z==='play'||z==='cook'?'joy':(m.id===SLEEP_ID?'sleep':'idle');
   const d=new Date(),hA=(d.getHours()%12)*30+d.getMinutes()*.5,mA=d.getMinutes()*6,sA=d.getSeconds()*6;
   const lg=(id,x2,y2,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map((c,i)=>`<stop offset="${i/(stops.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
   const rg=(id,cx,cy,r,stops)=>`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r="${r}">${stops.map(x=>`<stop offset="${x[0]}" stop-color="${x[1]}"${x[2]!=null?` stop-opacity="${x[2]}"`:''}/>`).join('')}</radialGradient>`;
@@ -6040,7 +6069,6 @@ $('roomView').onclick=e=>{
 
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;
-  const sk=streakInfo();$('dailySub').textContent=S.daily.days[dkey()]?'Đã xong hôm nay':sk?`Chuỗi ${sk} ngày`:'5 câu mỗi ngày';
   $('parkSub').textContent='Capy Đua Xe 95'}
 $('mascot').onclick=()=>{buildRoom();show('roomScr')};
 
@@ -6094,6 +6122,17 @@ $('themeChips').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S
 $('sizeChips').onclick=e=>{const b=e.target.closest('[data-sz]');if(!b)return;S.set.big=b.dataset.sz==='1';save();applyTheme();showUi()};
 applyTheme();
 
+function adaptViewport(){
+  const vv=window.visualViewport,w=Math.round(vv?vv.width:innerWidth),h=Math.round(vv?vv.height:innerHeight),short=Math.min(w,h),long=Math.max(w,h);
+  const device=short<600?'phone':short<1000?'tablet':'desktop',orientation=w>=h?'landscape':'portrait';
+  const root=document.documentElement;root.dataset.device=device;root.dataset.orientation=orientation;root.classList.toggle('compact',h<620);
+  root.style.setProperty('--app-w',w+'px');root.style.setProperty('--app-h',h+'px');
+  if(typeof raceResize==='function'&&document.getElementById('raceScr')?.classList.contains('on'))requestAnimationFrame(raceResize);
+}
+let adaptTimer=0;const queueAdapt=()=>{clearTimeout(adaptTimer);adaptTimer=setTimeout(adaptViewport,60)};
+addEventListener('resize',queueAdapt,{passive:true});addEventListener('orientationchange',queueAdapt,{passive:true});
+if(window.visualViewport)visualViewport.addEventListener('resize',queueAdapt,{passive:true});
+new ResizeObserver(queueAdapt).observe(document.documentElement);adaptViewport();
 setIcons();buildHome();checkUpdate(1);
 
 </script>
