@@ -1432,89 +1432,144 @@ body{min-height:100dvh}
 }
 
 
-/* ===== v3.14.0: viewport-safe cho iPhone 19.5:9 va iPad ===== */
-:root{--app-vh:100dvh}
-html,body{max-width:100%;overflow-x:clip}
-.screen,.panel,.top,#dailyBody,#parkGames{min-width:0;box-sizing:border-box}
-svg,canvas,img{max-width:100%}
 
-/* iPhone xoay ngang (19.5:9): vua mot khung, khong cat noi dung */
-@media (orientation:landscape) and (max-height:520px){
-  body{min-height:var(--app-vh)}
-  .screen.on{height:var(--app-vh);min-height:0;max-height:var(--app-vh);overflow:hidden}
-  .top{min-height:34px;gap:6px;margin:0 0 4px}
-  .top h2{font-size:clamp(16px,4.5vh,21px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .top .pill,.top button{min-height:32px;padding:5px 9px}
+/* ===== v3.15.0: landscape compact layout for daily + all park games ===== */
+@media (orientation:landscape){
+  html,body{width:100%;height:100%;max-width:100%;overflow:hidden}
+  body{min-height:100svh!important}
+  .screen.on{width:100%!important;height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important;padding:clamp(5px,1.2vh,10px) max(10px,env(safe-area-inset-right)) clamp(5px,1.2vh,10px) max(10px,env(safe-area-inset-left))!important}
+  .top{height:clamp(38px,9vh,58px);min-height:0!important;margin:0 0 4px!important;flex:none}
+  .top h2{font-size:clamp(18px,4.2vh,30px)!important;line-height:1}
+  .top .pill,.top button{min-height:0!important;height:clamp(34px,8vh,52px);padding:4px 10px!important}
+  .top .sq{width:clamp(34px,8vh,52px)!important}
 
-  #dailyScr.on{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:4px}
-  #dailyBody{min-height:0;display:grid;grid-template-columns:minmax(116px,.7fr) minmax(300px,1.8fr) minmax(170px,1fr);align-items:stretch;gap:8px;overflow:hidden}
-  #dailyBody .dstreak,#dailyBody .dcal,#dailyBody .duetxt{margin:0;min-width:0;height:100%;box-sizing:border-box}
-  #dailyBody .dstreak{padding:8px;gap:7px;flex-direction:column}
-  #dailyBody .dfl{width:42px;height:42px}
-  #dailyBody .dnum{font-size:30px;line-height:1}
-  #dailyBody .dlab{font-size:11px}
-  #dailyBody .dcal{padding:7px 9px;overflow:hidden}
-  #dailyBody .dmon{font-size:13px;margin-bottom:3px}
-  #dailyBody .dgrid{gap:2px;font-size:10px}
-  #dailyBody .dc{min-height:0;height:clamp(17px,4.5vh,23px);font-size:10px}
-  #dailyBody .duetxt{display:flex;align-items:center;padding:9px;font-size:12px;line-height:1.25;overflow:auto}
-  #dailyGo{margin-top:4px!important;padding:9px 10px!important;font-size:15px!important;min-height:36px}
+  #dailyScr.on{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:4px}
+  #dailyBody{display:grid!important;grid-template-columns:18% 55% 27%!important;gap:7px;min-height:0;overflow:hidden}
+  #dailyBody .dstreak,#dailyBody .dcal,#dailyBody .duetxt{height:100%!important;min-height:0!important;margin:0!important;padding:6px!important;border-radius:16px!important;box-sizing:border-box}
+  #dailyBody .dstreak{flex-direction:column;justify-content:center;gap:2px}
+  #dailyBody .dfl{width:clamp(30px,7vh,48px);height:clamp(30px,7vh,48px)}
+  #dailyBody .dnum{font-size:clamp(25px,6vh,42px);line-height:1}
+  #dailyBody .dlab{font-size:clamp(9px,2vh,14px)}
+  #dailyBody .dcal{display:flex;flex-direction:column;overflow:hidden}
+  #dailyBody .dmon{font-size:clamp(12px,2.7vh,18px);line-height:1;margin:0 0 3px}
+  #dailyBody .dgrid{flex:1;min-height:0;grid-template-columns:repeat(7,minmax(0,1fr))!important;grid-template-rows:repeat(7,minmax(0,1fr))!important;gap:2px!important}
+  #dailyBody .dgrid span{font-size:clamp(8px,1.7vh,12px);line-height:1}
+  #dailyBody .dc,#dailyBody .dgrid i{height:auto!important;min-height:0!important;padding:0!important;border-radius:6px!important;font-size:clamp(8px,1.8vh,12px)!important;line-height:1;display:flex;align-items:center;justify-content:center}
+  #dailyBody .duetxt{display:flex;align-items:center;overflow:auto;font-size:clamp(9px,1.9vh,13px)!important;line-height:1.2}
+  #dailyGo{margin:0!important;min-height:0!important;height:clamp(36px,8vh,48px);padding:5px!important;font-size:clamp(13px,2.5vh,18px)!important}
 
-  #parkScr.on{display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}
-  #parkScr .panel{min-height:0;overflow:auto;margin-top:0!important;padding:8px!important}
-  #parkGames,.park-games{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
-  .pg-card{display:flex!important;min-width:0;padding:7px!important;border-radius:16px!important;gap:2px!important;text-align:center!important}
-  .pg-card .pg-art{width:70px!important;height:45px!important;grid-row:auto!important;grid-column:auto!important}
-  .pg-card .pg-title{font-size:13px!important;line-height:1.1}
-  .pg-card .pg-tag{font-size:9px!important;padding:2px 6px!important}
-  .pg-card .pg-desc{font-size:9.5px!important;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .pg-card .pg-go{font-size:10px!important;padding:4px 8px!important;margin-top:auto!important}
+  /* Selection screen: split into compact columns; CTA always visible */
+  #parkSetupScr.on{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;position:relative}
+  #parkSetupScr>.panel{display:grid!important;grid-template-columns:minmax(180px,30%) minmax(0,70%);grid-auto-rows:min-content;column-gap:10px;align-content:start;height:100%;min-height:0!important;overflow-y:auto!important;margin:0!important;padding:6px 10px 58px!important}
+  #parkSetupHero{grid-column:1;grid-row:1}
+  #raceCharWrap,#cookDishWrap{grid-column:1;grid-row:2/6;min-width:0;margin:0!important;overflow:hidden}
+  #raceCharWrap .rchars,#cookDishWrap .dish-row{max-height:calc(100svh - 150px);overflow-y:auto;overflow-x:hidden;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #raceCharWrap .rchar{width:auto!important}
+  #parkSetupScr>.panel>div[style*="1. Chọn"]{grid-column:2;grid-row:1;margin:2px 0!important}
+  #raceTopics{grid-column:2;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr))!important;max-height:none!important;overflow:visible!important;gap:5px!important}
+  #raceTopics .card{min-height:0!important;padding:4px!important;border-radius:13px!important}
+  #raceTopics .card .ic{height:clamp(25px,6vh,40px)!important;margin:0 0 1px!important;padding:2px!important}
+  #raceTopics .card .ic svg{width:clamp(24px,5.5vh,36px)!important;height:clamp(24px,5.5vh,36px)!important}
+  #raceTopics .card b{font-size:clamp(10px,2vh,14px)!important}
+  #raceSubWrap{grid-column:2;grid-row:3}
+  #raceRh{grid-column:2;grid-row:4;margin:4px 0 2px!important}
+  #raceRanges{grid-column:2;grid-row:5;margin:0!important;gap:5px!important}
+  #raceRanges .rc{padding:5px 2px!important}
+  #startParkGameBtn{position:absolute!important;z-index:40;left:calc(30% + 24px)!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(7px,env(safe-area-inset-bottom))!important;width:auto!important;height:44px!important;min-height:44px!important;margin:0!important;padding:6px!important;font-size:16px!important}
 
-  #mapScr.on{display:grid;grid-template-rows:auto minmax(0,1fr);height:var(--app-vh)!important;max-height:var(--app-vh)}
-  #mapBody{margin-top:2px;border-radius:16px}
-  .mapscroll{padding:4px 0 10px}
-  .maptrack{max-width:min(560px,72vw)}
-  #mapBody .mn{width:96px;gap:3px}
-  #mapBody .mi{width:50px;height:50px;padding:3px}
-  #mapBody .mn em{font-size:10px;padding:3px 6px}
-  .mapzone{font-size:10px;padding:3px 9px}
-
-  #parkSetupScr.on{display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}
-  #parkSetupScr>.panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:0!important;padding:7px 10px!important}
-  #parkSetupScr #raceTopics{max-height:88px!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
-  #parkSetupScr #raceTopics .card{min-height:0;padding:4px 2px!important}
-  #parkSetupScr #raceTopics .card .ic{height:32px!important;margin:0!important}
-  #parkSetupScr .rgrid{gap:4px!important}
-  #parkSetupScr #startParkGameBtn{position:sticky;bottom:0;z-index:5;margin-top:5px!important}
-  #raceTrack{height:calc(var(--app-vh) - 74px);max-height:100%;width:auto;max-width:100%;aspect-ratio:373/330;margin:0 auto 4px}
-  #restScr.on,#restQuizScr.on,#cookScr.on{height:var(--app-vh);min-height:0;max-height:var(--app-vh);overflow:auto}
+  /* Every park minigame uses remaining viewport after toolbar */
+  #raceScr.on,#cookScr.on,#restScr.on,#restQuizScr.on{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:4px}
+  #raceTrack{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:16px!important}
+  #raceTrack canvas{width:100%!important;height:100%!important;object-fit:contain}
+  #cookScr>.panel,#restScr>.rk,#restQuizScr>.panel{min-height:0!important;height:100%!important;overflow:auto!important;margin:0!important}
+  #cookScr .cook-stage{min-height:0!important;height:100%!important;max-height:100%!important}
+  #cookScr .cook-ing-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px}
+  #restScr.on,#restQuizScr.on{padding-bottom:max(5px,env(safe-area-inset-bottom))!important}
 }
 
-/* iPad doc/ngang: gioi han theo viewport, noi dung lon tu co dan va cuon */
-@media (min-width:768px){
-  .screen.on{width:100%;max-height:100dvh;overflow-x:hidden}
-  #dailyScr.on,#parkScr.on{display:flex;flex-direction:column}
-  #dailyBody,#parkScr>.panel{min-height:0}
-  #parkScr>.panel{overflow:auto}
-  #mapBody{min-height:0}
-  .maptrack{width:min(100%,720px);max-width:720px}
-  #parkSetupScr>.panel{min-height:0;overflow:auto}
+@media (orientation:landscape) and (max-height:500px){
+  #parkSetupScr>.panel{grid-template-columns:minmax(150px,25%) minmax(0,75%);padding-bottom:50px!important}
+  #startParkGameBtn{left:calc(25% + 22px)!important;height:38px!important;min-height:38px!important}
+  #raceTopics{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  #raceTopics .card .ic{height:22px!important}
+  #raceTopics .card .ic svg{width:21px!important;height:21px!important}
+  #raceTopics .card b{font-size:9px!important}
+  #raceRanges .rc .rn{font-size:15px!important}
+  #raceRanges .rc .rl,#raceRanges .rc .rb{display:none!important}
 }
-@media (min-width:768px) and (orientation:landscape){
-  #dailyScr.on{height:100dvh;overflow:hidden}
-  #dailyBody{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(420px,1.8fr) minmax(220px,1fr);gap:14px;align-items:stretch;flex:1;overflow:hidden}
-  #dailyBody .dstreak,#dailyBody .dcal,#dailyBody .duetxt{margin:0;height:100%;box-sizing:border-box}
-  #dailyBody .duetxt{display:flex;align-items:center}
-  #dailyGo{flex:none}
-  #parkGames,.park-games{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+
+/* ===== v3.16.0: audit + responsive all park minigames ===== */
+*,*::before,*::after{box-sizing:border-box}
+button,input,select{font:inherit}
+.screen{contain:layout style;max-width:100%}
+
+@media (orientation:landscape){
+  /* Shared park viewport contract */
+  #parkScr.on,#parkSetupScr.on,#raceScr.on,#cookScr.on,#restScr.on,#restQuizScr.on{
+    height:100svh!important;min-height:0!important;max-height:100svh!important;overflow:hidden!important
+  }
+  #parkScr.on{display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;gap:4px}
+  #parkScr>.panel{height:100%;min-height:0;overflow:auto!important;margin:0!important;padding:7px!important}
+  #parkGames{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+  #parkGames .pg-card{min-height:0!important;padding:6px!important}
+
+  /* Character/dish selectors never push lessons below viewport */
+  #raceCharWrap,#cookDishWrap{min-height:0!important}
+  #raceCharWrap .rchars,#cookDishWrap .dish-row{align-content:start;scrollbar-width:thin}
+  #raceCharWrap .rchar{min-width:0!important;height:auto!important;padding:3px!important}
+  #raceCharWrap .rchar svg{width:clamp(25px,6vh,38px)!important;height:clamp(30px,7vh,46px)!important}
+  #raceCharWrap .rchar span{font-size:clamp(8px,1.8vh,11px)!important}
+  #cookDishWrap .dish-btn{min-width:0!important;padding:4px!important}
+
+  /* Race: canvas keeps whole track visible, no cropped bottom */
+  #raceScr.on{grid-template-rows:auto minmax(0,1fr)!important}
+  #raceTrack{position:relative!important;min-width:0;min-height:0;overflow:hidden!important}
+  #raceCv{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+
+  /* Cook and ice-cream share cook screen: stage + ingredients fit in one viewport */
+  #cookScr.on{grid-template-rows:auto minmax(0,1fr)!important}
+  #cookScr>.cook-wrap{height:100%;min-height:0;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);grid-template-rows:minmax(0,1fr);gap:7px!important;overflow:hidden}
+  #cookScr .cook-stage{grid-column:1;height:100%!important;min-height:0!important;overflow:hidden}
+  #cookScr .cook-stage svg.kscene{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+  #cookScr .cook-ing-grid{grid-column:2;height:100%;min-height:0;overflow-y:auto;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #cookScr .ing-card{min-width:0;padding:5px!important}
+
+  /* Restaurant main game: compact two-column interior */
+  #restScr.on{grid-template-rows:minmax(0,1fr)!important}
+  #restScr .rk{height:100%;min-height:0!important;display:grid!important;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);overflow:hidden!important}
+  #restScr .rk-wall{grid-column:1;grid-row:1;min-height:0;overflow:hidden;padding:5px!important}
+  #restScr .rk-counter{display:none}
+  #restScr .rk-cab{grid-column:2;grid-row:1;height:100%;min-height:0;overflow-y:auto;padding:6px!important;gap:5px!important}
+  #restScr .rest-orders{gap:4px}
+  #restScr .ro-card{padding:3px!important}
+  #restScr .rk-appl{margin:0!important;transform:scale(.82);transform-origin:center bottom}
+  #restScr .rest-recipe,#restScr .rest-pantry{padding:5px!important}
+  #restScr .rp-grid{gap:4px!important}
+
+  /* Restaurant quiz: scene and answers side-by-side */
+  #restQuizScr.on{grid-template-rows:auto minmax(0,1fr)!important}
+  #restQuizScr>.panel{height:100%;min-height:0;overflow:auto!important;padding:7px!important}
+  #restQuizScr .q{min-height:0!important;padding:7px!important}
+  #restQuizScr .opts{gap:5px!important}
+  #restQuizScr .opt{padding:7px 4px!important}
 }
+
+@media (orientation:landscape) and (max-height:500px){
+  #parkGames .pg-desc{display:none!important}
+  #cookScr>.cook-wrap{grid-template-columns:minmax(0,1.45fr) minmax(240px,.55fr)}
+  #cookScr .cook-chip{font-size:10px;padding:3px 7px}
+  #restScr .rk{grid-template-columns:minmax(270px,.85fr) minmax(0,1.15fr)}
+  #restScr .ro-av{width:28px;height:28px}#restScr .ro-ic{width:32px;height:27px}
+  #restScr .ro-name{font-size:9px;margin:1px 0 2px}
+  #restScr .rest-hint{font-size:9px;padding:3px 7px;margin:2px auto 0}
+}
+
 @media (min-width:768px) and (orientation:portrait){
-  #dailyBody{width:min(100%,760px);margin-inline:auto}
-  #parkGames,.park-games{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #mapBody .mi{width:72px;height:72px}
-  #mapBody .mn{width:136px}
+  #parkScr.on,#parkSetupScr.on,#raceScr.on,#cookScr.on,#restScr.on,#restQuizScr.on{max-width:1100px;margin-inline:auto}
+  #raceTrack{max-height:70svh}
+  #cookScr>.cook-wrap,#restScr .rk{min-height:0}
 }
-
 </style>
 </head>
 <body>
