@@ -1,5 +1,5 @@
 {
-  "version": "3.22.0",
+  "version": "3.23.1",
   "app": "Bé Học Toán",
-  "notes": "Trộn phép tính trong hai nhóm bài học; sửa thanh công cụ và bố cục ngang Công viên."
+  "notes": "Ổn định xoay màn hình; thu gọn Nhà Capy, phạm vi, Nhà hàng và thẻ Công viên dọc."
 }

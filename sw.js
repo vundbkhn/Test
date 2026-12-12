@@ -1,4 +1,4 @@
-const CACHE='behoctoan-v44';
+const CACHE='behoctoan-v46';
 const HOME=new URL('index.html',self.registration.scope).href;
 const VERSION=new URL('version.json',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
