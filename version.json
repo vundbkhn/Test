@@ -1,5 +1,5 @@
 {
-  "version": "3.33.1",
+  "version": "3.34.4",
   "app": "Bé Học Toán",
-  "notes": "Thanh tab dưới đặc, không mờ xuyên. Sửa câu chọn số điền vào ô trống có nhiều đáp án đúng."
+  "notes": "Bỏ chữ Chọn bài học ở màn hình chính. Công viên đủ 4 trò vừa màn hình, Cài đặt vừa khít ngang/dọc."
 }
