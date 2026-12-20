@@ -1,5 +1,5 @@
 {
-  "version": "3.31.1",
+  "version": "3.33.1",
   "app": "Bé Học Toán",
-  "notes": "Thêm mục Thử thách: 6 chuyên đề bài tập."
+  "notes": "Thanh tab dưới đặc, không mờ xuyên. Sửa câu chọn số điền vào ô trống có nhiều đáp án đúng."
 }

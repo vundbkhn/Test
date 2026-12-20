@@ -1,5 +1,5 @@
 /* Bé Học Toán - service worker: mở ngay từ bộ nhớ đệm, tải bản mới ở nền; version.json luôn lấy từ mạng trước */
-const CACHE='behoctoan-v57';
+const CACHE='behoctoan-v69';
 const FILES=['./','./index.html','./version.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
