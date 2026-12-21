@@ -1,5 +1,5 @@
 {
-  "version": "3.34.5",
+  "version": "3.34.9",
   "app": "Bé Học Toán",
-  "notes": "Đồng bộ số sao; thêm thanh ôn câu sai; chơi được khi mất mạng."
+  "notes": "Tách sticker ra file stickers.js."
 }

@@ -2,7 +2,7 @@
 const CACHE='be-hoc-toan';
 const PAGE=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.add(new Request(PAGE,{cache:'reload'}))).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll([PAGE,...['stickers.js','icon.png','icon-32.png','icon-192.png','icon-512.png','icon-maskable-512.png'].map(f=>new URL(f,self.registration.scope).href)].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
