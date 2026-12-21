@@ -2847,7 +2847,7 @@ html:not(.ipad) #settings>.panel{flex:none;overflow:visible}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.34.4'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.34.5'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -3031,11 +3031,11 @@ window.addEventListener('resize',()=>{clearTimeout(window.__rsT);window.__rsT=se
 const TC=[['#7ddf9a','#2fb766','#1e8d4c'],['#79c8ff','#2d8fe6','#1a63a8'],['#ffc56b','#ff8a1f','#c4600f'],['#ff9fc0','#ee5a8a','#b53560'],['#c5a2ff','#8b5cf2','#5c35b8'],['#6fe3d4','#1fb5a5','#118377']];
 function buildHome(){
   if(typeof buildMascot==='function')buildMascot();
-  document.querySelectorAll('.totalN').forEach(e=>e.textContent=(S.stars||0));
+  document.querySelectorAll('.totalN').forEach(e=>e.textContent=bal());
   $('topics').innerHTML=TOPICS.map((t,ti)=>{const n=Object.keys(S.stats).filter(k=>k.startsWith(t.id+'-')).reduce((a,k)=>a+S.stats[k].plays,0);return `<button class="card tc" data-t="${t.id}" style="--c1:${TC[ti%6][0]};--c2:${TC[ti%6][1]};--sh:${TC[ti%6][2]}"><div class="ic">${t.i}</div>${t.n}<small>${n?n+' lượt chơi':'Chưa học'}</small></button>`}).join('');
   const g=S.game,rb=$('resume'),tp=g&&TOPICS.find(t=>t.id===g.topic),gn=g&&g.qs?g.qs.length:10;
   if(g&&tp&&g.idx<gn){rb.style.display='block';rb.textContent=g.rev?`Ôn tiếp câu sai (câu ${g.idx+1}/${gn})`:`Học tiếp: ${tp.n} · phạm vi ${g.range} (câu ${g.idx+1}/${gn})`}else rb.style.display='none';
-  const nd=dueItems().length,bd=$('wrongBadge');if(bd){bd.textContent=nd;bd.style.display=nd?'flex':'none'}const db=$('dueBtn');db.style.display=nd?'block':'none';db.textContent=`Ôn hôm nay · ${nd} câu đến hạn`
+  const nd=dueItems().length,bd=$('wrongBadge');if(bd){bd.textContent=nd;bd.style.display=nd?'flex':'none'}const db=$('dueBtn');updDue();
 }
 function buildLesson(){
   const t=TOPICS.find(x=>x.id===topic),nw=NEWT.includes(topic);
@@ -4275,7 +4275,7 @@ function buildWrong(){
   $('wrongAll').style.display=S.wrong.length?'flex':'none';$('wrongAllTxt').textContent=`Luyện tập tất cả (${S.wrong.length} câu)`;
 }
 $('wrongBtn').onclick=()=>{buildWrong();show('wrongScr')};
-$('dueBtn').onclick=()=>{ac();startMusic();startReview(dueItems(),'due')};
+$('dueBtn').onclick=()=>{ac();startMusic();const d=dueItems();startReview(d.length?d:S.wrong,d.length?'due':'practice')};
 $('dueGo').onclick=()=>{ac();startMusic();startReview(dueItems(),'due')};
 $('wrongBack').onclick=()=>{buildHome();show('home')};
 $('wrongList').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;ac();startMusic();startReview(S.wrong.filter(w=>w.t===b.dataset.k),'practice')};
@@ -5199,12 +5199,12 @@ function restHubArt() {
 function buildPark() {
   restHubArt();
   $('parkBack').innerHTML = I.back;
-  $('parkWal').innerHTML = `${I.star}<span class="totalN">${S.stars||0}</span>`;
+  $('parkWal').innerHTML = `${I.star}<span class="totalN">${bal()}</span>`;
 }
 
 function buildParkSetup() {
   $('parkSetupBack').innerHTML = I.back;
-  $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${S.stars||0}</span>`;
+  $('parkSetupWal').innerHTML = `${I.star}<span class="totalN">${bal()}</span>`;
 
   const isIce = isIceGame();
   const isCook = parkGame === 'cook' || isIce;
@@ -6801,7 +6801,9 @@ $('roomView').onclick=e=>{
 /* ---------- Capy đồng hành trên trang chủ ---------- */
 function buildMascot(){const m=mood();$('mimg').innerHTML=capyArt(m.id);$('mbub').textContent=m.t;}
 $('mascot').onclick=()=>{buildRoom();show('roomScr')};
-function updHomeStars(){const e=document.getElementById('homeStars');if(e)e.innerHTML=I.star+' '+(S.stars||0)}
+function updDue(){const b=document.getElementById('dueBtn');if(!b)return;const d=dueItems().length,n=d||S.wrong.length;b.style.display=n?'block':'none';if(!n)return;
+ b.innerHTML=`<span class="du-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span><span class="du-tx"><b>${d?`Ôn hôm nay · ${d} câu quá hạn`:`Ôn lại câu sai · ${n} câu`}</b><small>Ôn lại ngay để giữ vững kiến thức nhé</small></span><span class="du-go">${d?'Ôn ngay':'Ôn luôn'} →</span>`}
+function updHomeStars(){const e=document.getElementById('homeStars');if(e)e.innerHTML=I.star+' '+bal();updDue()}
 document.getElementById('homeTabs').onclick=e=>{const b=e.target.closest('[data-ht]');if(!b)return;const k=b.dataset.ht;
  if(k==='chall')$('chBtn').click();else if(k==='park')$('parkBtn').click();else if(k==='room')$('mascot').click();else{show('home')}};
 document.documentElement.setAttribute('data-scr',(document.querySelector('.screen.on')||{}).id||'home');updHomeStars();
@@ -7223,7 +7225,7 @@ function drawPathOld(){const w=$c('chWrap'),svg=$c('chPath');if(!w||!svg)return;
  svg.innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="26" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b9c4ea" stroke-width="3.5" stroke-dasharray="9 10" stroke-linecap="round"/>`}
 function drawPath(){}
 function menu(reset){
- $c('chWal').textContent=S.stars+' ';$c('chWal').insertAdjacentHTML('afterbegin',I.star);
+ $c('chWal').textContent=bal()+' ';$c('chWal').insertAdjacentHTML('afterbegin',I.star);
  const best=i=>(S.ch[i]||{}).best||0,sum=ids=>ids.reduce((s,i)=>s+best(i),0),G=TREE[chG],H=G.hk[chH];
  const tag=ids=>ids.length?`${sum(ids)}/${ids.length*3} ★`:'Sắp ra mắt';
  $c('chNav').innerHTML=`<div class="rm-nav"><button type="button" class="rm-g" id="chGradeBtn" style="--c:${G.c}" aria-expanded="${chPop}" aria-label="Chọn lớp">${FOLDER('#fff',true)}<b>${G.g}</b><i class="rm-car">▾</i></button><div class="rm-seg">${G.hk.map((h,hi)=>`<button type="button" class="rm-t ${hi===chH?'on':''}" data-h="${hi}"><b>${h.n}</b><small>${tag(h.t)}</small></button>`).join('')}</div></div><div class="rm-pop" id="chPop" ${chPop?'':'hidden'}>${TREE.map((g,gi)=>`<button type="button" class="rm-po ${gi===chG?'on':''}" data-g="${gi}" style="--c:${g.c}">${FOLDER(g.c,false)}<b>${g.g}</b><small>${tag(g.hk.flatMap(h=>h.t))}</small></button>`).join('')}</div>`;
@@ -7810,15 +7812,6 @@ html:root #parkScr#parkScr .pg-card .pg-title{height:auto;line-height:1.15}
    var r=document.createElement('div');r.className='hm-right';
    r.appendChild(st);r.appendChild(tl);head.appendChild(h);head.appendChild(r);
    home.insertBefore(head,top);
-  }
-  var due=$('dueBtn');
-  if(due){
-   var fix=function(){
-    if(due.querySelector('.du-tx'))return;
-    var m=(due.textContent||'').match(/(\d+)/);if(!m)return;
-    due.innerHTML='<span class="du-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 8v4l3 2"/></svg></span><span class="du-tx"><b>Ôn hôm nay · '+m[1]+' câu quá hạn</b><small>Ôn lại ngay để giữ vững kiến thức nhé</small></span><span class="du-go">Ôn ngay →</span>';
-   };
-   new MutationObserver(fix).observe(due,{childList:true,characterData:true,subtree:true});fix();
   }
  }
  /* Cài đặt: icon cho tab, xem trước cỡ chữ, ghi chú đồ họa, nút cập nhật trong thẻ Ứng dụng */
