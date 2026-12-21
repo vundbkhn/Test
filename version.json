@@ -1,5 +1,5 @@
 {
   "version": "3.34.4",
   "app": "Bé Học Toán",
-  "notes": "Bỏ chữ Chọn bài học ở màn hình chính. Công viên đủ 4 trò vừa màn hình, Cài đặt vừa khít ngang/dọc."
+  "notes": "Bản tách file chạy offline: css/js/ảnh/icon/manifest/sw riêng, đã dọn code thừa."
 }
