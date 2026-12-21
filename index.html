@@ -2849,7 +2849,7 @@ html:not(.ipad) #settings>.panel{flex:none;overflow:visible}
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
-const APP_VERSION='3.34.9'; /* tăng số này cùng với version.json mỗi lần phát hành */
+const APP_VERSION='3.35.0'; /* tăng số này cùng với version.json mỗi lần phát hành */
 
 /* ---------- Hình minh hoạ SVG cho các phép toán ---------- */
 const TOPIC_ICONS={
@@ -3037,7 +3037,7 @@ function buildHome(){
   $('topics').innerHTML=TOPICS.map((t,ti)=>{const n=Object.keys(S.stats).filter(k=>k.startsWith(t.id+'-')).reduce((a,k)=>a+S.stats[k].plays,0);return `<button class="card tc" data-t="${t.id}" style="--c1:${TC[ti%6][0]};--c2:${TC[ti%6][1]};--sh:${TC[ti%6][2]}"><div class="ic">${t.i}</div>${t.n}<small>${n?n+' lượt chơi':'Chưa học'}</small></button>`}).join('');
   const g=S.game,rb=$('resume'),tp=g&&TOPICS.find(t=>t.id===g.topic),gn=g&&g.qs?g.qs.length:10;
   if(g&&tp&&g.idx<gn){rb.style.display='block';rb.textContent=g.rev?`Ôn tiếp câu sai (câu ${g.idx+1}/${gn})`:`Học tiếp: ${tp.n} · phạm vi ${g.range} (câu ${g.idx+1}/${gn})`}else rb.style.display='none';
-  const nd=dueItems().length,bd=$('wrongBadge');if(bd){bd.textContent=nd;bd.style.display=nd?'flex':'none'}const db=$('dueBtn');updDue();
+  const nd=dueItems().length,bd=$('wrongBadge');if(bd){bd.textContent=nd;bd.style.display=nd?'flex':'none'}const db=$('dueBtn');updDue();if(window.updLearn)updLearn();
 }
 function buildLesson(){
   const t=TOPICS.find(x=>x.id===topic),nw=NEWT.includes(topic);
@@ -7547,8 +7547,8 @@ function next(){
 function end(){
  if(st.done)return;st.done=1;
  const n=st.ok,s=n>=9?3:n>=7?2:1,b=S.ch[st.t]||(S.ch[st.t]={best:0,plays:0});b.best=Math.max(b.best,s);b.plays++;save();confetti($c('chPlay'),30);sfx('win');
- const d=document.createElement('div');d.className='ch-end';d.innerHTML=`<b>Hoàn thành!</b><span class="st" style="display:flex;gap:4px;width:150px">${stars(s)}</span><div>Đúng ${n}/${N} câu</div><div class="ch-btns"><button class="big" data-a="again">Chơi lại</button><button class="big alt" data-a="menu">Về Thử thách</button></div>`;
- d.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const t=st.t;stop();if(a.dataset.a==='again')start(t);else{d.remove();menu();show('challScr')}};
+ const d=document.createElement('div');d.className='ch-end';d.innerHTML=`<b>Hoàn thành!</b><span class="st" style="display:flex;gap:4px;width:150px">${stars(s)}</span><div>Đúng ${n}/${N} câu</div><div class="ch-btns"><button class="big" data-a="again">Chơi lại</button><button class="big alt" data-a="menu">Về mục Học</button></div>`;
+ d.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const t=st.t;stop();if(a.dataset.a==='again')start(t);else{d.remove();menu();(buildHome(),show('home'))}};
  $c('chPlay').appendChild(d);speak(`Hoàn thành! Bé đúng ${n} trên ${N} câu`,afterTalk());
 }
 $c('chBack').innerHTML=I.back;$c('chQuit').innerHTML=I.close;$c('chSpk').innerHTML=I.spk;
@@ -7566,8 +7566,9 @@ $c('chSpk').onclick=()=>{if(st&&st.qs[st.i])speak(st.qs[st.i].say,{queue:false})
  addEventListener('resize',sched);addEventListener('orientationchange',()=>setTimeout(sched,250));
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);
 })();
+window.chAPI={start,names:()=>TP.map(t=>t.n),best:i=>(S.ch[i]||{}).best||0};
 $c('chBack').onclick=()=>{buildHome();show('home')};
-$c('chQuit').onclick=()=>{stop();menu();show('challScr')};
+$c('chQuit').onclick=()=>{stop();menu();(buildHome(),show('home'))};
 const saveSel=()=>{S.chSel={g:chG,h:chH};save()};
 $c('challScr').onclick=e=>{
  const t=e.target.closest('[data-t]');if(t){chPop=false;return start(+t.dataset.t)}
@@ -7577,7 +7578,7 @@ $c('challScr').onclick=e=>{
  if(chPop&&!e.target.closest('#chPop')){chPop=false;menu()}
 };
 
-$c('chBtn').onclick=()=>{menu();show('challScr')};
+$c('chBtn').onclick=()=>{menu();(buildHome(),show('home'))};
 })();
 </script>
 <style id="mock334">
@@ -7870,6 +7871,66 @@ html:root:not(.ipad) #raceScr#raceScr .opt,html:root:not(.ipad) #cookScr#cookScr
   new MutationObserver(ask).observe(q,{childList:true,characterData:true,subtree:true});
   if(window.ResizeObserver)new ResizeObserver(ask).observe(q);
  });
+})();
+</script>
+<style>
+/* Mục Học: gộp Bài học và Thử thách theo lớp */
+#homeTabs [data-ht="chall"]{display:none!important}
+#grades{display:flex;gap:8px;justify-content:center;margin:0 0 12px;width:100%;grid-column:1/-1}
+#grades button{flex:1 1 0;max-width:150px;min-height:44px;border:0;border-radius:999px;background:#fff;color:#1e2a52;font-family:inherit;font-weight:800;font-size:clamp(15px,3.8vw,19px)}
+#grades button.on{background:#3f68d8;color:#fff}
+#topics .lc{display:block;color:#b7791f;font-weight:800;font-size:14px}
+#learnBox{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:#1e2a5280}
+#learnBox>div{width:min(640px,100%);max-height:100%;overflow:auto;background:#f4f7ff;color:#1e2a52;border-radius:24px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+#learnBox h3,#learnBox .x,#learnBox .lt{grid-column:1/-1;margin:0;text-align:center}
+#learnBox button{min-height:52px;border:0;border-radius:16px;background:#fff;color:#1e2a52;font-family:inherit;font-weight:800;font-size:17px;padding:8px 14px}
+#learnBox .lt{background:#3f68d8;color:#fff}
+#learnBox button span{display:block;color:#d99a06}
+.ch-stk{width:min(120px,22dvh);margin:0 auto;text-align:center;font-weight:800}
+.ch-stk svg,.ch-stk img{width:100%;height:auto}
+</style>
+<script>
+(function(){
+ var GR={count:1,cmp:1,addsub:1,bond:1,seq:1,evenodd:1,pattern:1,word:1,clock:1,measure:1,geo:1,muldiv:2,table:2,money:2,frac:3,chart:3,divis:4,avg:4};
+ var CH={count:[0,6],cmp:[1,9],bond:[2],addsub:[3,4,7,8],geo:[5,13],measure:[10],clock:[11],word:[12]};
+ var box=document.getElementById('topics'),home=document.getElementById('home'),go=false;
+ function stars(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+ window.updLearn=function(){
+  var g=S.grade||1,bar=document.getElementById('grades');
+  if(!bar){bar=document.createElement('div');bar.id='grades';box.parentNode.insertBefore(bar,box)}
+  bar.innerHTML=[1,2,3,4].map(function(n){return '<button data-grade="'+n+'" class="'+(n===g?'on':'')+'">Lớp '+n+'</button>'}).join('');
+  box.querySelectorAll('[data-t]').forEach(function(c){
+   var t=c.dataset.t,ids=CH[t];c.style.display=GR[t]===g?'':'none';
+   var old=c.querySelector('.lc');if(old)old.remove();
+   if(ids&&window.chAPI)c.insertAdjacentHTML('beforeend','<small class="lc">★ '+ids.reduce(function(a,i){return a+chAPI.best(i)},0)+'/'+ids.length*3+'</small>');
+  });
+ };
+ function close(){var b=document.getElementById('learnBox');if(b)b.remove()}
+ home.addEventListener('click',function(e){
+  var gb=e.target.closest('[data-grade]');if(gb){S.grade=+gb.dataset.grade;save();updLearn();return}
+  var c=e.target.closest('#topics [data-t]');if(!c||go||!CH[c.dataset.t])return;
+  e.stopPropagation();close();
+  var names=chAPI.names(),title=TOPICS.filter(function(t){return t.id===c.dataset.t})[0].n;
+  var b=document.createElement('div');b.id='learnBox';
+  b.innerHTML='<div role="dialog" aria-label="'+title+'"><h3>'+title+'</h3><button class="lt">Luyện tập</button>'+CH[c.dataset.t].map(function(i){return '<button data-ch="'+i+'">'+names[i]+'<span>'+stars(chAPI.best(i))+'</span></button>'}).join('')+'<button class="x">Đóng</button></div>';
+  b.onclick=function(ev){
+   var k=ev.target.closest('[data-ch]');
+   if(k){close();chAPI.start(+k.dataset.ch)}
+   else if(ev.target.closest('.lt')){close();go=true;c.click();go=false}
+   else if(ev.target===b||ev.target.closest('.x'))close();
+  };
+  document.body.appendChild(b);
+ },true);
+ /* xong thử thách được tặng sticker như bài luyện tập */
+ var play=document.getElementById('chPlay');
+ new MutationObserver(function(){
+  var end=play.querySelector('.ch-end');if(!end||end.dataset.stk)return;end.dataset.stk=1;
+  var id=Math.random()<.5?randCapy():rnd(0,99),old=gotStk(id);
+  var d=document.createElement('div');d.className='ch-stk';d.innerHTML=stkSVG(id)+(old?'Sticker đã có':'Sticker mới');
+  end.insertBefore(d,end.querySelector('.ch-btns'));
+  end.style.maxHeight='100%';end.style.overflow='auto';
+ }).observe(play,{childList:true,subtree:true});
+ buildHome();
 })();
 </script>
 </body>
